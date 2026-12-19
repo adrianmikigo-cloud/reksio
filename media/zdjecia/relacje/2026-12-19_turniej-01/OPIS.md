@@ -123,3 +123,13 @@ Pliki `04_eksport/proms_01_...`–`proms_10_...` (1080×1920) + arkusz `proms_ko
 10. **Wspólna siła** — kolaż warstwowy (duch podium + ogłoszenie + grupowe na dole).
 
 Format 9:16 jak w galerii referencyjnej. Sylwetki = maski podglądowe (finał/A4 po wyborze wariantu).
+
+## Poprawa jakości — 3 testy po uwadze „słabe, nie wyszło dobrze”
+
+Seria `proms_01–10` została odebrana jako słaba: napisy nachodziły na stopnie podium i nogi, sylwetki miały miękkie/poszarpane krawędzie, a warstw było za dużo naraz. Testy `poprawa_01–03` (1080×1920, arkusz `poprawa_kontakt_3.jpg`) stosują czystsze zasady:
+
+1. **poprawa_01 Siła. Charakter. Walka.** — jedno ostre wycięcie podium z cieniem, ciemne tło, napis tylko w dolnej ciemnej strefie (bez nachodzenia na stopnie).
+2. **poprawa_02 Zostań sponsorem** — pełne zdjęcie (bez wycinania), napis w dolnej przyciemnionej strefie pod stopniami.
+3. **poprawa_03 Bez wymówek** — pełne zdjęcie czarno-białe, strefy tekstu u góry i na dole.
+
+Po akceptacji kierunku seria „proms” zostanie przerobiona w tym standardzie i podmieniona na Pages; obecne pliki zostają w historii paczki.
