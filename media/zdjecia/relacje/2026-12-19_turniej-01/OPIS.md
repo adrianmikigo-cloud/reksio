@@ -1,0 +1,41 @@
+# Relacja: turniej (paczka robocza 2026-12-19)
+
+- Data paczki: 2026-12-19 (data obsługi/dodania zdjęć). Data i miejsce wydarzenia: **do potwierdzenia** (brak EXIF daty w plikach; na bannerach widać m.in. „Puchar Polski” i „Krajowe Zrzeszenie Ludowe Zespoły Sportowe” — nie wpisuję tego jako faktu wydarzenia bez źródła klubu).
+- Źródło zdjęć: `media/zdjecia/01/` — 111 plików JPG dodanych przez użytkownika bezpośrednio do `media/zdjecia/`, przeniesionych do `01/` (commit 8ae58d1, PR #2).
+- Kanały docelowe: FB/IG post i karuzela 1080x1350 (eksporty robocze).
+- Zgody: **do potwierdzenia przed publikacją** — na kadrach są dzieci/młodzież; nie publikować bez zgód rodziców/opiekunów. Kadry z małym dzieckiem na podium celowo pominięto w głównym wyborze.
+- Fakty do podpisu: brak potwierdzonych nazwisk/wyników/kategorii w tej paczce. Nie odczytuję wyników z fotografii — uzupełnić ze źródła klubu (protokół/komunikat) przed postem wynikowym.
+- Logo: dostarczone przez użytkownika (`RTLogo.jpg`) — oryginał: `media/grafika/logo/zatwierdzone/RTLogo.jpg`; eksport transparentny: `media/grafika/logo/eksporty/reksio_logo_primary_transparent.png`. Loga organizatorów/federacji widoczne na bannerach zostają tylko jako element tła dokumentalnego.
+- AI użyte: brak w zdjęciach. Eksporty złożono lokalnie (ImageMagick): przycięcia do formatów + pasek logo.
+
+## Selekcja (`01_wybrane/` — kopie ze źródłowych UUID)
+
+Podium:
+- `podium_01_090fc2a9.jpg`, `podium_02_20c7bd12.jpg`, `podium_03_3280f06a.jpg`, `podium_04_9da2eaee.jpg`, `podium_05_c43fabfd.jpg`
+
+Ogłaszanie wyników (podniesiona ręka zwycięzcy):
+- `oglozenie_01_00787aa1.jpg`, `oglozenie_02_113e6487.jpg`, `oglozenie_03_27ad7837.jpg`, `oglozenie_04_40ae0a32.jpg`, `oglozenie_05_59fe168a.jpg`, `oglozenie_06_5ae125a1.jpg`, `oglozenie_07_92f3fbda.jpg`, `oglozenie_08_ebb57387.jpg`
+
+Grupowe:
+- `grupowe_01_0e46926f.jpg`, `grupowe_02_2c0d7737.jpg`, `grupowe_03_a2842365.jpg`, `grupowe_04_dab26779.jpg`
+
+Detal:
+- `detal_01_747472bc.jpg` (puchar z bliska)
+
+Oryginały wszystkich 111 zdjęć zostają w `media/zdjecia/01/`; selekcja to kopie robocze.
+
+## Eksporty (`04_eksport/`)
+
+- `2026-12-19_turniej-01_podsumowanie_1080x1350.jpg` — kolaż główny: podium (hero) + 2 ogłoszenia + grupowe + pasek logo.
+- `2026-12-19_turniej-01_podium_1080x1350.jpg` — pojedynczy kadr podium + pasek logo.
+- `2026-12-19_turniej-01_ogloszenie_1080x1350.jpg` — pojedyncze ogłoszenie wyniku + pasek logo.
+- `2026-12-19_turniej-01_grupowe_1080x1350.jpg` — pojedyncze grupowe + pasek logo.
+- `podpis-propozycja.md` — propozycja podpisu bez nazwisk/wyników (do uzupełnienia po potwierdzeniu faktów).
+
+## QA
+
+- [x] Przejrzano próbkę i pełne arkusze kontaktowe 111 zdjęć; odrzucono techniczne duplikaty i kadry z małym dzieckiem z wyboru głównego.
+- [ ] Podpis uzupełniony nazwą turnieju/datą/miejscem ze źródła klubu.
+- [ ] Zgody na publikację twarzy dzieci potwierdzone.
+- [ ] Wyniki/nazwiska (jeśli mają paść) potwierdzone protokołem/komunikatem.
+- Opublikowano: [do uzupełnienia po publikacji]

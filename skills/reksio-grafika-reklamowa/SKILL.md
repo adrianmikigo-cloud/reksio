@@ -18,9 +18,11 @@ przepisy efektów w [`references/EFEKTY-I-TYPOGRAFIA.md`](references/EFEKTY-I-TY
 
 ## Logo / znak
 
-Ważne: **oficjalny brand klubu nie jest jeszcze potwierdzony** (logo, kolory,
-fonty — patrz „Do potwierdzenia" w FAKTY.md). Logo robimy więc jako **koncepty
-do akceptacji klubu**, nie jako „oficjalne" od ręki.
+Ważne: użytkownik dostarczył znak klubu 2026-12-19 (zapisany w FAKTY.md oraz w
+`media/grafika/logo/zatwierdzone/` wraz z eksportem transparentnym); kolory,
+fonty i brandbook nadal są do potwierdzenia. Nowy znak nadal najpierw
+projektujemy jako **koncepty do akceptacji klubu**, a dostarczonego znaku
+używamy w wersjach z `media/grafika/logo/`.
 
 1. **Brief max 5 pytań** (nazwa, odbiorcy, 3–5 przymiotników marki,
    konkurencja/kontrprzykłady, zakazy) albo jawne założenia zapisane w pliku.
