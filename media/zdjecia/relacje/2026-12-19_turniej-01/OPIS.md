@@ -70,3 +70,20 @@ Pliki `04_eksport/hollywood_01_...`–`hollywood_10_...` + arkusz `hollywood_kon
 10. **Epic sky** — dramatyczne niebo o zachodzie ze słońcem za podium, złoty tytuł serif, billing.
 
 Uwagi: to podglądy kierunków (wycięcie podium symulowane miękką krawędzią, jak w propozycjach A/B/C). Po wyborze numeru/variantu robię wersję finalną: dopracowanie wycięcia, opcjonalny mix elementów (np. 7+2), A4 i 9:16.
+
+## Kolejne efekty — napisy na obrazie (bez ramek) + nakładane wycięcia
+
+Pliki `04_eksport/warstwy_01_...`–`warstwy_10_...` + arkusz `warstwy_kontakt_10.jpg`. Zasady tej serii: napisy i logo bezpośrednio na zdjęciu (bez pasków/ramek/badge’ów), wycięte sylwetki postaci nakładane warstwowo na inne zdjęcia.
+
+1. **Podium na macie** — wycięte podium na tle zdjęcia z ogłoszenia; napis „DZIEŃ PODIUM” na górze kadru, logo na macie.
+2. **Mistrzowie** — podium na grupowym tle; mniejsze wycięcie ogłoszenia w prawym górnym rogu; konturowy napis na górze.
+3. **Trzy warstwy** — podium w tle + wycięcie ogłoszenia (lewy dół, lekki obrót) + grupowe (prawy dół); napis ukośnie przez środek.
+4. **REKSIO outline** — wielki konturowy napis na zdjęciu podium (bez wycięć).
+5. **Werdykt** — zdjęcie ogłoszenia + grupowe na dole; pionowy napis przy lewej krawędzi i napis u góry.
+6. **Kolizja skal** — konturowe „WALKA” za podium, wycięcie ogłoszenia zachodzi na nogi zawodników.
+7. **1 · 2 · 3** — przybliżenie mistrza w tle + wycięcie ogłoszenia z prawej; napis na dole zdjęcia.
+8. **Jedna drużyna** — grupowe/podium z miękkim szwem po przekątnej; wycięty mistrz na szwie, napis na dole.
+9. **Emocje foto-tekst** — litery „EMOCJE” wypełnione zdjęciem grupowym na tle podium + wycięcie ogłoszenia.
+10. **Finał bez ramek** — miks: grupowe w tle, podium środek, ogłoszenie lewy dół, mistrz prawy górny róg; napisy na zdjęciu.
+
+Uwaga: sylwetki wycięto maskami wielokątowymi (podglądy) — ostra krawędź alpha do finału/A4 wymaga dopracowania ręcznego, jak w poprzednich propozycjach.
