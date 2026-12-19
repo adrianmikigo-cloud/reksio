@@ -6,6 +6,9 @@ Osobne repo na skille agenta AI dla **Stowarzyszenia REKSIO Fight Team Skarszewy
 żeby wersje strony (`www01` bazowa, `www02` Emil Kowalski, `www03` autentyczne
 media, `www31` redesign 8×7) miały jeden, tylko-reksiowy zestaw skilli.
 
+Repo trzyma też docelową strukturę strony (`site/`), projektów (`projects/`)
+i biblioteki multimediów (`media/`) — kanoniczna mapa: [`STRUKTURA.md`](STRUKTURA.md).
+
 ## Jakie skille wgrywamy — decyzja
 
 ### ✅ Własne — `skills/` (Kowalski Skills, 7 szt.)
@@ -126,23 +129,25 @@ to symlinki do `skills/<nazwa>` (jedno źródło prawdy).
 
 ## Struktura
 
+Pełna mapa z zasadami i szablonami paczek: [`STRUKTURA.md`](STRUKTURA.md).
+
 ```
 .
-├── AGENTS.md                  # zasady dla agentów pracujących w tym repo
-├── skills/                    # własne: reksio-fight-team, reksio-reels, reksio-grafika-reklamowa, reksio-relacje-zdjeciowe, reksio-animacje-2d, reksio-video-animacja + 6 z Kowalski Skills
-│   ├── reksio-fight-team/     # SKILL.md + references/FAKTY.md (dane klubu)
-│   └── reksio-reels/          # SKILL.md + references/SPECS-ROLEK.md (format 9:16)
-├── ROZSZERZENIA-SKILLI.md     # mapa kategorii + Tier 2 z komendami
-├── AUDYT-SKILLI.md            # audyt skilli z repo 01/02Bielon/03N
-├── .claude/skills/            # zainstalowane zewnętrzne (wg skills-lock.json) + symlinki własnych
-├── .agents/skills/            # symlinki (kanoniczna ścieżka jak w repo 01)
-└── skills-lock.json           # lockfile instalacji zewnętrznych
+├── AGENTS.md / README.md / STRUKTURA.md     # zasady, wizytówka, mapa katalogów
+├── AUDYT-SKILLI.md / ROZSZERZENIA-SKILLI.md # audyt i mapa kategorii skilli
+├── skills/                    # własne skille (źródło prawdy)
+├── .claude/skills/            # zewnętrzne wg skills-lock.json + symlinki własnych
+├── .agents/skills/            # symlinki aktywnych skilli
+├── skills-lock.json           # lockfile instalacji zewnętrznych
+├── site/                      # kanoniczna strona (docelowo www31) + assets/ deploy
+├── projects/                  # projekty jednorazowe/kampanie (_szablon + paczki)
+└── media/                     # biblioteka: zdjecia/ (image), grafika/, audio/, wideo/
 ```
 
 ## Następne kroki
 
 1. Uzupełnić sekcję **„Do potwierdzenia”** w `FAKTY.md` (adresy, telefon, grafik, ceny).
-2. Przenieść kod kanonicznej strony (`www31` z repo `01`) — np. do `site/` — i oprzeć na `reksio-fight-team`.
+2. Przenieść kod kanonicznej strony (`www31` z repo `01`) do `site/` wg [`STRUKTURA.md`](STRUKTURA.md) i oprzeć na `reksio-fight-team`.
 3. Rozważyć Tier 2 dopiero przy realnej potrzebie (np. publikacja postów z grafiku).
 
 Źródła: `adrianmikigo-cloud/01` (`www01`–`www03`, `www31`), `emilkowalski/skills`.

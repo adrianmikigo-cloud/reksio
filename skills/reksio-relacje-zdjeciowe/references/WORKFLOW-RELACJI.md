@@ -8,7 +8,7 @@ w [`reksio-grafika-reklamowa`](../../reksio-grafika-reklamowa/SKILL.md).
 ## 1. Szablon paczki
 
 ```text
-zdjecia/2026-01-18_turniej-ligowy/
+media/zdjecia/relacje/2026-01-18_turniej-ligowy/
 ├── OPIS.md              # brief, źródło, zgody, wyniki, QA — wypełniaj na bieżąco
 ├── 00_originaly/        # kopia zapasowa oryginałów, tylko do odczytu
 ├── 01_wybrane/          # po selekcji, nazwy: nr_sekwencji_opis.jpg

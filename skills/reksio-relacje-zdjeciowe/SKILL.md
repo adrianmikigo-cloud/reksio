@@ -51,7 +51,7 @@ ich na publiczną grafikę jako faktów.
 ### 1. Inwentaryzacja i oryginały
 
 - Zostaw oryginały nienaruszone; pracuj na kopiach roboczych.
-- Porządek paczki (nazwy bez polskich znaków): `zdjecia/<data>_<slug>/` z
+- Porządek paczki (nazwy bez polskich znaków): `media/zdjecia/relacje/<data>_<slug>/` z
   podfolderami `00_originaly/`, `01_wybrane/`, `02_obrobka/`, `03_montaze/`,
   `04_eksport/` oraz `OPIS.md` (szablon w WORKFLOW-RELACJI).
 - Policz pliki, usuń dokładne duplikaty i techniczne niewypały z kopii

@@ -31,6 +31,9 @@ lista odrzuconych z uzasadnieniem: `README.md` (sekcja „Czego nie wgrywamy”)
 - Zero duplikacji danych na stronie Reksia: jedno centralne źródło
   (wzorzec `club-data.js` z `www31`), zero inline CSS.
 - Zdjęcia tylko autentyczne klubowe; grafik/ceny/wyniki tylko zweryfikowane.
+- Struktura katalogów (strona/projekty/media) — `STRUKTURA.md`: źródła w `media/`,
+  kopie deploy w `site/assets/` / `projects/<slug>/eksport/`, oryginały poza gitem;
+  każda paczka medialna/projektowa ma `OPIS.md` (źródła, zgody, licencje, QA).
 
 ## Źródła historyczne
 

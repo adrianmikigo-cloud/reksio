@@ -61,10 +61,10 @@ Zasady praktyczne:
 
 ## Nazewnictwo i archiwum projektu
 
-W repo produkcyjnym (np. przyszłym `site/` lub osobnym folderze rolek):
+W repo produkcyjnym (kanonicznie wg `STRUKTURA.md`):
 
 ```text
-reels/2026-12-19_nabor-kickboxing-9x16/
+media/wideo/rolki/2026-12-19_nabor-kickboxing-9x16/
 ├── master_v1.mp4            # 1080x1920
 ├── master_v1_pl.srt         # napisy PL
 ├── cover_v1.jpg             # okładka 1080x1920
