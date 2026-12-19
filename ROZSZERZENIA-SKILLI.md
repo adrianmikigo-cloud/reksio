@@ -1,6 +1,6 @@
 # Rozszerzenia skilli Reksia — cinematic / animation / web design / programowanie / grafika reklamowa
 
-Stan po instalacji P1 (2026-12-19): repo ma **40 aktywnych skilli** (w tym pakiet rolek FB/IG poniżej)
+Stan po instalacji P1 (2026-12-19): repo ma **50 aktywnych skilli** (w tym pakiet rolek FB/IG oraz grafika/logo/animacje 2D poniżej)
 (`npx skills list`). Zasada: rdzeń decyduje — `reksio-fight-team` + własne
 Kowalski Skills + Emil core; rozszerzenia są doradcze/pomocnicze.
 Ciężkie pakiety (wideo, WebGL) instalujemy **per projekt**, nie do rdzenia —
@@ -30,7 +30,9 @@ zewnętrznej, instalacja na żądanie jedną komendą niżej) · ❌ świadomie 
 | `find-animation-opportunities`, `remove-animations` | Emil (nowe w Reksiu) | ✅ P1 | Gdzie animować / co zdjąć — audyt ruchu strony |
 | `prototype` | Emil | ✅ P1 | Kilka wersji komponentu naraz (Twój wzorzec wwwNN!) |
 | `interrupt-ui`, `ui-research` | Emil upstream (nowsze niż lock w 01) | 🚧 Tier 2 | Przerywalność animacji; research UI przed budową |
-| `lottie-animations`, `svg-animations` | freshtechbro / supermemory (02/03) | 🚧 Tier 2 | Lekkie animacje ikon/obserwowalnych CTA w socialu i na stronie |
+| `lottie-animations` | freshtechbro (02/03) | ✅ P1 | Animacje 2D keyframe jako JSON (ikony, loadery, sting) |
+| `svg-animations` | supermemoryai (02/03) | ✅ P1 | CSS/SMIL w SVG: draw-on ścieżki, morph, ikony |
+| **`reksio-animacje-2d`** ⭐ własny | `skills/reksio-animacje-2d` | ✅ P1 | Przepisy keyframe: CSS/GSAP/Lottie/SVG/Remotion, logo sting, lower-thirds |
 | `rive-interactive`, `threejs-webgl`, `react-three-fiber`, `babylonjs-engine`, `motion-framer` | freshtechbro (02/03) | 🚧 Tier 2/3 | Tylko gdy projekt świadomie idzie w 3D/interaktywne hero; framer/react = migracja stacku |
 
 ## 🎨 Web design
@@ -72,6 +74,14 @@ selekcja z `obra/superpowers` wyżej.
 | `photo-editing-craft`, `photo-retouch-master` | `twbst/agent-media-craft` + `aipiratesMunich` (03N) | 🚧 Tier 2 | Retusz **prawdziwych** zdjęć klubowych. ⚠️ Czerwona linia Reksia bez zmian: zero AI-fotografii udających autentyk (`reksio-fight-team`) |
 | `figma` (z hyperframes) | `heygen-com/hyperframes` | 🚧 Tier 2 | Tylko przy workflow w Figmie |
 | `brand-guidelines` | `anthropics/skills` | ❌ jako-is | To brand **Anthropic**, nie Reksia. Docelowo: własny skill `reksio-brand` (logo/kolory/fonty po potwierdzeniu — patrz „Do potwierdzenia" w `FAKTY.md`) |
+
+### Aktualizacja: logo + grafika ze zdjęć + napisy (zainstalowane)
+
+- ✅ **`reksio-grafika-reklamowa`** ⭐ własny — logo (koncepty), plakaty ze zdjęć, efekty, typografia PL (przepisy: `skills/reksio-grafika-reklamowa/references/EFEKTY-I-TYPOGRAFIA.md`)
+- ✅ `logo-design` (`kaankiziltug/logo-design-skill`) — brief → 3 koncepty SVG → testy 16px/mono → kit; `logo-generator` (`op7418`) — szybkie warianty/showcase
+- ✅ `kinetic-typography` (`iart-ai`) — animowane napisy (generowanie napisów w ruchu)
+- ✅ `photo-editing-craft` (`aipiratesMunich`, z 03N), `photo-retouch-master` (`twbst`, z 03N), `algorithmic-art` (Anthropic) — grafika ze zdjęć i tła generatywne
+- 🚧 Tier 2 dalej: `ai-photo-restyler` (anime-restyle zdjęć; tylko jako jawna kreacja), `rive-interactive`, `diffusionstudio/lottie` (`text-to-lottie`, precyzyjny dialekt JSON), `Darkshanu/motion-graphics-skills` (kompilator keyframe RK4), `theme-factory`
 
 ## Komendy „na żądanie" (Tier 2 → P1 w tym repo)
 

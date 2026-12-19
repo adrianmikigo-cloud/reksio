@@ -12,6 +12,8 @@ Pełny pakiet dla wszystkich projektów www jest w repo `adrianmikigo-cloud/01`
 | Skill | Opis |
 | --- | --- |
 | [`reksio-reels`](reksio-reels/SKILL.md) | Rolki FB/IG 9:16: produkcja Remotion/HyperFrames, napisy PL, muzyka, zgody, publikacja i archiwum (patrz `references/SPECS-ROLEK.md`) |
+| [`reksio-grafika-reklamowa`](reksio-grafika-reklamowa/SKILL.md) | Logo/koncepty SVG, plakaty ze zdjęć klubowych, efekty reklamowe i typografia PL (patrz `references/EFEKTY-I-TYPOGRAFIA.md`) |
+| [`reksio-animacje-2d`](reksio-animacje-2d/SKILL.md) | Proste animacje 2D keyframe: CSS/GSAP/Lottie/SVG, logo sting, napisy kinetyczne (patrz `references/KEYFRAME-PRZEPISY.md`) |
 | [`reksio-fight-team`](reksio-fight-team/SKILL.md) | ⭐ Projektowy: fakty REKSIO Fight Team (trenerzy, dyscypliny, grafik Skarszewy/Starogard, media FB/IG), struktura strony www31, czerwone linie. Detale: [`references/FAKTY.md`](reksio-fight-team/references/FAKTY.md) |
 | [`strony-www`](strony-www/SKILL.md) | Budowa stron www od zera: stack, sekcje one-page, design system, animacje, RWD, formularze |
 | [`motion-design`](motion-design/SKILL.md) | Celowe animacje, choreografia, springs, reduced motion, dostępność i wydajność ruchu |
@@ -51,6 +53,12 @@ skills/
 ├── reksio-reels/
 │   ├── SKILL.md
 │   └── references/SPECS-ROLEK.md
+├── reksio-grafika-reklamowa/
+│   ├── SKILL.md
+│   └── references/EFEKTY-I-TYPOGRAFIA.md
+├── reksio-animacje-2d/
+│   ├── SKILL.md
+│   └── references/KEYFRAME-PRZEPISY.md
 ├── strony-www/
 │   └── SKILL.md      # wymagane: frontmatter (name, description) + instrukcje
 ├── motion-design/

@@ -20,6 +20,8 @@ media, `www31` redesign 8×7) miały jeden, tylko-reksiowy zestaw skilli.
 | `web-deploy` | Publikacja GitHub Pages / Vercel + weryfikacja na żywo |
 | `tresci-z-internetu` | Prawdziwe media z FB/IG klubu: licencje, weryfikacja, atrybucja |
 | **`reksio-reels`** ⭐ własny | Rolki FB/IG 9:16: produkcja Remotion/HyperFrames, napisy PL, muzyka, zgody rodziców, publikacja. Szczegóły: `skills/reksio-reels/references/SPECS-ROLEK.md` |
+| **`reksio-grafika-reklamowa`** ⭐ własny | Logo (koncepty SVG), plakaty ze zdjęć klubowych, efekty reklamowe/plakatowe, typografia i napisy PL |
+| **`reksio-animacje-2d`** ⭐ własny | Proste animacje 2D z keyframe: CSS/GSAP, Lottie, SVG draw-on, logo sting, napisy kinetyczne |
 
 ### ✅ Zewnętrzne — Emil Kowalski, tylko podzbiór webowy (12 szt., `.claude/skills/`)
 
@@ -35,7 +37,11 @@ o audyt/prototypowanie ruchu. Zapięte w `skills-lock.json`.
 `frontend-design` + `web-design-guidelines` (web design), `webapp-testing`
 (programowanie). **Pakiet rolek FB/IG**: własny `reksio-reels` (w `skills/`) +
 Remotion ×8, HyperFrames ×5, `video-edit-master`, `slack-gif-creator`.
-Razem z rdzeniem: **40 aktywnych skilli**.
+**Grafika/logo/animacje 2D**: własne `reksio-grafika-reklamowa` +
+`reksio-animacje-2d`, `logo-design` + `logo-generator`, `kinetic-typography`,
+`lottie-animations`, `svg-animations`, `photo-editing-craft`,
+`photo-retouch-master`, `algorithmic-art`.
+Razem z rdzeniem: **50 aktywnych skilli**.
 
 ### ❌ Czego nie wgrywamy (i dlaczego)
 
@@ -78,6 +84,16 @@ npx skills add heygen-com/hyperframes -p -y --copy -a claude-code --skill hyperf
 npx skills add twbst/agent-media-craft -p -y --copy -a claude-code --skill video-edit-master
 npx skills add anthropics/skills -p -y --copy -a claude-code --skill slack-gif-creator
 
+# 1d) Grafika ze zdjęć / logo / animacje 2D / napisy:
+npx skills add kaankiziltug/logo-design-skill -p -y --copy -a claude-code --skill logo-design
+npx skills add op7418/logo-generator-skill -p -y --copy -a claude-code --skill logo-generator
+npx skills add iart-ai/kinetic-typography-skills -p -y --copy -a claude-code --skill kinetic-typography
+npx skills add freshtechbro/claudedesignskills -p -y --copy -a claude-code --skill lottie-animations
+npx skills add supermemoryai/skills -p -y --copy -a claude-code --skill svg-animations
+npx skills add aipiratesMunich/photo-editing-craft -p -y --copy -a claude-code --skill photo-editing-craft
+npx skills add twbst/agent-media-craft -p -y --copy -a claude-code --skill photo-retouch-master
+npx skills add anthropics/skills -p -y --copy -a claude-code --skill algorithmic-art
+
 # 2) Własne skille Reksia (z tego repo, do dowolnego projektu):
 npx skills add adrianmikigo-cloud/reksio            # wszystkie własne
 npx skills add adrianmikigo-cloud/reksio --skill reksio-fight-team
@@ -95,7 +111,7 @@ to symlinki do `skills/<nazwa>` (jedno źródło prawdy).
 ```
 .
 ├── AGENTS.md                  # zasady dla agentów pracujących w tym repo
-├── skills/                    # własne: reksio-fight-team, reksio-reels + 6 z pakietu Kowalski Skills
+├── skills/                    # własne: reksio-fight-team, reksio-reels, reksio-grafika-reklamowa, reksio-animacje-2d + 6 z Kowalski Skills
 │   ├── reksio-fight-team/     # SKILL.md + references/FAKTY.md (dane klubu)
 │   └── reksio-reels/          # SKILL.md + references/SPECS-ROLEK.md (format 9:16)
 ├── ROZSZERZENIA-SKILLI.md     # mapa kategorii + Tier 2 z komendami

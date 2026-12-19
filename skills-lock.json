@@ -1,5 +1,13 @@
 {
   "skills": {
+    "algorithmic-art": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "4a85abfeaa09f2dd2c4b76c85d57b65f61dc10d55c3cca245989cee8897c2be5",
+      "installMode": "copy",
+      "skillPath": "skills/algorithmic-art/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
     "animate": {
       "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
       "computedHash": "5aaabe90aed10d2d3b0863e55aa97771454848e14ec9b6963923332facb06f5f",
@@ -112,6 +120,38 @@
       "source": "emilkowalski/skills",
       "sourceType": "github"
     },
+    "kinetic-typography": {
+      "commit": "d87bc83a5f143e6277738d6745b238aae408751d",
+      "computedHash": "700a13702481f1345e29c2c4a918f52826032774aa2036711d4c0ee0fa9a5f2e",
+      "installMode": "copy",
+      "skillPath": "skills/kinetic-typography/SKILL.md",
+      "source": "iart-ai/kinetic-typography-skills",
+      "sourceType": "github"
+    },
+    "logo-design": {
+      "commit": "9e92d677c1c4b971c13f492d62d81a3de7d27442",
+      "computedHash": "1e43981509936ee4ba378f9cff590f5e547a6ed3d8b9a65ece6a43473b671ed1",
+      "installMode": "copy",
+      "skillPath": "skills/logo-design/SKILL.md",
+      "source": "kaankiziltug/logo-design-skill",
+      "sourceType": "github"
+    },
+    "logo-generator": {
+      "commit": "bf4e9ac4d4428bda261afcfe981871ceb92d94e6",
+      "computedHash": "35bf90a714e1fa698cc0f9875d2dc02e4fd6d359d3bc64ee7c99c7dea738d326",
+      "installMode": "copy",
+      "skillPath": "SKILL.md",
+      "source": "op7418/logo-generator-skill",
+      "sourceType": "github"
+    },
+    "lottie-animations": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "fd15f9bdf4fc749b57dd0179e2a2a8b2b98eb6245375bac10f28da0ecc9ac1e1",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/lottie-animations/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
     "media-use": {
       "commit": "ce49e722f5477f759680502f54e63334672c6db8",
       "computedHash": "a04f23ccee0ae06d2dc06c9895e2d2f181feee3ffda024869d56908d326a3ddb",
@@ -126,6 +166,22 @@
       "installMode": "copy",
       "skillPath": "skills/mobile-native/SKILL.md",
       "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "photo-editing-craft": {
+      "commit": "448f34fc8e53f406e8c002cf061c0471fe6030c2",
+      "computedHash": "6316c6ea72a29cb7d727723861d66e016a15783f58836387a76ab9fdad4e8016",
+      "installMode": "copy",
+      "skillPath": "SKILL.md",
+      "source": "aipiratesMunich/photo-editing-craft",
+      "sourceType": "github"
+    },
+    "photo-retouch-master": {
+      "commit": "d12eaa46c2628b5bcdd02230a67dcb6f8af20fc1",
+      "computedHash": "fa998b13d0104f6f3a1ed0fea8c3bf826e4a3a94fc09fba4b8fc11fd04b90150",
+      "installMode": "copy",
+      "skillPath": "skills/photo-retouch-master/SKILL.md",
+      "source": "twbst/agent-media-craft",
       "sourceType": "github"
     },
     "prototype": {
@@ -230,6 +286,14 @@
       "installMode": "copy",
       "skillPath": "skills/slideshow/SKILL.md",
       "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "svg-animations": {
+      "commit": "529d3bd632bae70651f74a75eb34eb56b6228ac2",
+      "computedHash": "83236c4e59c4b936eec6a611e66b23158a16a3eec088c7c8da630e510e26f987",
+      "installMode": "copy",
+      "skillPath": "svg-animations/SKILL.md",
+      "source": "supermemoryai/skills",
       "sourceType": "github"
     },
     "video-edit-master": {
