@@ -19,6 +19,7 @@ media, `www31` redesign 8×7) miały jeden, tylko-reksiowy zestaw skilli.
 | `web-quality` | Audyt przed publikacją (a11y, SEO, wydajność) |
 | `web-deploy` | Publikacja GitHub Pages / Vercel + weryfikacja na żywo |
 | `tresci-z-internetu` | Prawdziwe media z FB/IG klubu: licencje, weryfikacja, atrybucja |
+| **`reksio-reels`** ⭐ własny | Rolki FB/IG 9:16: produkcja Remotion/HyperFrames, napisy PL, muzyka, zgody rodziców, publikacja. Szczegóły: `skills/reksio-reels/references/SPECS-ROLEK.md` |
 
 ### ✅ Zewnętrzne — Emil Kowalski, tylko podzbiór webowy (12 szt., `.claude/skills/`)
 
@@ -32,7 +33,9 @@ o audyt/prototypowanie ruchu. Zapięte w `skills-lock.json`.
 
 `gsap-scrolltrigger` (cinematic/animacja), `canvas-design` (grafika reklamowa),
 `frontend-design` + `web-design-guidelines` (web design), `webapp-testing`
-(programowanie). Razem z rdzeniem: **24 aktywne skille**.
+(programowanie). **Pakiet rolek FB/IG**: własny `reksio-reels` (w `skills/`) +
+Remotion ×8, HyperFrames ×5, `video-edit-master`, `slack-gif-creator`.
+Razem z rdzeniem: **40 aktywnych skilli**.
 
 ### ❌ Czego nie wgrywamy (i dlaczego)
 
@@ -45,9 +48,13 @@ o audyt/prototypowanie ruchu. Zapięte w `skills-lock.json`.
 
 ### 🚧 Tier 2 — kandydaci na później (nie instalujemy teraz)
 
-- Emil: `prototype`, `find-animation-opportunities`, `remove-animations`, `ui-research`, `interrupt-ui`
-- Własne, gdyby doszły potrzeby klubu: synchronizacja grafiku z Kalendarzem Google,
-  kreator postów FB/IG z zatwierdzonych faktów, walidator pliku danych klubu (jak `check-data.mjs` w www32).
+Pełna mapa kategorii (cinematic / animation / web design / programowanie /
+grafika reklamowa) z gotowymi komendami: [`ROZSZERZENIA-SKILLI.md`](ROZSZERZENIA-SKILLI.md).
+W skrócie: reszta pakietów wideo (`remotion-docs/maps/saas/...`, HyperFrames
+`figma`/`reverse-any-video`/`style-sampling` — rdzeń rolek już jest), Emil
+`ui-research`/`interrupt-ui`, selekcja z `obra/superpowers`, `ui-ux-pro-max`,
+retusz zdjęć z `03N`. Własne na przyszłość: `reksio-brand`, synchronizacja
+grafiku z Kalendarzem Google, walidator pliku danych klubu (jak `check-data.mjs` w www32).
 
 ## Instalacja / odtworzenie
 
@@ -64,6 +71,12 @@ npx skills add emilkowalski/skills -p -y --copy -a claude-code \
 npx skills add freshtechbro/claudedesignskills -p -y --copy -a claude-code --skill gsap-scrolltrigger
 npx skills add anthropics/skills -p -y --copy -a claude-code --skill canvas-design --skill frontend-design --skill webapp-testing
 npx skills add vercel-labs/agent-skills -p -y --copy -a claude-code --skill web-design-guidelines
+
+# 1c) Pakiet rolek FB/IG:
+npx skills add remotion-dev/skills -p -y --copy -a claude-code --skill remotion-best-practices --skill remotion-create --skill remotion-render --skill remotion-captions --skill remotion-markup --skill remotion-multimedia --skill remotion-elements --skill remotion-studio
+npx skills add heygen-com/hyperframes -p -y --copy -a claude-code --skill hyperframes --skill hyperframes-cli --skill hyperframes-registry --skill media-use --skill slideshow
+npx skills add twbst/agent-media-craft -p -y --copy -a claude-code --skill video-edit-master
+npx skills add anthropics/skills -p -y --copy -a claude-code --skill slack-gif-creator
 
 # 2) Własne skille Reksia (z tego repo, do dowolnego projektu):
 npx skills add adrianmikigo-cloud/reksio            # wszystkie własne
@@ -82,13 +95,14 @@ to symlinki do `skills/<nazwa>` (jedno źródło prawdy).
 ```
 .
 ├── AGENTS.md                  # zasady dla agentów pracujących w tym repo
-├── skills/                    # własne: reksio-fight-team + 6 z pakietu Kowalski Skills
-│   └── reksio-fight-team/
-│       ├── SKILL.md
-│       └── references/FAKTY.md   # zweryfikowane dane klubu + „do potwierdzenia”
-├── .claude/skills/            # Emil (kopie, wg skills-lock.json) + symlinki własnych
+├── skills/                    # własne: reksio-fight-team, reksio-reels + 6 z pakietu Kowalski Skills
+│   ├── reksio-fight-team/     # SKILL.md + references/FAKTY.md (dane klubu)
+│   └── reksio-reels/          # SKILL.md + references/SPECS-ROLEK.md (format 9:16)
+├── ROZSZERZENIA-SKILLI.md     # mapa kategorii + Tier 2 z komendami
+├── AUDYT-SKILLI.md            # audyt skilli z repo 01/02Bielon/03N
+├── .claude/skills/            # zainstalowane zewnętrzne (wg skills-lock.json) + symlinki własnych
 ├── .agents/skills/            # symlinki (kanoniczna ścieżka jak w repo 01)
-└── skills-lock.json           # lockfile instalacji Emila
+└── skills-lock.json           # lockfile instalacji zewnętrznych
 ```
 
 ## Następne kroki

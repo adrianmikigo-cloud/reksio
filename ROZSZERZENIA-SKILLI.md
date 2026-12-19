@@ -1,6 +1,6 @@
 # Rozszerzenia skilli Reksia — cinematic / animation / web design / programowanie / grafika reklamowa
 
-Stan po instalacji P1 (2026-12-19): repo ma **24 aktywne skille**
+Stan po instalacji P1 (2026-12-19): repo ma **40 aktywnych skilli** (w tym pakiet rolek FB/IG poniżej)
 (`npx skills list`). Zasada: rdzeń decyduje — `reksio-fight-team` + własne
 Kowalski Skills + Emil core; rozszerzenia są doradcze/pomocnicze.
 Ciężkie pakiety (wideo, WebGL) instalujemy **per projekt**, nie do rdzenia —
@@ -14,9 +14,11 @@ zewnętrznej, instalacja na żądanie jedną komendą niżej) · ❌ świadomie 
 | Skill | Źródło | Status | Do czego Reksiowi |
 | --- | --- | --- | --- |
 | `gsap-scrolltrigger` | `freshtechbro/claudedesignskills` (masz w 02/03) | ✅ P1 | Kinowe sekcje strony: pinned scroll, parallax, reveals — stack www31 |
-| `remotion-*` (14) | `remotion-dev/skills` (02/03) | 🚧 Tier 2 | Programowalne wideo: intro/outro, rolki z grafikiem, napisy do walk |
-| `hyperframes-*` (9): `hyperframes`, `media-use`, `slideshow`, `reverse-any-video`, `figma`… | `heygen-com/hyperframes` (02/03) | 🚧 Tier 2 | HTML→wideo, slideshow z turnieju, obróbka klipów z telefonu |
-| `blender-cinema-craft`, `video-edit-master` | `twbst/agent-media-craft` (03N `.agents`) | 🚧 Tier 2 | Montaż filmowy / Blender — przy produkcji filmiku klubowego |
+| **`reksio-reels`** ⭐ własny | `skills/reksio-reels` w tym repo | ✅ P1 rolek | Format rolek 9:16, napisy PL, muzyka, zgody rodziców, checklist FB+IG ([SPECS](skills/reksio-reels/references/SPECS-ROLEK.md)) |
+| `remotion-*` (8/14: best-practices, create, render, captions, markup, multimedia, elements, studio) | `remotion-dev/skills` (02/03) | ✅ P1 rolek | Programowalne wideo: intro/outro, rolki z grafikiem, napisy do walk. Reszta Tier 2: docs, maps, saas, interactivity, license, upgrade |
+| `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `slideshow` | `heygen-com/hyperframes` (02/03) | ✅ P1 rolek | HTML→wideo i slideshow z turnieju. Tier 2: `figma`, `reverse-any-video`, `style-sampling`, `remotion-to-hyperframes`, `agent-wrapped` |
+| `video-edit-master` | `twbst/agent-media-craft` (03N `.agents`) | ✅ P1 rolek | Montaż surowych klipów z telefonu pod rolkę |
+| `blender-cinema-craft` | `twbst/agent-media-craft` (03N `.agents`) | 🚧 Tier 2 | Blender/filmik klubowy — poza formatem rolek |
 | `comfyui` | `NousResearch/hermes-agent` (02/03) | 🚧 Tier 2/3 | Generatywne pipeline'y — ciężkie, tylko świadomy projekt |
 | `youtube-downloader` | `daymade/claude-code-skills` (02/03) | ❌ | Tylko pobieranie; prawa do cudzych filmów — nie do Reksia |
 
@@ -65,7 +67,7 @@ selekcja z `obra/superpowers` wyżej.
 | Skill | Źródło | Status | Do czego |
 | --- | --- | --- | --- |
 | `canvas-design` | `anthropics/skills` | ✅ P1 | Plakaty PNG/PDF: turnieje, nabór, grafik zajęć |
-| `slack-gif-creator` | `anthropics/skills` (masz w 02/03) | 🚧 Tier 2 | Animowane GIF-y do social (konwencje Slacka → adaptacja FB/IG) |
+| `slack-gif-creator` | `anthropics/skills` (masz w 02/03) | ✅ P1 rolek | Teaser GIF wycięty z rolki (konwencje Slacka → adaptacja FB/IG) |
 | `algorithmic-art` | `anthropics/skills` (02/03) | 🚧 Tier 2 | Generatywne tła p5.js pod kampanie |
 | `photo-editing-craft`, `photo-retouch-master` | `twbst/agent-media-craft` + `aipiratesMunich` (03N) | 🚧 Tier 2 | Retusz **prawdziwych** zdjęć klubowych. ⚠️ Czerwona linia Reksia bez zmian: zero AI-fotografii udających autentyk (`reksio-fight-team`) |
 | `figma` (z hyperframes) | `heygen-com/hyperframes` | 🚧 Tier 2 | Tylko przy workflow w Figmie |
