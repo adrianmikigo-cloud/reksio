@@ -123,3 +123,19 @@ Pliki `04_eksport/proms_01_...`–`proms_10_...` (1080×1920) + arkusz `proms_ko
 10. **Wspólna siła** — kolaż warstwowy (duch podium + ogłoszenie + grupowe na dole).
 
 Format 9:16 jak w galerii referencyjnej. Sylwetki = maski podglądowe (finał/A4 po wyborze wariantu).
+
+## Poprawa jakości — 3 testy po uwadze „słabe, nie wyszło dobrze”
+
+Seria `proms_01–10` została odebrana jako słaba: napisy nachodziły na stopnie podium i nogi, sylwetki miały miękkie/poszarpane krawędzie, a warstw było za dużo naraz. Testy `poprawa_01–03` (1080×1920, arkusz `poprawa_kontakt_3.jpg`) stosują czystsze zasady:
+
+1. **poprawa_01 Siła. Charakter. Walka.** — jedno ostre wycięcie podium z cieniem, ciemne tło, napis tylko w dolnej ciemnej strefie (bez nachodzenia na stopnie).
+2. **poprawa_02 Zostań sponsorem** — pełne zdjęcie (bez wycinania), napis w dolnej przyciemnionej strefie pod stopniami.
+3. **poprawa_03 Bez wymówek** — pełne zdjęcie czarno-białe, strefy tekstu u góry i na dole.
+
+Po akceptacji kierunku seria „proms” zostanie przerobiona w tym standardzie i podmieniona na Pages; obecne pliki zostają w historii paczki.
+
+## Seria „proms2” — przerobiona jakość (po uwadze użytkownika)
+
+Pliki `04_eksport/proms2_01_...`–`proms2_10_...` (1080×1920) + arkusz `proms2_kontakt_10.jpg`. Ta sama dziesiątka haseł co seria „proms”, wykonana w standardzie testów „poprawa”: ostrzejsze sylwetki (blur 5) z cieniem i delikatną poświatą konturu, jeden bohater na grafikę, napisy wyłącznie w ciemnych strefach (bez nachodzenia na stopnie podium i twarze), pełne zdjęcia tam, gdzie wycięcie nie jest potrzebne. Po scaleniu zastępuje sekcję „proms” (v1) na stronie Pages; pliki v1 zostają w paczce jako historia.
+
+1. Siła. Charakter. Walka. · 2. Podium (pełne zdjęcie) · 3. Do końca · 4. Bez wymówek (B&W) · 5. Razem na macie · 6. Zostań sponsorem (pełne zdjęcie) · 7. Partnerstwo ma moc (pełne zdjęcie grupowe) · 8. Każda runda · 9. Hart ducha · 10. Wspólna siła.
