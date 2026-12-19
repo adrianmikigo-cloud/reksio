@@ -45,3 +45,11 @@ Oryginały wszystkich 111 zdjęć zostają w `media/zdjecia/01/`; selekcja to ko
 - `04_eksport/plakat_turniej_1080x1350.jpg` — plakat social 4:5: podium (hero) + ogłoszenie wyniku + grupowe + napis „EMOCJE NA MACIE I PODIUM” + logo klubu na białym badge'u. Kopia w `media/grafika/plakaty/`.
 - `04_eksport/plakat_turniej_A4_2551x3579.jpg` — ten sam układ w proporcjach A4 ze spadem 3 mm (216x303 mm @300 dpi), RGB. Kopia w `media/grafika/plakaty/`. Uwaga: źródłowe logo ma 447 px, więc przy dużym druku znak będzie miękki; do druku profesjonalnego warto podmienić logo na SVG/wyższy eksport, gdy powstanie.
 - Tekst plakatu jest ogólny (bez nazwy turnieju, daty, miejsca i wyników) — przed użyciem jako zapowiedzi wydarzenia uzupełnić prawdziwe dane ze źródła klubu.
+
+## Propozycje efektów — podglądy (1080x1350, `04_eksport/`)
+
+- `efekt_A_przenikanie_1080x1350.jpg` — **przenikanie bez dymu**: podium (góra) miękko przechodzi w kadry ogłaszania wyników, a dalej w zdjęcie grupowe (gradientowe przejścia między zdjęciami, efekt double-exposure w środkowym pasie).
+- `efekt_B_podium_na_grupowym_z_dymem_1080x1350.jpg` — **z dymem (fight night)**: zdjęcie grupowe rozmyte i przyciemnione jako tło; kadrowane podium z zawodnikami na pierwszym planie z miękko wtapianą krawędzią (symulacja wycięcia); dym i iskry u podstawy podium; czerwona linia, pasek tytułowy i logo na białym badge’u.
+- `efekt_C_podium_na_grupowym_bez_dymu_1080x1350.jpg` — ta sama kompozycja co B **bez dymu**: jaśniejsze, spokojne tło grupowe; wersja „czystego miksu”.
+
+Uwaga techniczna: podglądy B/C symulują wycięcie postaci miękką krawędzią przenikania. Lokalne automatyczne wycinanie (grabCut, segmentacja MediaPipe) testowane na tym kadrze dało słabe krawędzie przy pełnych postaciach i nie nadaje się jako finał —prawdziwe ostre wycięcie alpha do wersji A4/druku wymaga ręcznego dopracowania (np. Photopea / remove.bg), a potem podmiany warstwy fg w układzie B/C. Efekt można miksować: np. B + „duch” ogłoszenia wyniku z A w tle za podium.
