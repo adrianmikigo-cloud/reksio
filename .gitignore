@@ -1,0 +1,22 @@
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+.next/
+*.log
+*.psd
+*.ai
+*.sketch
+*.fig
+
+# Ciężkie oryginały klubowe poza gitem (pełna mapa: STRUKTURA.md)
+media/zdjecia/_inbox/*
+!media/zdjecia/_inbox/.gitkeep
+!media/zdjecia/_inbox/README.md
+media/**/00_originaly/
+media/wideo/klipy-zrodlowe/*
+!media/wideo/klipy-zrodlowe/.gitkeep
+!media/wideo/klipy-zrodlowe/README.md
