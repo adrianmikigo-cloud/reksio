@@ -53,3 +53,20 @@ Oryginały wszystkich 111 zdjęć zostają w `media/zdjecia/01/`; selekcja to ko
 - `efekt_C_podium_na_grupowym_bez_dymu_1080x1350.jpg` — ta sama kompozycja co B **bez dymu**: jaśniejsze, spokojne tło grupowe; wersja „czystego miksu”.
 
 Uwaga techniczna: podglądy B/C symulują wycięcie postaci miękką krawędzią przenikania. Lokalne automatyczne wycinanie (grabCut, segmentacja MediaPipe) testowane na tym kadrze dało słabe krawędzie przy pełnych postaciach i nie nadaje się jako finał —prawdziwe ostre wycięcie alpha do wersji A4/druku wymaga ręcznego dopracowania (np. Photopea / remove.bg), a potem podmiany warstwy fg w układzie B/C. Efekt można miksować: np. B + „duch” ogłoszenia wyniku z A w tle za podium.
+
+## Propozycje hollywoodzkie — 10 efektów (podglądy 1080x1350)
+
+Pliki `04_eksport/hollywood_01_...`–`hollywood_10_...` + arkusz `hollywood_kontakt_10.jpg`:
+
+1. **Bohater** — promienie światła za podium, duży tytuł, napisy końcowe (billing) i logo.
+2. **Wybuch** — radialne smugi akcji + iskry za podium.
+3. **Ukośny split** — diagonalne, poszarpane cięcie: podium (góra) / mata z ogłoszeniem (dół).
+4. **Noir** — czarno-biały kadr, stożek reflektora, cień żaluzji; jedyna barwa to czerwień paska/logo.
+5. **Retro** — sepia, kropki halftone i ziarno filmowe, tytuł w stylu retro.
+6. **Neon** — czerwono-cyjanowa poświata konturów podium i świecąca siatka podłogi.
+7. **Podwójna ekspozycja** — „duch” ogłoszenia wyniku i grupowego prześwituje za ostrym podium.
+8. **Pop-art** — żółta gwiazda-wybuch, gruba biała obwódka postaci, komiksowy napis „WALKA!”.
+9. **Teaser** — minimalizm: ciemne, rozmyte tło, małe podium na dole, dużo pustej przestrzeni, logo na dole.
+10. **Epic sky** — dramatyczne niebo o zachodzie ze słońcem za podium, złoty tytuł serif, billing.
+
+Uwagi: to podglądy kierunków (wycięcie podium symulowane miękką krawędzią, jak w propozycjach A/B/C). Po wyborze numeru/variantu robię wersję finalną: dopracowanie wycięcia, opcjonalny mix elementów (np. 7+2), A4 i 9:16.
