@@ -104,3 +104,22 @@ Pliki `04_eksport/kolejne_01_...`–`kolejne_10_...` + arkusz `kolejne_kontakt_1
 10. **Finał mix 2** — duchy w tle, dym, podium i ogłoszenie warstwowo; napis „FIGHT TEAM” wypełniony zdjęciem na dole.
 
 Jak poprzednio: podglądy z maskami sylwetek; finał wybranego wariantu = dopracowane wycięcie + A4/9:16 na życzenie.
+
+## Seria „proms” — 10 grafik 1080×1920 w stylu galerii ReksioProms
+
+Inspiracja (link od użytkownika): https://adrianmikigo-cloud.github.io/05/ReksioProms/ — galeria 52 grafik promocyjnych (ciemnogradowe tła, czerwień, dym, wielokrotne warstwy tych samych postaci w różnych skalach/opacity, duże napisy, logo u góry, warianty sponsorskie z dolnym panelem). Nowe grafiki wykonano od zera z fotografii turniejowych z tej paczki i logo klubu (`media/grafika/logo/`) — nie kopiowano plików z tamtej galerii.
+
+Pliki `04_eksport/proms_01_...`–`proms_10_...` (1080×1920) + arkusz `proms_kontakt_10.jpg`:
+
+1. **Siła. Charakter. Walka.** — podium jako duch w tle + ostre podium; napis schodkowy na dole.
+2. **Podium** — konturowy napis XXL za wyciętym podium.
+3. **Do końca** — ogłoszenie wyników duże u góry + podium na dole z lewej.
+4. **Bez wymówek** — wersja czarno-biała (jak w galerii), kolorowe tylko logo i akcent napisu.
+5. **Razem na macie** — duch podium u góry, podium środek, grupowe na dole.
+6. **Zostań sponsorem** — styl sponsorski: dolne przyciemnienie, duży napis, oddziały (Skarszewy • Starogard Gdański) i zweryfikowany IG `@reksio_fight_team`; bez wymyślonych danych kontaktowych i logotypów sponsorów.
+7. **Partnerstwo ma moc** — grupowe w tle + podium; napis sponsorski na dole (+ IG).
+8. **Każda runda** — konturowe napisy za wycięciem ogłoszenia wyników.
+9. **Hart ducha** — wielki wycięty mistrz przy lewej krawędzi na rozmytym ogłoszeniu, dym i iskry.
+10. **Wspólna siła** — kolaż warstwowy (duch podium + ogłoszenie + grupowe na dole).
+
+Format 9:16 jak w galerii referencyjnej. Sylwetki = maski podglądowe (finał/A4 po wyborze wariantu).
