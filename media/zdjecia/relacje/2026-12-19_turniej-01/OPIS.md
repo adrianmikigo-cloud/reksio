@@ -87,3 +87,20 @@ Pliki `04_eksport/warstwy_01_...`–`warstwy_10_...` + arkusz `warstwy_kontakt_1
 10. **Finał bez ramek** — miks: grupowe w tle, podium środek, ogłoszenie lewy dół, mistrz prawy górny róg; napisy na zdjęciu.
 
 Uwaga: sylwetki wycięto maskami wielokątowymi (podglądy) — ostra krawędź alpha do finału/A4 wymaga dopracowania ręcznego, jak w poprzednich propozycjach.
+
+## Kolejna seria (kolejne_01–10) — napisy na obrazie, warstwy, nowe motywy
+
+Pliki `04_eksport/kolejne_01_...`–`kolejne_10_...` + arkusz `kolejne_kontakt_10.jpg`. Nadal: napisy i logo bezpośrednio na zdjęciu (bez ramek), wycięte sylwetki nakładane warstwowo.
+
+1. **Gigant** — podium powiększone, przycięte krawędziami kadru, na tle ogłoszenia.
+2. **Echa walki** — półprzezroczyste duchy ogłoszenia i grupowego za ostrym podium.
+3. **Złoto** — napis wypełniony zdjęciem ogłoszenia na wielkim kadrze mistrza; małe podium w rogu.
+4. **Taśma filmowa** — ukośne paski taśmy (ogłoszenie/góra, grupowe/dół) z podium pośrodku.
+5. **Pojedynek** — mistrz (lewo), ogłoszenie (prawo) i podium (dół) w trzech warstwach.
+6. **Ciemna gala** — ciemne tło grupowe, dym, poświata konturów podium, złoty napis serif na górze.
+7. **Mozaika** — sześć kadrów z miękkimi szwami (bez ramek) + podium na środku.
+8. **Pionowy napis** — litery R-E-K-S-I-O w pionie na zdjęciu podium + ogłoszenie na dole.
+9. **Schody** — podium (góra-prawo), ogłoszenie (środek-lewo), grupowe (dół) schodkowo; napis po przekątnej.
+10. **Finał mix 2** — duchy w tle, dym, podium i ogłoszenie warstwowo; napis „FIGHT TEAM” wypełniony zdjęciem na dole.
+
+Jak poprzednio: podglądy z maskami sylwetek; finał wybranego wariantu = dopracowane wycięcie + A4/9:16 na życzenie.
