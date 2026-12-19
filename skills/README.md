@@ -13,6 +13,7 @@ Pełny pakiet dla wszystkich projektów www jest w repo `adrianmikigo-cloud/01`
 | --- | --- |
 | [`reksio-reels`](reksio-reels/SKILL.md) | Rolki FB/IG 9:16: produkcja Remotion/HyperFrames, napisy PL, muzyka, zgody, publikacja i archiwum (patrz `references/SPECS-ROLEK.md`) |
 | [`reksio-grafika-reklamowa`](reksio-grafika-reklamowa/SKILL.md) | Logo/koncepty SVG, plakaty ze zdjęć klubowych, efekty reklamowe i typografia PL (patrz `references/EFEKTY-I-TYPOGRAFIA.md`) |
+| [`reksio-relacje-zdjeciowe`](reksio-relacje-zdjeciowe/SKILL.md) | Relacje foto z turniejów/wyjazdów/sali: selekcja paczek zdjęć, kolaże/montaże i plakaty z wielu fotografii (ring, grupy), podpisy FB/IG i archiwum (patrz `references/WORKFLOW-RELACJI.md`) |
 | [`reksio-animacje-2d`](reksio-animacje-2d/SKILL.md) | Proste animacje 2D keyframe: CSS/GSAP/Lottie/SVG, logo sting, napisy kinetyczne (patrz `references/KEYFRAME-PRZEPISY.md`) |
 | [`reksio-video-animacja`](reksio-video-animacja/SKILL.md) | Animowane wideo/rolki end-to-end: storyboard, techniki, voiceover/SFX, napisy auto, QA (patrz `references/TECHNIKI-I-SHOTLISTA.md`) |
 | [`reksio-fight-team`](reksio-fight-team/SKILL.md) | ⭐ Projektowy: fakty REKSIO Fight Team (trenerzy, dyscypliny, grafik Skarszewy/Starogard, media FB/IG), struktura strony www31, czerwone linie. Detale: [`references/FAKTY.md`](reksio-fight-team/references/FAKTY.md) |
@@ -57,6 +58,9 @@ skills/
 ├── reksio-grafika-reklamowa/
 │   ├── SKILL.md
 │   └── references/EFEKTY-I-TYPOGRAFIA.md
+├── reksio-relacje-zdjeciowe/
+│   ├── SKILL.md
+│   └── references/WORKFLOW-RELACJI.md
 ├── reksio-animacje-2d/
 │   ├── SKILL.md
 │   └── references/KEYFRAME-PRZEPISY.md

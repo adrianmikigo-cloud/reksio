@@ -1,6 +1,6 @@
 ---
 name: reksio-grafika-reklamowa
-description: 'Grafika reklamowa REKSIO Fight Team: logo i warianty znaku, plakaty i kreacje ze zdjęć klubowych (retusz, wycinanie postaci, efekty duotone/halftone/grain/neon), generowanie napisów i typografii po polsku. Używaj przy logo, plakacie turnieju/naboru, grafice na FB/IG, okładce rolki i kreacjach reklamowych klubu. Also matches: logo Reksio, plakat, grafika ze zdjęcia, typografia, napisy, kreacja reklamowa, poster, logo design.'
+description: 'Grafika reklamowa REKSIO Fight Team: logo i warianty znaku, plakaty i kreacje ze zdjęć klubowych, kolaże/montaże z większej liczby zdjęć, relacje foto z turniejów/wyjazdów/sali (retusz, wycinanie postaci, efekty duotone/halftone/grain/neon), generowanie napisów i typografii po polsku. Używaj przy logo, plakacie turnieju/naboru, grafice na FB/IG, okładce rolki i kreacjach reklamowych klubu. Also matches: logo Reksio, plakat, kolaż, montaż zdjęć, relacja z turnieju, grafika ze zdjęcia, typografia, napisy, kreacja reklamowa, poster, logo design.'
 license: MIT
 metadata:
   author: adrianmikigo-cloud
@@ -11,7 +11,9 @@ metadata:
 
 Grafika statyczna klubu: znak/logo, plakaty (turniej, nabór, grafik),
 kreacje FB/IG — zawsze na **prawdziwych zdjęciach klubowych** i zweryfikowanych
-danych. Fakty i czerwone linie: [`reksio-fight-team`](../reksio-fight-team/SKILL.md);
+danych. Większe paczki zdjęć, selekcję, kolaże/montaże z wielu ujęć oraz relacje
+z turniejów/wyjazdów/sali obsługuje [`reksio-relacje-zdjeciowe`](../reksio-relacje-zdjeciowe/SKILL.md);
+tutaj zostają logo, typografia i pojedynczy plakat/kreacja. Fakty i czerwone linie: [`reksio-fight-team`](../reksio-fight-team/SKILL.md);
 przepisy efektów w [`references/EFEKTY-I-TYPOGRAFIA.md`](references/EFEKTY-I-TYPOGRAFIA.md).
 
 ## Logo / znak
@@ -50,6 +52,15 @@ do akceptacji klubu**, nie jako „oficjalne" od ręki.
 5. **Eksport**: social 1080×1350 i 1080×1920 (okładki rolek/story),
    plakat ekranowy A4@~150–300 dpi proporcji; do druku dolicz spad 3 mm
    i nie obiecuj CMYK, jeśli pipeline jest RGB — zaznacz w pliku.
+
+## Większa paczka zdjęć — kiedy przejść do relacji foto
+
+Gdy materiałem jest wiele zdjęć (relacja z turnieju/wyjazdu, paczka z sali,
+ring i fotografie grupowe) albo powstaje kolaż/poster z kilku ujęć, prowadź
+pracę w `reksio-relacje-zdjeciowe`: selekcja, spójna obróbka paczki, przepisy
+montażu A–F, podpisy i archiwum. Logo, fonty i efekty z tego skilla nadal
+obowiązują w montażu — szczególnie: test glyphów PL, max 2 efekty, dane
+wydarzenia tylko z FAKTY i logo tylko potwierdzone albo jawnie jako koncept.
 
 ## Napisy / typografia (generowanie napisów)
 

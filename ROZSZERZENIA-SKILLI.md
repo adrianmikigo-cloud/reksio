@@ -1,6 +1,6 @@
 # Rozszerzenia skilli Reksia — cinematic / animation / web design / programowanie / grafika reklamowa
 
-Stan po instalacji P1 (2026-12-19): repo ma **67 aktywnych skilli** (w tym pakiet rolek FB/IG oraz grafika/logo/animacje 2D poniżej)
+Stan po instalacji P1 (2026-12-19): repo ma **68 aktywnych skilli** (w tym pakiet rolek FB/IG, grafika/logo/animacje 2D oraz relacje zdjęciowe poniżej)
 (`npx skills list`). Zasada: rdzeń decyduje — `reksio-fight-team` + własne
 Kowalski Skills + Emil core; rozszerzenia są doradcze/pomocnicze.
 Ciężkie pakiety (wideo, WebGL) instalujemy **per projekt**, nie do rdzenia —
@@ -91,6 +91,13 @@ selekcja z `obra/superpowers` wyżej.
 - ✅ Analiza referencji: `reverse-any-video`, `style-sampling` (tylko struktura/rytm cudzych rolek)
 - ✅ Głos i dźwięk: `text-to-speech` + `speech-to-text` + `sound-effects` (ElevenLabs — wymaga konta/klucza API), `podcast-audio-master` (czyszczenie głosu z telefonu)
 - 🚧 Tier 2 dalej: `animation-principles`, `motion-art-direction`, `diagram-animation`, `isometric-animation` (iArt), `shader-procedural-bg`, `broadcast-export-qa` (Darkshanu — QA częściowo w SPECS rolek), `dubbing`/`music`/`voice-changer` (ElevenLabs), `blender-cinema-craft`, reszta Remotion (`docs/maps/saas/interactivity`)
+
+### Aktualizacja 4: relacje zdjęciowe, kolaże i plakaty z wielu zdjęć (zainstalowane)
+
+- ✅ **`reksio-relacje-zdjeciowe`** ⭐ własny — relacje z turniejów/wyjazdów/sali: selekcja i spójna obróbka większych paczek zdjęć, kadry z ringu i zdjęcia grupowe, przepisy montażu A–F (hero+pasek, 2×2, mozaika, kronika, plakat zapowiedzi, karuzela), podpisy i archiwum (workflow: `skills/reksio-relacje-zdjeciowe/references/WORKFLOW-RELACJI.md`)
+- ✅ `reksio-grafika-reklamowa` rozszerzona o odsyłacz: logo, typografia i pojedynczy plakat/kreacja zostają tam; montaż wielu zdjęć i relacje foto prowadzi nowy skill
+- ✅ Narzędzia wsparcia już aktywne: `photo-editing-craft`, `photo-retouch-master`, `canvas-design`, `logo-design`/`logo-generator`, `kinetic-typography`
+- 🚧 Tier 2 dalej bez zmian: `ai-photo-restyler` tylko jako jawna kreacja, `blender-cinema-craft`, reszta Remotion/HyperFrames
 
 ## Komendy „na żądanie" (Tier 2 → P1 w tym repo)
 

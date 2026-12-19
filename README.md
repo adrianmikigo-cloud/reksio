@@ -21,6 +21,7 @@ media, `www31` redesign 8×7) miały jeden, tylko-reksiowy zestaw skilli.
 | `tresci-z-internetu` | Prawdziwe media z FB/IG klubu: licencje, weryfikacja, atrybucja |
 | **`reksio-reels`** ⭐ własny | Rolki FB/IG 9:16: produkcja Remotion/HyperFrames, napisy PL, muzyka, zgody rodziców, publikacja. Szczegóły: `skills/reksio-reels/references/SPECS-ROLEK.md` |
 | **`reksio-grafika-reklamowa`** ⭐ własny | Logo (koncepty SVG), plakaty ze zdjęć klubowych, efekty reklamowe/plakatowe, typografia i napisy PL |
+| **`reksio-relacje-zdjeciowe`** ⭐ własny | Relacje foto z turniejów/wyjazdów/sali: selekcja większych paczek zdjęć, kolaże/montaże i plakaty z wielu fotografii (ring, grupy), podpisy, eksport i archiwum. Szczegóły: `skills/reksio-relacje-zdjeciowe/references/WORKFLOW-RELACJI.md` |
 | **`reksio-animacje-2d`** ⭐ własny | Proste animacje 2D z keyframe: CSS/GSAP, Lottie, SVG draw-on, logo sting, napisy kinetyczne |
 | **`reksio-video-animacja`** ⭐ własny | Animowane wideo/rolki end-to-end: storyboard, techniki 2D, voiceover/SFX, napisy auto PL, QA eksportu |
 
@@ -38,8 +39,8 @@ o audyt/prototypowanie ruchu. Zapięte w `skills-lock.json`.
 `frontend-design` + `web-design-guidelines` (web design), `webapp-testing`
 (programowanie). **Pakiet rolek FB/IG**: własny `reksio-reels` (w `skills/`) +
 Remotion ×8, HyperFrames ×5, `video-edit-master`, `slack-gif-creator`.
-**Grafika/logo/animacje 2D**: własne `reksio-grafika-reklamowa` +
-`reksio-animacje-2d`, `logo-design` + `logo-generator`, `kinetic-typography`,
+**Grafika/logo/animacje 2D/relacje foto**: własne `reksio-grafika-reklamowa` +
+`reksio-relacje-zdjeciowe` + `reksio-animacje-2d`, `logo-design` + `logo-generator`, `kinetic-typography`,
 `lottie-animations`, `svg-animations`, `photo-editing-craft`,
 `photo-retouch-master`, `algorithmic-art`.
 **Animacja wideo/rolek**: własny `reksio-video-animacja` + `beat-sync-editing`,
@@ -48,7 +49,7 @@ Remotion ×8, HyperFrames ×5, `video-edit-master`, `slack-gif-creator`.
 `storyboard-timeline-director`, `text-to-lottie`, `reverse-any-video`,
 `style-sampling`, głos/dźwięk: `text-to-speech`, `speech-to-text`,
 `sound-effects`, `podcast-audio-master` (ElevenLabs wymaga klucza API).
-Razem z rdzeniem: **67 aktywnych skilli**.
+Razem z rdzeniem: **68 aktywnych skilli**.
 
 ### ❌ Czego nie wgrywamy (i dlaczego)
 
@@ -128,7 +129,7 @@ to symlinki do `skills/<nazwa>` (jedno źródło prawdy).
 ```
 .
 ├── AGENTS.md                  # zasady dla agentów pracujących w tym repo
-├── skills/                    # własne: reksio-fight-team, reksio-reels, reksio-grafika-reklamowa, reksio-animacje-2d, reksio-video-animacja + 6 z Kowalski Skills
+├── skills/                    # własne: reksio-fight-team, reksio-reels, reksio-grafika-reklamowa, reksio-relacje-zdjeciowe, reksio-animacje-2d, reksio-video-animacja + 6 z Kowalski Skills
 │   ├── reksio-fight-team/     # SKILL.md + references/FAKTY.md (dane klubu)
 │   └── reksio-reels/          # SKILL.md + references/SPECS-ROLEK.md (format 9:16)
 ├── ROZSZERZENIA-SKILLI.md     # mapa kategorii + Tier 2 z komendami
