@@ -83,7 +83,8 @@ Workflow mediów doprecyzowują skille: `reksio-relacje-zdjeciowe` (zdjęcia),
     │   ├── _inbox/           # surowe paczki do selekcji (poza gitem po obróbce)
     │   ├── biblioteka/       # kadry wieloletnie: sala/, ring/, trenerzy/,
     │   │                     # grupy/, sprzet/, detale/
-    │   └── relacje/          # paczki wydarzeń (szablon poniżej)
+    │   ├── relacje/          # paczki wydarzeń (szablon poniżej)
+    │   │   └── _szablon/     # szablon paczki relacji (00_originaly poza gitem)
     ├── grafika/              # GRAPHICS — logo, plakaty, social, tła
     │   ├── logo/             # koncepty/ + zatwierdzone/ + eksporty/
     │   ├── plakaty/
@@ -98,6 +99,7 @@ Workflow mediów doprecyzowują skille: `reksio-relacje-zdjeciowe` (zdjęcia),
     └── wideo/                # VIDEO — klipy, rolki, animacje, filmy
         ├── klipy-zrodlowe/   # surowe ujęcia z telefonu (poza gitem)
         ├── rolki/            # paczki rolek (szablon poniżej)
+        │   └── _szablon/     # OPIS.md + src/ + opis-publikacji.md
         ├── animacje/         # eksporty/źródła animacji 2D i motion (Lottie/SVG)
         ├── filmy/            # dłuższe materiały klubowe (mastery po akceptacji)
         └── okladki/          # okładki/miniatury serii i filmów
