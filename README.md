@@ -22,6 +22,7 @@ media, `www31` redesign 8×7) miały jeden, tylko-reksiowy zestaw skilli.
 | **`reksio-reels`** ⭐ własny | Rolki FB/IG 9:16: produkcja Remotion/HyperFrames, napisy PL, muzyka, zgody rodziców, publikacja. Szczegóły: `skills/reksio-reels/references/SPECS-ROLEK.md` |
 | **`reksio-grafika-reklamowa`** ⭐ własny | Logo (koncepty SVG), plakaty ze zdjęć klubowych, efekty reklamowe/plakatowe, typografia i napisy PL |
 | **`reksio-animacje-2d`** ⭐ własny | Proste animacje 2D z keyframe: CSS/GSAP, Lottie, SVG draw-on, logo sting, napisy kinetyczne |
+| **`reksio-video-animacja`** ⭐ własny | Animowane wideo/rolki end-to-end: storyboard, techniki 2D, voiceover/SFX, napisy auto PL, QA eksportu |
 
 ### ✅ Zewnętrzne — Emil Kowalski, tylko podzbiór webowy (12 szt., `.claude/skills/`)
 
@@ -41,7 +42,13 @@ Remotion ×8, HyperFrames ×5, `video-edit-master`, `slack-gif-creator`.
 `reksio-animacje-2d`, `logo-design` + `logo-generator`, `kinetic-typography`,
 `lottie-animations`, `svg-animations`, `photo-editing-craft`,
 `photo-retouch-master`, `algorithmic-art`.
-Razem z rdzeniem: **50 aktywnych skilli**.
+**Animacja wideo/rolek**: własny `reksio-video-animacja` + `beat-sync-editing`,
+`logo-animation`, `shot-composition`, `explainer-video`, `whiteboard-animation`,
+`javascript-animation`, `physics-spring-choreography`, `svg-lottie-morph`,
+`storyboard-timeline-director`, `text-to-lottie`, `reverse-any-video`,
+`style-sampling`, głos/dźwięk: `text-to-speech`, `speech-to-text`,
+`sound-effects`, `podcast-audio-master` (ElevenLabs wymaga klucza API).
+Razem z rdzeniem: **67 aktywnych skilli**.
 
 ### ❌ Czego nie wgrywamy (i dlaczego)
 
@@ -94,6 +101,16 @@ npx skills add aipiratesMunich/photo-editing-craft -p -y --copy -a claude-code -
 npx skills add twbst/agent-media-craft -p -y --copy -a claude-code --skill photo-retouch-master
 npx skills add anthropics/skills -p -y --copy -a claude-code --skill algorithmic-art
 
+# 1e) Animacja do wideo/rolek (storyboard, beat-sync, explainer, głos/SFX):
+npx skills add Darkshanu/motion-graphics-skills -p -y --copy -a claude-code --skill physics-spring-choreography --skill svg-lottie-morph --skill storyboard-timeline-director
+npx skills add iart-ai/motion-design-skills -p -y --copy -a claude-code --skill beat-sync-editing --skill logo-animation --skill shot-composition
+npx skills add iart-ai/explainer-video-skills -p -y --copy -a claude-code --skill explainer-video --skill whiteboard-animation
+npx skills add iart-ai/javascript-animation-skills -p -y --copy -a claude-code --skill javascript-animation
+npx skills add diffusionstudio/lottie -p -y --copy -a claude-code --skill text-to-lottie
+npx skills add elevenlabs/skills -p -y --copy -a claude-code --skill text-to-speech --skill speech-to-text --skill sound-effects
+npx skills add heygen-com/hyperframes -p -y --copy -a claude-code --skill reverse-any-video --skill style-sampling
+npx skills add twbst/agent-media-craft -p -y --copy -a claude-code --skill podcast-audio-master
+
 # 2) Własne skille Reksia (z tego repo, do dowolnego projektu):
 npx skills add adrianmikigo-cloud/reksio            # wszystkie własne
 npx skills add adrianmikigo-cloud/reksio --skill reksio-fight-team
@@ -111,7 +128,7 @@ to symlinki do `skills/<nazwa>` (jedno źródło prawdy).
 ```
 .
 ├── AGENTS.md                  # zasady dla agentów pracujących w tym repo
-├── skills/                    # własne: reksio-fight-team, reksio-reels, reksio-grafika-reklamowa, reksio-animacje-2d + 6 z Kowalski Skills
+├── skills/                    # własne: reksio-fight-team, reksio-reels, reksio-grafika-reklamowa, reksio-animacje-2d, reksio-video-animacja + 6 z Kowalski Skills
 │   ├── reksio-fight-team/     # SKILL.md + references/FAKTY.md (dane klubu)
 │   └── reksio-reels/          # SKILL.md + references/SPECS-ROLEK.md (format 9:16)
 ├── ROZSZERZENIA-SKILLI.md     # mapa kategorii + Tier 2 z komendami

@@ -1,6 +1,6 @@
 # Rozszerzenia skilli Reksia — cinematic / animation / web design / programowanie / grafika reklamowa
 
-Stan po instalacji P1 (2026-12-19): repo ma **50 aktywnych skilli** (w tym pakiet rolek FB/IG oraz grafika/logo/animacje 2D poniżej)
+Stan po instalacji P1 (2026-12-19): repo ma **67 aktywnych skilli** (w tym pakiet rolek FB/IG oraz grafika/logo/animacje 2D poniżej)
 (`npx skills list`). Zasada: rdzeń decyduje — `reksio-fight-team` + własne
 Kowalski Skills + Emil core; rozszerzenia są doradcze/pomocnicze.
 Ciężkie pakiety (wideo, WebGL) instalujemy **per projekt**, nie do rdzenia —
@@ -16,7 +16,7 @@ zewnętrznej, instalacja na żądanie jedną komendą niżej) · ❌ świadomie 
 | `gsap-scrolltrigger` | `freshtechbro/claudedesignskills` (masz w 02/03) | ✅ P1 | Kinowe sekcje strony: pinned scroll, parallax, reveals — stack www31 |
 | **`reksio-reels`** ⭐ własny | `skills/reksio-reels` w tym repo | ✅ P1 rolek | Format rolek 9:16, napisy PL, muzyka, zgody rodziców, checklist FB+IG ([SPECS](skills/reksio-reels/references/SPECS-ROLEK.md)) |
 | `remotion-*` (8/14: best-practices, create, render, captions, markup, multimedia, elements, studio) | `remotion-dev/skills` (02/03) | ✅ P1 rolek | Programowalne wideo: intro/outro, rolki z grafikiem, napisy do walk. Reszta Tier 2: docs, maps, saas, interactivity, license, upgrade |
-| `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `slideshow` | `heygen-com/hyperframes` (02/03) | ✅ P1 rolek | HTML→wideo i slideshow z turnieju. Tier 2: `figma`, `reverse-any-video`, `style-sampling`, `remotion-to-hyperframes`, `agent-wrapped` |
+| `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `slideshow` | `heygen-com/hyperframes` (02/03) | ✅ P1 rolek | HTML→wideo i slideshow z turnieju. Tier 2: `figma`, `remotion-to-hyperframes`, `agent-wrapped` (zainstalowane też: `reverse-any-video`, `style-sampling`) |
 | `video-edit-master` | `twbst/agent-media-craft` (03N `.agents`) | ✅ P1 rolek | Montaż surowych klipów z telefonu pod rolkę |
 | `blender-cinema-craft` | `twbst/agent-media-craft` (03N `.agents`) | 🚧 Tier 2 | Blender/filmik klubowy — poza formatem rolek |
 | `comfyui` | `NousResearch/hermes-agent` (02/03) | 🚧 Tier 2/3 | Generatywne pipeline'y — ciężkie, tylko świadomy projekt |
@@ -82,6 +82,15 @@ selekcja z `obra/superpowers` wyżej.
 - ✅ `kinetic-typography` (`iart-ai`) — animowane napisy (generowanie napisów w ruchu)
 - ✅ `photo-editing-craft` (`aipiratesMunich`, z 03N), `photo-retouch-master` (`twbst`, z 03N), `algorithmic-art` (Anthropic) — grafika ze zdjęć i tła generatywne
 - 🚧 Tier 2 dalej: `ai-photo-restyler` (anime-restyle zdjęć; tylko jako jawna kreacja), `rive-interactive`, `diffusionstudio/lottie` (`text-to-lottie`, precyzyjny dialekt JSON), `Darkshanu/motion-graphics-skills` (kompilator keyframe RK4), `theme-factory`
+
+### Aktualizacja 3: animacja do wideo i rolek (zainstalowane)
+
+- ✅ **`reksio-video-animacja`** ⭐ własny — pipeline storyboard → animatic → sceny → głos/napisy → render/QA (przepisy i shotlista: `skills/reksio-video-animacja/references/TECHNIKI-I-SHOTLISTA.md`)
+- ✅ Storyboard/rytuał: `storyboard-timeline-director`, `beat-sync-editing`, `shot-composition` | Techniki: `explainer-video`, `whiteboard-animation`, `javascript-animation`, `logo-animation`
+- ✅ Keyframe'y liczone, nie zgadywane: `physics-spring-choreography` (sprężyny RK4), `svg-lottie-morph`, `text-to-lottie` (precyzyjny dialekt Lottie JSON)
+- ✅ Analiza referencji: `reverse-any-video`, `style-sampling` (tylko struktura/rytm cudzych rolek)
+- ✅ Głos i dźwięk: `text-to-speech` + `speech-to-text` + `sound-effects` (ElevenLabs — wymaga konta/klucza API), `podcast-audio-master` (czyszczenie głosu z telefonu)
+- 🚧 Tier 2 dalej: `animation-principles`, `motion-art-direction`, `diagram-animation`, `isometric-animation` (iArt), `shader-procedural-bg`, `broadcast-export-qa` (Darkshanu — QA częściowo w SPECS rolek), `dubbing`/`music`/`voice-changer` (ElevenLabs), `blender-cinema-craft`, reszta Remotion (`docs/maps/saas/interactivity`)
 
 ## Komendy „na żądanie" (Tier 2 → P1 w tym repo)
 
