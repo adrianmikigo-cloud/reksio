@@ -39,3 +39,9 @@ Oryginały wszystkich 111 zdjęć zostają w `media/zdjecia/01/`; selekcja to ko
 - [ ] Zgody na publikację twarzy dzieci potwierdzone.
 - [ ] Wyniki/nazwiska (jeśli mają paść) potwierdzone protokołem/komunikatem.
 - Opublikowano: [do uzupełnienia po publikacji]
+
+## Plakaty (zrobione z tej paczki)
+
+- `04_eksport/plakat_turniej_1080x1350.jpg` — plakat social 4:5: podium (hero) + ogłoszenie wyniku + grupowe + napis „EMOCJE NA MACIE I PODIUM” + logo klubu na białym badge'u. Kopia w `media/grafika/plakaty/`.
+- `04_eksport/plakat_turniej_A4_2551x3579.jpg` — ten sam układ w proporcjach A4 ze spadem 3 mm (216x303 mm @300 dpi), RGB. Kopia w `media/grafika/plakaty/`. Uwaga: źródłowe logo ma 447 px, więc przy dużym druku znak będzie miękki; do druku profesjonalnego warto podmienić logo na SVG/wyższy eksport, gdy powstanie.
+- Tekst plakatu jest ogólny (bez nazwy turnieju, daty, miejsca i wyników) — przed użyciem jako zapowiedzi wydarzenia uzupełnić prawdziwe dane ze źródła klubu.
