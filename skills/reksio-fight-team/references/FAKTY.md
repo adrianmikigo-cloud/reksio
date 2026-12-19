@@ -28,6 +28,7 @@ na stronie/treściach do czasu dopisania go ze źródłem.
 | Facebook (oficjalny) | facebook.com/profile.php?id=100095186708608 | www03 |
 | Instagram | @reksio_fight_team | www03 |
 | Zdjęcia klubowe | 15 oryginalnych fotografii (z www03; 0 grafik AI) | www03, www31 |
+| Logo | znak dostarczony przez klub: czarno-czerwona tarcza z napisem REKSIO (`media/grafika/logo/zatwierdzone/RTLogo.jpg`) | użytkownik, 2026-12-19 |
 | Wzmiankowane turnieje/wyniki w materiałach | DFN, MP PZKb, Fight Mode 2, GROMDA | www03 |
 
 ## Historia wersji strony (kontekst, nie dane na stronę)
@@ -46,7 +47,7 @@ na stronie/treściach do czasu dopisania go ze źródłem.
 - aktualny grafik: dni/godziny poszczególnych zajęć w obu miastach;
 - ceny: wstęp/jednorazowo/karnety, zniżki, pakiety;
 - terminy i wyniki najbliższych turniejów, lista zawodników na starcie;
-- oficjalne logo i kolory marki (warianty www31 to motywy strony, niekoniecznie brandbook);
+- kolory marki i zasady użycia logo w brandbooku (sam znak dostarczony — patrz wyżej; warianty www31 to motywy strony, niekoniecznie brandbook);
 - regulamin zapisów, zgody rodziców (grupy dziecięce), RODO formularza.
 
 Każde potwierdzenie dopisz do tabel powyżej (fakt + źródło + data) — dopiero potem
