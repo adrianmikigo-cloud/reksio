@@ -20,12 +20,19 @@ media, `www31` redesign 8×7) miały jeden, tylko-reksiowy zestaw skilli.
 | `web-deploy` | Publikacja GitHub Pages / Vercel + weryfikacja na żywo |
 | `tresci-z-internetu` | Prawdziwe media z FB/IG klubu: licencje, weryfikacja, atrybucja |
 
-### ✅ Zewnętrzne — Emil Kowalski, tylko podzbiór webowy (9 szt., `.claude/skills/`)
+### ✅ Zewnętrzne — Emil Kowalski, tylko podzbiór webowy (12 szt., `.claude/skills/`)
 
 `emil-design-eng`, `animate`, `choreograph`, `animation-performance`,
 `mobile-native`, `apple-design`, `gestures`, `review-animations`,
-`improve-animations` — ten sam zestaw, który napędzał `www02`/`www31`.
-Zapięte w `skills-lock.json` (commit `82d613b`).
+`improve-animations`, `find-animation-opportunities`, `remove-animations`,
+`prototype` — ten sam zestaw, który napędzał `www02`/`www31`, rozszerzony
+o audyt/prototypowanie ruchu. Zapięte w `skills-lock.json`.
+
+### ✅ Rozszerzenia tematyczne P1 (5 szt.) — patrz [`ROZSZERZENIA-SKILLI.md`](ROZSZERZENIA-SKILLI.md)
+
+`gsap-scrolltrigger` (cinematic/animacja), `canvas-design` (grafika reklamowa),
+`frontend-design` + `web-design-guidelines` (web design), `webapp-testing`
+(programowanie). Razem z rdzeniem: **24 aktywne skille**.
 
 ### ❌ Czego nie wgrywamy (i dlaczego)
 
@@ -49,7 +56,14 @@ Zapięte w `skills-lock.json` (commit `82d613b`).
 npx skills add emilkowalski/skills -p -y --copy -a claude-code \
   --skill emil-design-eng --skill animate --skill choreograph \
   --skill animation-performance --skill mobile-native --skill apple-design \
-  --skill gestures --skill review-animations --skill improve-animations
+  --skill gestures --skill review-animations --skill improve-animations \
+  --skill find-animation-opportunities --skill remove-animations --skill prototype
+
+# 1b) Rozszerzenia P1 (cinematic/animacja/web design/programowanie/grafika) —
+#     pełna lista i Tier 2: ROZSZERZENIA-SKILLI.md
+npx skills add freshtechbro/claudedesignskills -p -y --copy -a claude-code --skill gsap-scrolltrigger
+npx skills add anthropics/skills -p -y --copy -a claude-code --skill canvas-design --skill frontend-design --skill webapp-testing
+npx skills add vercel-labs/agent-skills -p -y --copy -a claude-code --skill web-design-guidelines
 
 # 2) Własne skille Reksia (z tego repo, do dowolnego projektu):
 npx skills add adrianmikigo-cloud/reksio            # wszystkie własne
