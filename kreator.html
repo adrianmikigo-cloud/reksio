@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REKSIO Fight Team — kreator plakatów (Oswald)</title>
+<style>
+  @font-face{font-family:'OswaldLocal';src:url('site/assets/fonts/oswald-latin-ext-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  @font-face{font-family:'OswaldLocal';src:url('site/assets/fonts/oswald-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:'OswaldLocal';src:url('site/assets/fonts/oswald-latin-ext-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  @font-face{font-family:'OswaldLocal';src:url('site/assets/fonts/oswald-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0b0b0f;color:#f4f4f5;font-family:system-ui,-apple-system,sans-serif;padding:24px 16px 48px}
+  header{max-width:1080px;margin:0 auto 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+  header h1{font-size:22px}
+  a.btn,button.btn{background:#e11d48;color:#fff;border:none;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:8px;cursor:pointer;font-size:14px}
+  a.btn:hover,button.btn:hover{background:#be123c}
+  a.back{background:#23232c;color:#e4e4e7;text-decoration:none;padding:9px 14px;border-radius:8px;font-size:13px;font-weight:600}
+  .wrap{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:340px 1fr;gap:24px;align-items:start}
+  @media(max-width:860px){.wrap{grid-template-columns:1fr}}
+  .panel{background:#14141a;border:1px solid #262630;border-radius:14px;padding:18px;display:grid;gap:14px}
+  label{font-size:12px;color:#a1a1aa;text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:6px}
+  select,input[type=text]{width:100%;background:#1e1e26;color:#fff;border:1px solid #32323d;padding:10px 12px;border-radius:8px;font-size:14px}
+  input[type=file]{width:100%;font-size:13px;color:#d4d4d8}
+  .preview{background:#14141a;border:1px solid #262630;border-radius:14px;padding:16px;text-align:center}
+  canvas{max-width:100%;height:auto;border-radius:8px;background:#000}
+</style>
+</head>
+<body>
+<header>
+  <h1>Kreator plakatów REKSIO (czcionka Oswald)</h1>
+  <a class="back" href="index.html">← Wróć do galerii</a>
+</header>
+<div class="wrap">
+  <div class="panel">
+    <div>
+      <label>Hasło na plakacie</label>
+      <select id="sloganPreset">
+        <option>RAZEM PO WIĘCEJ!</option>
+        <option>SIŁA DRUŻYNY!</option>
+        <option>WALCZYMY RAZEM!</option>
+        <option>CHARAKTER I PASJA!</option>
+      </select>
+    </div>
+    <div>
+      <label>Własny tekst (opcjonalnie)</label>
+      <input type="text" id="sloganCustom" placeholder="Zostaw puste, aby użyć listy">
+    </div>
+    <div>
+      <label>Zdjęcie z repozytorium</label>
+      <select id="photoSelect">
+        <option value="media/zdjecia/relacje/2026-12-19_turniej-01/01_wybrane/podium_01_090fc2a9.jpg">Podium 01</option>
+        <option value="media/zdjecia/relacje/2026-12-19_turniej-01/01_wybrane/podium_02_20c7bd12.jpg">Podium 02</option>
+        <option value="media/zdjecia/relacje/2026-12-19_turniej-01/01_wybrane/podium_03_3280f06a.jpg">Podium 03</option>
+        <option value="media/zdjecia/relacje/2026-12-19_turniej-01/01_wybrane/podium_05_c43fabfd.jpg">Podium 05</option>
+        <option value="media/zdjecia/relacje/2026-12-19_turniej-01/01_wybrane/oglozenie_01_00787aa1.jpg">Ogłoszenie 01</option>
+        <option value="media/zdjecia/relacje/2026-12-19_turniej-01/01_wybrane/oglozenie_02_113e6487.jpg">Ogłoszenie 02</option>
+        <option value="media/zdjecia/relacje/2026-12-19_turniej-01/01_wybrane/grupowe_01_0e46926f.jpg">Grupowe 01</option>
+        <option value="media/zdjecia/relacje/2026-12-19_turniej-01/01_wybrane/grupowe_02_2c0d7737.jpg">Grupowe 02</option>
+      </select>
+    </div>
+    <div>
+      <label>Lub wgraj własne zdjęcie</label>
+      <input type="file" id="photoUpload" accept="image/*">
+    </div>
+    <div>
+      <label>Efekt</label>
+      <select id="effectSelect">
+        <option value="glow">Arena Glow (czerwona poświata)</option>
+        <option value="mono">Monochrome (czarno-biały)</option>
+        <option value="warm">Film Flash (ciepły rozbłysk)</option>
+        <option value="clean">Czysty (naturalny)</option>
+      </select>
+    </div>
+    <div>
+      <label>Kadrowanie</label>
+      <select id="cropSelect">
+        <option value="top">Góra (bezpieczne pod twarze)</option>
+        <option value="center">Środek</option>
+      </select>
+    </div>
+    <button class="btn" id="downloadBtn">Pobierz JPG (1080×1350)</button>
+  </div>
+  <div class="preview">
+    <canvas id="canvas" width="1080" height="1350"></canvas>
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+const W = 1080, H = 1350;
+let currentImg = new Image();
+let logoImg = new Image();
+logoImg.src = 'media/grafika/logo/eksporty/reksio_logo_clean_transparent.png';
+logoImg.onload = draw;
+
+function loadSelected(){
+  currentImg = new Image();
+  currentImg.onload = draw;
+  currentImg.src = document.getElementById('photoSelect').value;
+}
+
+function draw(){
+  ctx.fillStyle = '#0b0b0f';
+  ctx.fillRect(0, 0, W, H);
+  if (currentImg.complete && currentImg.naturalWidth){
+    const ir = currentImg.naturalWidth / currentImg.naturalHeight;
+    const cr = W / H;
+    let sw, sh, sx, sy;
+    if (ir > cr){
+      sh = currentImg.naturalHeight;
+      sw = sh * cr;
+      sx = (currentImg.naturalWidth - sw) / 2;
+      sy = 0;
+    } else {
+      sw = currentImg.naturalWidth;
+      sh = sw / cr;
+      sx = 0;
+      sy = document.getElementById('cropSelect').value === 'top' ? 0 : (currentImg.naturalHeight - sh) / 2;
+    }
+    ctx.save();
+    const eff = document.getElementById('effectSelect').value;
+    if (eff === 'mono') ctx.filter = 'grayscale(100%) contrast(112%)';
+    ctx.drawImage(currentImg, sx, sy, sw, sh, 0, 0, W, H);
+    ctx.restore();
+
+    if (eff === 'glow'){
+      const g = ctx.createRadialGradient(W/2, H/2, 80, W/2, H/2, 760);
+      g.addColorStop(0, 'rgba(225,29,72,0.28)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+    } else if (eff === 'warm'){
+      const g = ctx.createRadialGradient(W*0.82, H*0.18, 20, W*0.82, H*0.18, 700);
+      g.addColorStop(0, 'rgba(255,195,120,0.45)');
+      g.addColorStop(0.5, 'rgba(225,29,72,0.16)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+    }
+  }
+
+  // Top & bottom contrast gradients
+  const gt = ctx.createLinearGradient(0, 0, 0, 240);
+  gt.addColorStop(0, 'rgba(0,0,0,0.62)');
+  gt.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = gt; ctx.fillRect(0, 0, W, 240);
+
+  const gb = ctx.createLinearGradient(0, H-420, 0, H);
+  gb.addColorStop(0, 'rgba(0,0,0,0)');
+  gb.addColorStop(1, 'rgba(0,0,0,0.88)');
+  ctx.fillStyle = gb; ctx.fillRect(0, H-420, W, 420);
+
+  // Crimson accent bar
+  ctx.fillStyle = '#e11d48';
+  ctx.fillRect(72, H-236, 96, 7);
+
+  // Club name eyebrow
+  ctx.fillStyle = 'rgba(255,255,255,0.86)';
+  ctx.font = '600 26px "OswaldLocal", system-ui, sans-serif';
+  ctx.fillText('REKSIO FIGHT TEAM', 72, H-190);
+
+  // Main slogan in real Oswald
+  const txt = (document.getElementById('sloganCustom').value.trim() || document.getElementById('sloganPreset').value).toUpperCase();
+  ctx.fillStyle = 'rgba(0,0,0,0.55)';
+  ctx.font = '700 88px "OswaldLocal", system-ui, sans-serif';
+  ctx.fillText(txt, 75, H-97);
+  ctx.fillStyle = '#ffffff';
+  ctx.fillText(txt, 72, H-100);
+
+  // Clean transparent logo top-right
+  if (logoImg.complete && logoImg.naturalWidth){
+    const lw = 195;
+    const lh = lw * (logoImg.naturalHeight / logoImg.naturalWidth);
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.65)';
+    ctx.shadowBlur = 14;
+    ctx.drawImage(logoImg, W - lw - 52, 46, lw, lh);
+    ctx.restore();
+  }
+}
+
+document.getElementById('sloganPreset').onchange = draw;
+document.getElementById('sloganCustom').oninput = draw;
+document.getElementById('effectSelect').onchange = draw;
+document.getElementById('cropSelect').onchange = draw;
+document.getElementById('photoSelect').onchange = loadSelected;
+document.getElementById('photoUpload').onchange = (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    currentImg = new Image();
+    currentImg.onload = draw;
+    currentImg.src = r.result;
+  };
+  r.readAsDataURL(f);
+};
+document.getElementById('downloadBtn').onclick = () => {
+  const a = document.createElement('a');
+  a.download = 'reksio_plakat_oswald_1080x1350.jpg';
+  a.href = canvas.toDataURL('image/jpeg', 0.94);
+  a.click();
+};
+
+document.fonts.ready.then(loadSelected);
+</script>
+</body>
+</html>
