@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reksio — 12 efektów plakatów</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0d0d12; color: #fff; font-family: system-ui, -apple-system, sans-serif; padding: 20px; }
+  h1 { font-size: 20px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+  p.sub { color: #a1a1aa; font-size: 13px; margin-bottom: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+  .card { background: #18181f; border-radius: 10px; overflow: hidden; cursor: pointer; border: 1px solid #27272f; transition: transform .15s, border-color .15s; }
+  .card:hover { transform: translateY(-2px); border-color: #e11d48; }
+  .card img { width: 100%; display: block; aspect-ratio: 4/5; object-fit: cover; }
+  .meta { padding: 10px 12px; font-size: 12px; letter-spacing: 0.04em; color: #e4e4e7; }
+  .meta span { color: #e11d48; font-weight: 700; margin-right: 6px; }
+  /* Lightbox */
+  .lb { position: fixed; inset: 0; background: rgba(0,0,0,0.92); display: none; align-items: center; justify-content: center; flex-direction: column; z-index: 50; padding: 16px; }
+  .lb.open { display: flex; }
+  .lb img { max-height: 82vh; max-width: 92vw; border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,0.7); }
+  .lb-bar { margin-top: 12px; display: flex; align-items: center; gap: 14px; font-size: 14px; }
+  .btn { background: #27272f; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 13px; text-decoration: none; }
+  .btn:hover { background: #e11d48; }
+  .close { position: fixed; top: 16px; right: 20px; font-size: 28px; cursor: pointer; color: #fff; }
+</style>
+</head>
+<body>
+  <h1>Reksio Fight Team — 12 efektów plakatów</h1>
+  <p class="sub">Kliknij dowolny plakat, aby zobaczyć go w pełnym rozmiarze (strzałki ← → lub klawisz Esc).</p>
+  <div class="grid" id="grid"></div>
+
+  <div class="lb" id="lb">
+    <div class="close" id="close">&times;</div>
+    <img id="lb-img" src="" alt="">
+    <div class="lb-bar">
+      <button class="btn" id="prev">← Poprzedni</button>
+      <span id="lb-title"></span>
+      <a class="btn" id="dl" download>Pobierz JPG</a>
+      <button class="btn" id="next">Następny →</button>
+    </div>
+  </div>
+
+<script>
+const items = [
+  ["01", "Double Exposure", "efekty12_01_double-exposure_1080x1350.jpg"],
+  ["02", "Morph Transition", "efekty12_02_morph-transition_1080x1350.jpg"],
+  ["03", "2.5D Parallax", "efekty12_03_2-5d-parallax_1080x1350.jpg"],
+  ["04", "Match Cut", "efekty12_04_match-cut_1080x1350.jpg"],
+  ["05", "Light Leak / Flash", "efekty12_05_light-leak-flash_1080x1350.jpg"],
+  ["06", "Glitch Transition", "efekty12_06_glitch-transition_1080x1350.jpg"],
+  ["07", "Layered Crossfade", "efekty12_07_layered-crossfade_1080x1350.jpg"],
+  ["08", "Split Screen", "efekty12_08_split-screen_1080x1350.jpg"],
+  ["09", "Smoke / Ink Reveal", "efekty12_09_smoke-ink-reveal_1080x1350.jpg"],
+  ["10", "Zoom Transition", "efekty12_10_zoom-transition_1080x1350.jpg"],
+  ["11", "Shatter Transition", "efekty12_11_shatter-transition_1080x1350.jpg"],
+  ["12", "Motion Comic", "efekty12_12_motion-comic_1080x1350.jpg"],
+];
+let cur = 0;
+const grid = document.getElementById("grid");
+items.forEach(([num, label, file], i) => {
+  const d = document.createElement("div");
+  d.className = "card";
+  d.innerHTML = `<img src="${file}" loading="lazy"><div class="meta"><span>${num}</span>${label}</div>`;
+  d.onclick = () => openLB(i);
+  grid.appendChild(d);
+});
+function openLB(i) {
+  cur = (i + items.length) % items.length;
+  const [num, label, file] = items[cur];
+  document.getElementById("lb-img").src = file;
+  document.getElementById("lb-title").textContent = `${num} · ${label}`;
+  document.getElementById("dl").href = file;
+  document.getElementById("lb").classList.add("open");
+}
+const closeLB = () => document.getElementById("lb").classList.remove("open");
+document.getElementById("close").onclick = closeLB;
+document.getElementById("prev").onclick = () => openLB(cur - 1);
+document.getElementById("next").onclick = () => openLB(cur + 1);
+document.getElementById("lb").onclick = (e) => { if (e.target.id === "lb") closeLB(); };
+document.addEventListener("keydown", (e) => {
+  if (!document.getElementById("lb").classList.contains("open")) return;
+  if (e.key === "Escape") closeLB();
+  if (e.key === "ArrowLeft") openLB(cur - 1);
+  if (e.key === "ArrowRight") openLB(cur + 1);
+});
+</script>
+</body>
+</html>
