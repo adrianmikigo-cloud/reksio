@@ -24,15 +24,137 @@
   a.view{color:#ffb3ba;margin-left:12px;text-decoration:none;font-weight:600}
   footer{color:#8a8a8e;text-align:center;font-size:13px;padding:0 20px 30px}
   code{background:#1d1d20;padding:2px 6px;border-radius:5px}
+  .series-filter{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 22px;padding:12px;background:#151518;border:1px solid #2a2a2e;border-radius:12px;position:sticky;top:8px;z-index:20}
+  .series-filter button{background:#232329;color:#e4e4e7;border:1px solid #32323a;padding:8px 14px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;transition:.15s}
+  .series-filter button:hover{border-color:#e63946;color:#fff}
+  .series-filter button.active{background:#e63946;border-color:#e63946;color:#fff}
+  .series-block.hidden{display:none}
+  .card img{cursor:zoom-in}
+  .lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:100;padding:16px}
+  .lb.open{display:flex}
+  .lb img{max-height:86vh;max-width:94vw;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.8)}
+  .lb-caption{margin-top:10px;color:#e4e4e7;font-size:14px}
+  .lb-close{position:fixed;top:14px;right:20px;font-size:30px;color:#fff;cursor:pointer}
 </style>
 </head>
 <body>
 <header>
   <img src="media/grafika/logo/eksporty/reksio_logo_primary_transparent.png" alt="REKSIO">
   <h1>REKSIO Fight Team — plakaty do pobrania</h1>
-  <p class="sub">Kliknij przycisk, aby pobrać plik na urządzenie.</p>
+  <p class="sub">Wybierz serię poniżej. Kliknij zdjęcie, aby powiększyć je na cały ekran.</p>
 </header>
 <main>
+  <div class="series-filter" id="seriesFilter" aria-label="Wybór serii plakatów"></div>
+
+  <h2>12 efektów łączenia zdjęć (nowa seria)</h2>
+  <div class="grid">
+    <div class="card">
+      <img src="media/zdjecia/relacje/2026-12-19_turniej-01/04_eksport/efekty12_kontakt_12.jpg" alt="Arkusz zbiorczy 4x3">
+      <div class="body">
+        <h3>Arkusz zbiorczy (4×3)</h3>
+        <p>Wszystkie 12 plakatów z serii na jednym podglądzie.</p>
+        <a class="btn" href="media/zdjecia/relacje/2026-12-19_turniej-01/04_eksport/efekty12_kontakt_12.jpg" download>Pobierz JPG</a>
+        <a class="view" href="media/zdjecia/relacje/2026-12-19_turniej-01/04_eksport/efekty12_galeria.html" target="_blank" rel="noopener">Galeria</a>
+      </div>
+    </div>
+    <div class="card">
+      <img src="media/zdjecia/relacje/2026-12-19_turniej-01/04_eksport/efekty12_01_double-exposure_1080x1350.jpg" alt="01 · Double Exposure">
+      <div class="body">
+        <h3>01 · Double Exposure</h3>
+        <p>RAZEM PO WIĘCEJ! — przenikanie dwóch ujęć.</p>
+        <a class="btn" href="media/zdjecia/relacje/2026-12-19_turniej-01/04_eksport/efekty12_01_double-exposure_1080x1350.jpg" download>Pobierz JPG</a>
+      </div>
+    </div>
+    <div class="card">
+      <img src="media/zdjecia/relacje/2026-12-19_turniej-01/04_eksport/efekty12_02_morph-transition_1080x1350.jpg" alt="02 · Morph Transition">
+      <div class="body">
+        <h3>02 · Morph Transition</h3>
+        <p>SIŁA DRUŻYNY! — płynne przejście dwóch scen.</p>
+        <a class="btn" href="media/zdjecia/relacje/2026-12-19_turniej-01/04_eksport/efekty12_02_morph-transition_1080x1350.jpg" download>Pobierz JPG</a>
+      </div>
+    </div>
+    <div class="card">
+      <img src="media/zdjecia/relacje/2026-12-19_turniej-01/04_eksport/efekty12_03_2-5d-parallax_1080x1350.jpg" alt="03 · 2.5D Parallax">
+      <div class="body">
+        <h3>03 · 2.5D Parallax</h3>
+        <p>WALCZYMY RAZEM! — wieloplanowa głębia 3D.</p>
+        <a class="btn" href="media/zdjecia/relacje/2026-12-19_turniej-01/04_eksport/efekty12_03_2-5d-parallax_1080x1350.jpg" download>Pobierz JPG</a>
+      </div>
+    </div>
+    <div class="card">
+      <img src="media/zdjecia/relacje/2026-12-19_turniej-01/04_eksport/efekty12_04_match-cut_1080x1350.jpg" alt="04 · Match Cut">
+      <div class="body">
+        <h3>04 · Match Cut</h3>
+        <p>CHARAKTER I PASJA! — kołowy portal łączący kadry.</p>
+        <a class="btn" href="media/zdjecia/relacje/2026-12-19_turniej-01/04_eksport/efekty12_04_match-cut_1080x1350.jpg" download>Pobierz JPG</a>
+      </div>
+    </div>
+    <div class="card">
+      <img src="media/zdjecia/relacje/2026-12-19_turniej-01/04_eksport/efekty12_05_light-leak-flash_1080x1350.jpg" alt="05 · Light Leak / Flash">
+      <div class="body">
+        <h3>05 · Light Leak / Flash</h3>
+        <p>RAZEM PO WIĘCEJ! — ukośny rozbłysk światła.</p>
+        <a class="btn" href="media/zdjecia/relacje/2026-12-19_turniej-01/04_eksport/efekty12_05_light-leak-flash_1080x1350.jpg" download>Pobierz JPG</a>
+      </div>
+    </div>
+    <div class="card">
+      <img src="media/zdjecia/relacje/2026-12-19_turniej-01/04_eksport/efekty12_06_glitch-transition_1080x1350.jpg" alt="06 · Glitch Transition">
+      <div class="body">
+        <h3>06 · Glitch Transition</h3>
+        <p>SIŁA DRUŻYNY! — RGB Split i cyfrowe przesunięcie.</p>
+        <a class="btn" href="media/zdjecia/relacje/2026-12-19_turniej-01/04_eksport/efekty12_06_glitch-transition_1080x1350.jpg" download>Pobierz JPG</a>
+      </div>
+    </div>
+    <div class="card">
+      <img src="media/zdjecia/relacje/2026-12-19_turniej-01/04_eksport/efekty12_07_layered-crossfade_1080x1350.jpg" alt="07 · Layered Crossfade">
+      <div class="body">
+        <h3>07 · Layered Crossfade</h3>
+        <p>WALCZYMY RAZEM! — trzy przenikające się warstwy.</p>
+        <a class="btn" href="media/zdjecia/relacje/2026-12-19_turniej-01/04_eksport/efekty12_07_layered-crossfade_1080x1350.jpg" download>Pobierz JPG</a>
+      </div>
+    </div>
+    <div class="card">
+      <img src="media/zdjecia/relacje/2026-12-19_turniej-01/04_eksport/efekty12_08_split-screen_1080x1350.jpg" alt="08 · Split Screen">
+      <div class="body">
+        <h3>08 · Split Screen</h3>
+        <p>CHARAKTER I PASJA! — asymetryczny podział na 3 panele.</p>
+        <a class="btn" href="media/zdjecia/relacje/2026-12-19_turniej-01/04_eksport/efekty12_08_split-screen_1080x1350.jpg" download>Pobierz JPG</a>
+      </div>
+    </div>
+    <div class="card">
+      <img src="media/zdjecia/relacje/2026-12-19_turniej-01/04_eksport/efekty12_09_smoke-ink-reveal_1080x1350.jpg" alt="09 · Smoke / Ink Reveal">
+      <div class="body">
+        <h3>09 · Smoke / Ink Reveal</h3>
+        <p>RAZEM PO WIĘCEJ! — wyłanianie z dymu i mgły.</p>
+        <a class="btn" href="media/zdjecia/relacje/2026-12-19_turniej-01/04_eksport/efekty12_09_smoke-ink-reveal_1080x1350.jpg" download>Pobierz JPG</a>
+      </div>
+    </div>
+    <div class="card">
+      <img src="media/zdjecia/relacje/2026-12-19_turniej-01/04_eksport/efekty12_10_zoom-transition_1080x1350.jpg" alt="10 · Zoom Transition">
+      <div class="body">
+        <h3>10 · Zoom Transition</h3>
+        <p>SIŁA DRUŻYNY! — radialny zoom do ostrego środka.</p>
+        <a class="btn" href="media/zdjecia/relacje/2026-12-19_turniej-01/04_eksport/efekty12_10_zoom-transition_1080x1350.jpg" download>Pobierz JPG</a>
+      </div>
+    </div>
+    <div class="card">
+      <img src="media/zdjecia/relacje/2026-12-19_turniej-01/04_eksport/efekty12_11_shatter-transition_1080x1350.jpg" alt="11 · Shatter Transition">
+      <div class="body">
+        <h3>11 · Shatter Transition</h3>
+        <p>WALCZYMY RAZEM! — rozbicie na geometryczne odłamki.</p>
+        <a class="btn" href="media/zdjecia/relacje/2026-12-19_turniej-01/04_eksport/efekty12_11_shatter-transition_1080x1350.jpg" download>Pobierz JPG</a>
+      </div>
+    </div>
+    <div class="card">
+      <img src="media/zdjecia/relacje/2026-12-19_turniej-01/04_eksport/efekty12_12_motion-comic_1080x1350.jpg" alt="12 · Motion Comic">
+      <div class="body">
+        <h3>12 · Motion Comic</h3>
+        <p>CHARAKTER I PASJA! — dynamiczne kadry komiksowe.</p>
+        <a class="btn" href="media/zdjecia/relacje/2026-12-19_turniej-01/04_eksport/efekty12_12_motion-comic_1080x1350.jpg" download>Pobierz JPG</a>
+      </div>
+    </div>
+  </div>
+
   <h2>Plakat turniejowy</h2>
   <div class="grid">
     <div class="card">
@@ -419,5 +541,67 @@
   Pliki źródłowe w repozytorium: <code>media/grafika/plakaty/</code> oraz
   <code>media/zdjecia/relacje/2026-12-19_turniej-01/04_eksport/</code>
 </footer>
+<div class="lb" id="lb">
+  <div class="lb-close" id="lbClose">&times;</div>
+  <img id="lbImg" src="" alt="">
+  <div class="lb-caption" id="lbCaption"></div>
+</div>
+<script>
+(function(){
+  const main = document.querySelector('main');
+  const filterBar = document.getElementById('seriesFilter');
+  const headings = Array.from(main.querySelectorAll('h2'));
+  const blocks = [];
+
+  headings.forEach((h2, idx) => {
+    const grid = h2.nextElementSibling;
+    if (!grid || !grid.classList.contains('grid')) return;
+    const wrap = document.createElement('section');
+    wrap.className = 'series-block';
+    wrap.dataset.series = String(idx);
+    h2.parentNode.insertBefore(wrap, h2);
+    wrap.appendChild(h2);
+    wrap.appendChild(grid);
+    blocks.push({ id: String(idx), title: h2.textContent.trim(), el: wrap });
+  });
+
+  function setFilter(id){
+    blocks.forEach(b => b.el.classList.toggle('hidden', id !== 'all' && b.id !== id));
+    filterBar.querySelectorAll('button').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.id === id);
+    });
+  }
+
+  const allBtn = document.createElement('button');
+  allBtn.textContent = 'Wszystkie serie';
+  allBtn.dataset.id = 'all';
+  allBtn.className = 'active';
+  allBtn.onclick = () => setFilter('all');
+  filterBar.appendChild(allBtn);
+
+  blocks.forEach(b => {
+    const btn = document.createElement('button');
+    btn.textContent = b.title;
+    btn.dataset.id = b.id;
+    btn.onclick = () => setFilter(b.id);
+    filterBar.appendChild(btn);
+  });
+
+  const lb = document.getElementById('lb');
+  const lbImg = document.getElementById('lbImg');
+  const lbCaption = document.getElementById('lbCaption');
+  document.querySelectorAll('.card img').forEach(img => {
+    img.addEventListener('click', () => {
+      lbImg.src = img.src;
+      lbCaption.textContent = img.alt || '';
+      lb.classList.add('open');
+    });
+  });
+  const closeLb = () => lb.classList.remove('open');
+  document.getElementById('lbClose').onclick = closeLb;
+  lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+})();
+</script>
 </body>
 </html>
