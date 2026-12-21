@@ -1,53 +1,58 @@
-# Freqtrade UI — Full Demo MAX+ (bez bota i backendu)
+# Freqtrade UI — Demo (prawdziwy podgląd rynku + osobna symulacja)
 
-Rozbudowane, statyczne demo edukacyjne w stylu FreqUI. Działa w przeglądarce i może być opublikowane na **GitHub Pages** — bez serwera, bota, kluczy API i połączenia z giełdą. Ceny i transakcje są syntetyczne. **To nie jest handel ani porada inwestycyjna.**
+Statyczny panel edukacyjny na GitHub Pages. **Nie uruchamia bota i nie składa zleceń.** Zakładka **Dane live** pobiera publiczne, tylko do odczytu notowania spot z Binance; pozostałe elementy handlu i backtestu są osobną symulacją.
 
-## Zakładki (14)
+## Zakładki (15)
 
-| Zakładka | Funkcje demo |
+| Zakładka | Zawartość |
 |---|---|
-| **Dashboard** | Equity, P&L, historia, dziennik lokalny i eksport CSV |
-| **Handel** | Wirtualne LONG/SHORT, dźwignia, SL/TP, alerty i historia |
-| **Backtest** | 9 uproszczonych strategii, parametry, wyniki i CSV |
-| **Strategie** | Opis funkcji i przykładowa ścieżka pracy |
-| **Rynek** | Statyczny snapshot z 21.12.2026 oraz syntetyczne ceny demo |
-| **Wykresy** | Świece OHLC i wskaźniki z cen symulowanych |
+| **Dashboard** | Wirtualne saldo, P&L, historia, dziennik, panel ryzyka |
+| **Handel** | Symulowane LONG/SHORT, SL/TP, alerty i historia |
+| **Backtest** | 9 uproszczonych strategii na syntetycznych danych |
+| **Strategie** | Opisy funkcji Freqtrade i przykładowe strategie |
+| **Snapshot** | Historyczny snapshot i tabela cen symulowanych — nie notowania live |
+| **Dane live** | Publiczne tickery Binance Spot, 24h high/low/volume oraz świece OHLCV |
+| **Wykresy** | Świece i wskaźniki z cen symulowanych |
 | **Hyperopt/AI** | Demonstracyjne wyszukiwanie parametrów i FreqAI |
 | **Logi/Telegram** | Strumień przykładowych logów i chat komend demo |
-| **Przewodnik** | Interaktywny spacer: para → rozmiar/SL → wirtualna pozycja → ryzyko → zamknięcie |
-| **Scenariusze** | Wzrost, spadek, konsolidacja i szok; zatrzymanie oraz reset cen |
-| **Grid/DCA** | Siatka zleceń, cykle/zysk, symulacja DCA i kalkulator ryzyka |
-| **Biblioteka** | 6 presetów, import/eksport JSON, przykładowy kod i alokacja portfela |
-| **Ustawienia** | Kapitał, prowizja, poślizg, mock config i zarządzanie lokalnymi danymi |
-| **Pomoc** | Opisy funkcji Freqtrade, słownik i ścieżka demo → Dry-Run |
+| **Przewodnik** | Interaktywny spacer po symulacji |
+| **Scenariusze** | Wzrost, spadek, konsolidacja i szok cenowy w symulatorze |
+| **Grid/DCA** | Grid, symulacja DCA i kalkulator ryzyka |
+| **Biblioteka** | Presety strategii, JSON, przykładowy kod i alokacja portfela |
+| **Ustawienia** | Parametry symulacji i dane zapisane lokalnie |
+| **Pomoc** | Słownik i opis funkcji Freqtrade |
 
-Wspólne: tryb jasny/ciemny, przełącznik PL/EN, stan lokalny w przeglądarce. Przełącznik języka obejmuje nawigację, większość etykiet i nowe moduły; część dłuższych opisów oraz niektóre dynamiczne komunikaty może pozostać po polsku.
+## Dane z giełdy — osobna zakładka
 
-## Co nowego w tym rozszerzeniu
+- Źródłem jest **Binance Spot Public REST API** (`api.binance.com` z zapasowymi hostami API Binance).
+- Pobieramy publiczne notowania ticker dla ośmiu par USDT oraz 48 świec OHLCV dla wybranej pary/interwału.
+- Tabela odświeża się co 15 sekund, a świece co 60 sekund **tylko kiedy otwarta jest zakładka Dane live**. Można też odświeżyć ręcznie.
+- Nie są wymagane klucze API. Strona nie ma uprawnień do konta ani składania zleceń.
+- Jeśli API, sieć lub CORS nie pozwalają pobrać danych, panel pokaże błąd i **nie zastąpi danych cenami symulowanymi**.
+- Live dane są odseparowane: nie zmieniają cen używanych w wirtualnym handlu, backtestach, Grid/DCA ani scenariuszach.
 
-- **Przewodnik:** pięć kroków, wskazuje elementy interfejsu i pozwala przechodzić dalej/cofać bez automatycznego otwierania transakcji.
-- **Scenariusze syntetyczne:** cztery reżimy cenowe na ograniczony czas. „Nagły szok” zaczyna się jednorazowym ruchem w dół; reset cen ostrzega, gdy są otwarte pozycje.
-- **Panel ryzyka:** nominalna ekspozycja, spadek equity od lokalnego szczytu, ryzyko wg SL, ostrzeżenie o pozycjach bez SL/wysokiej ekspozycji i konfigurowalny próg drawdown.
-- **PL/EN:** przycisk w nagłówku; wybór języka działa lokalnie w przeglądarce.
+## Symulacja pozostaje oddzielna
 
-## Ważne ograniczenia
+Dashboard, Handel, Snapshot (tabela demo), Wykresy, Grid/DCA, Backtest i Scenariusze nadal używają danych syntetycznych. Symulowane pieniądze i wyniki nie są połączone z Binance. Grid, DCA, FreqAI i Hyperopt w tym panelu są demonstracjami koncepcji, a nie silnikiem Freqtrade.
 
-- Wszystkie dane rynkowe, sygnały i wyniki są generowane lokalnie, a nie pobierane z giełdy.
-- Grid, DCA, FreqAI, Hyperopt i backtest są uproszczonymi demonstracjami koncepcji, a nie implementacją silnika Freqtrade.
-- Kody strategii w bibliotece są przykładami edukacyjnymi, nie gotowymi strategiami do wdrożenia.
-- Nie przechowuj sekretów/API w tej stronie. Nie podłączaj jej bezpośrednio do konta giełdowego.
+## Pozostałe funkcje
 
-## Wdrożenie na GitHub Pages
+- Przewodnik: wybór pary → pozycja wirtualna → ocena ryzyka → zamknięcie.
+- Scenariusze syntetyczne: wzrost, spadek, konsolidacja, nagły szok; stop i reset.
+- Panel ryzyka: ekspozycja, drawdown, ryzyko według SL i ostrzeżenia.
+- PL/EN, tryb jasny/ciemny, eksport CSV/JSON i lokalny dziennik.
 
-### Opcja A — podfolder w repo
-1. Skopiuj `freqtrade-ui-demo/index.html` do `docs/freqtrade-ui-demo/index.html` (utwórz katalogi, jeśli trzeba) i opublikuj zmiany.
-2. **Settings → Pages → Deploy from a branch** → wybierz branch i folder `/docs`.
-3. Adres będzie w formacie `https://<user>.github.io/<repo>/freqtrade-ui-demo/`.
+## Ograniczenia i bezpieczeństwo
 
-### Opcja B — osobne repo
-Skopiuj `index.html` do roota osobnego repo i włącz Pages dla `main / (root)`. README można skopiować obok pliku.
+- Publiczne API może mieć limity, przerwy techniczne lub ograniczenia dostępu w przeglądarce. Odczyt cen nie oznacza połączenia z kontem.
+- Brak kluczy i backendu jest celowy. **Nie dodawaj sekretów API do pliku ani do GitHub Pages.**
+- Dane giełdowe mogą być opóźnione i nie powinny być używane jako jedyne źródło do decyzji handlowych.
+- Demo nie jest poradą inwestycyjną.
 
-## Pliki
+## GitHub Pages
 
-- `index.html` — cały panel HTML/CSS/JS, bez zewnętrznych zależności.
-- `README.md` — opis funkcji i wdrożenia.
+W repo aplikacja jest publikowana jako folder `freqtrade-ui-demo/` pod adresem:
+
+`https://adrianmikigo-cloud.github.io/reksio/freqtrade-ui-demo/`
+
+Aby użyć w innym repo: skopiuj folder do repo z Pages lub `index.html` do katalogu publikowanego jako root.
