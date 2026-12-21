@@ -2,7 +2,7 @@ name: Deploy GitHub Pages
 
 on:
   push:
-    branches: ["main"]
+    branches: ["main", "arena/3e0bc31f-reksio"]
   workflow_dispatch:
 
 permissions:
