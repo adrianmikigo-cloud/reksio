@@ -131,7 +131,8 @@
   <button data-tab="trade">🕹️ Handel</button>
   <button data-tab="backtest">🧪 Backtest</button>
   <button data-tab="strategie">🎯 Strategie</button>
-  <button data-tab="rynek">🌍 Rynek</button>
+  <button data-tab="rynek">🌍 Snapshot</button>
+  <button data-tab="dane">📡 Dane live</button>
   <button data-tab="wykresy">📈 Wykresy</button>
   <button data-tab="hyperopt">🤖 Hyperopt/AI</button>
   <button data-tab="logi">📋 Logi/Telegram</button>
@@ -145,9 +146,9 @@
 
 <main>
   <div class="banner">
-    <strong>Interaktywne demo edukacyjne MAX — nie prawdziwy handel.</strong>
-    Wszystko działa lokalnie w przeglądarce (GitHub Pages, bez serwera). Ceny symulowane, pieniądze wirtualne, zero kluczy API.
-    Prawdziwy Freqtrade robi to samo na żywo na giełdzie. <strong>Nie jest to porada inwestycyjna.</strong>
+    <strong>Demo edukacyjne — nie składa prawdziwych zleceń.</strong>
+    Handel, pozycje, Grid/DCA i Backtest są symulowane. Rzeczywiste notowania Binance znajdziesz osobno w zakładce „Dane live”; nie wpływają na symulator. Połączenie read-only, bez kluczy API.
+    <strong>Nie jest to porada inwestycyjna.</strong>
   </div>
 
   <!-- ============ DASHBOARD ============ -->
@@ -357,6 +358,36 @@
         </tbody>
       </table>
       <div class="note">📌 Bot nie przewiduje wydarzeń — ale możesz zaprogramować „nie handluj 1h przed/po PCE” (time filter).</div>
+    </div>
+  </section>
+
+  <!-- ============ PRAWDZIWE DANE GIEŁDOWE ============ -->
+  <section id="tab-dane" class="hidden">
+    <div class="panel">
+      <h2>📡 Rzeczywiste dane rynku — Binance Spot</h2>
+      <p>Ta zakładka pobiera publiczne dane rynkowe bezpośrednio z API Binance. Nie wymaga klucza API i nie składa zleceń. Dane live są <strong>oddzielone od symulatora</strong> — nie wpływają na wirtualne pozycje, saldo, Grid/DCA ani backtest.</p>
+      <div class="note"><strong>Źródło:</strong> Binance Spot Public REST API · pary USDT · odświeżanie tabeli co 15 s tylko gdy ta zakładka jest otwarta. Dane mogą mieć opóźnienie, limity lub być niedostępne przez CORS/sieć.</div>
+      <div class="row" style="margin-top:12px;align-items:center">
+        <span id="liveStatus" class="badge badge-off">● Nie pobrano danych</span>
+        <span class="muted" id="liveUpdated">Ostatnia aktualizacja: —</span>
+        <button class="btn btn-sm" id="btnLiveRefresh">↻ Odśwież teraz</button>
+      </div>
+      <div id="liveError" class="note hidden" role="alert"></div>
+    </div>
+    <div class="panel">
+      <h2>Notowania spot — dane z giełdy</h2>
+      <div style="overflow-x:auto"><table><thead><tr><th>Para</th><th>Ostatnia cena</th><th>Zmiana 24 h</th><th>High 24 h</th><th>Low 24 h</th><th>Wolumen quote</th></tr></thead><tbody id="liveMarketTable"><tr><td colspan="6">Otwórz zakładkę lub kliknij „Odśwież teraz”, aby pobrać dane.</td></tr></tbody></table></div>
+      <p class="sub" id="liveDisclaimer">Jeśli API jest niedostępne, pokażemy błąd — nie podstawiamy danych symulowanych.</p>
+    </div>
+    <div class="panel">
+      <h2>Świece z giełdy (OHLCV)</h2>
+      <div class="row" style="margin-bottom:10px">
+        <div class="field"><label for="livePair">Para Binance</label><select id="livePair"><option value="BTCUSDT">BTC/USDT</option><option value="ETHUSDT">ETH/USDT</option><option value="SOLUSDT">SOL/USDT</option><option value="XRPUSDT">XRP/USDT</option><option value="DOGEUSDT">DOGE/USDT</option><option value="ADAUSDT">ADA/USDT</option><option value="AVAXUSDT">AVAX/USDT</option><option value="LINKUSDT">LINK/USDT</option></select></div>
+        <div class="field"><label for="liveInterval">Interwał</label><select id="liveInterval"><option value="15m">15 minut</option><option value="1h" selected>1 godzina</option><option value="4h">4 godziny</option><option value="1d">1 dzień</option></select></div>
+        <div class="field"><label>&nbsp;</label><button id="btnLiveCandles" class="btn btn-ghost btn-sm">Pobierz świece</button></div>
+      </div>
+      <div id="liveCandleMeta" class="muted" style="margin-bottom:8px">Brak danych świec.</div>
+      <canvas id="liveCandleChart" width="1000" height="300" aria-label="Rzeczywisty wykres świec OHLCV Binance"></canvas>
     </div>
   </section>
 
@@ -652,11 +683,12 @@
     b.addEventListener('click', function(){
       document.querySelectorAll('#tabs button').forEach(function(x){ x.classList.remove('active'); });
       b.classList.add('active');
-      ['dashboard','trade','backtest','strategie','rynek','wykresy','hyperopt','logi','tutorial','scenariusze','grid','biblioteka','ustawienia','pomoc'].forEach(function(t){
+      ['dashboard','trade','backtest','strategie','rynek','dane','wykresy','hyperopt','logi','tutorial','scenariusze','grid','biblioteka','ustawienia','pomoc'].forEach(function(t){
         $('tab-'+t).classList.toggle('hidden', t !== b.dataset.tab);
       });
       if(b.dataset.tab==='dashboard'){ drawEquity(); renderDash(); }
       if(b.dataset.tab==='wykresy'){ drawCandles(); renderIndicators(); drawDD(); renderMonthly(); }
+      if(b.dataset.tab==='dane'){ loadLiveMarket(); loadLiveCandles(); }
     });
   });
 
@@ -666,7 +698,7 @@
     var light=document.body.classList.contains('light'),plLabel=light?'🌙 Tryb ciemny':'☀️ Tryb jasny';
     this.textContent=LANG==='en'?(light?'🌙 Dark mode':'☀️ Light mode'):plLabel;
     if(this.firstChild)this.firstChild.__plOriginal=plLabel;
-    drawEquity(); drawCandles(); drawDD();
+    drawEquity(); drawCandles(); drawDD(); drawLiveCandles();
   });
 
   // ================= SYMULACJA CEN =================
@@ -707,6 +739,89 @@
     });
     $('marketTable').innerHTML=h;
   }
+
+  // ================= RZECZYWISTE DANE BINANCE (bez klucza, read-only) =================
+  var LIVE_PAIRS={BTCUSDT:'BTC/USDT',ETHUSDT:'ETH/USDT',SOLUSDT:'SOL/USDT',XRPUSDT:'XRP/USDT',DOGEUSDT:'DOGE/USDT',ADAUSDT:'ADA/USDT',AVAXUSDT:'AVAX/USDT',LINKUSDT:'LINK/USDT'};
+  var liveDataCache={},liveCandles=[],liveBusy=false,liveCandleBusy=false;
+  var BINANCE_HOSTS=['https://api.binance.com','https://api1.binance.com','https://api2.binance.com'];
+  async function fetchBinance(path,timeoutMs){
+    var failures=[];
+    for(var i=0;i<BINANCE_HOSTS.length;i++){
+      var controller=new AbortController(),timer=setTimeout(function(c){return function(){c.abort();};}(controller),timeoutMs||8000);
+      try{
+        var res=await fetch(BINANCE_HOSTS[i]+path,{method:'GET',mode:'cors',cache:'no-store',signal:controller.signal,headers:{'Accept':'application/json'}});
+        if(!res.ok)throw new Error('HTTP '+res.status);
+        return await res.json();
+      }catch(e){failures.push(BINANCE_HOSTS[i]+': '+(e.name==='AbortError'?'timeout':e.message||'network error'));}
+      finally{clearTimeout(timer);}
+    }
+    throw new Error(failures.join(' · '));
+  }
+  function liveNum(value){var n=Number(value);return Number.isFinite(n)?n:null;}
+  function liveFormat(value,kind){
+    var n=liveNum(value);if(n===null)return '—';
+    var digits=kind==='volume'?2:(Math.abs(n)>=100?2:Math.abs(n)>=1?4:8);
+    return n.toLocaleString(LANG==='en'?'en-US':'pl-PL',{minimumFractionDigits:2,maximumFractionDigits:digits});
+  }
+  function setLiveStatus(kind,text){
+    var el=$('liveStatus');el.className='badge '+(kind==='ok'?'badge-sim':kind==='loading'?'badge-demo':'badge-off');el.textContent=(kind==='ok'?'● ':kind==='loading'?'◌ ':'● ')+text;
+  }
+  function renderLiveMarket(){
+    var rows=Object.keys(LIVE_PAIRS).filter(function(s){return liveDataCache[s];});
+    if(!rows.length)return;
+    $('liveMarketTable').innerHTML=rows.map(function(sym){
+      var d=liveDataCache[sym],change=liveNum(d.priceChangePercent),cls=change===null?'':change>=0?'up':'down';
+      return '<tr><td><strong>'+LIVE_PAIRS[sym]+'</strong></td><td>'+liveFormat(d.lastPrice)+'</td><td class="'+cls+'">'+(change===null?'—':(change>=0?'+':'')+change.toFixed(2)+'%')+'</td><td>'+liveFormat(d.highPrice)+'</td><td>'+liveFormat(d.lowPrice)+'</td><td>'+liveFormat(d.quoteVolume,'volume')+' USDT</td></tr>';
+    }).join('');
+  }
+  async function loadLiveMarket(){
+    if(liveBusy)return;liveBusy=true;setLiveStatus('loading',LANG==='en'?'Fetching public exchange data…':'Pobieranie publicznych danych giełdowych…');$('liveError').classList.add('hidden');
+    var symbols=Object.keys(LIVE_PAIRS),path='/api/v3/ticker/24hr?symbols='+encodeURIComponent(JSON.stringify(symbols));
+    try{
+      var result=await fetchBinance(path,9000);
+      if(!Array.isArray(result))throw new Error('Unexpected API response');
+      result.forEach(function(item){if(item&&LIVE_PAIRS[item.symbol]&&liveNum(item.lastPrice)!==null)liveDataCache[item.symbol]=item;});
+      if(!Object.keys(liveDataCache).length)throw new Error('No valid ticker records returned');
+      renderLiveMarket();
+      var now=new Date();$('liveUpdated').textContent=(LANG==='en'?'Last successful update: ':'Ostatnia poprawna aktualizacja: ')+now.toLocaleString(LANG==='en'?'en-GB':'pl-PL');
+      setLiveStatus('ok',LANG==='en'?'Live data · Binance Spot':'Dane live · Binance Spot');
+    }catch(e){
+      setLiveStatus('error',LANG==='en'?'API unavailable':'API niedostępne');
+      $('liveError').textContent=(LANG==='en'?'Could not load real exchange data. Check your connection, CORS or API availability. No simulated fallback is shown. Details: ':'Nie udało się pobrać rzeczywistych danych. Sprawdź połączenie, CORS lub dostępność API. Nie pokazujemy danych symulowanych. Szczegóły: ')+e.message;
+      $('liveError').classList.remove('hidden');
+    }finally{liveBusy=false;}
+  }
+  function drawLiveCandles(){
+    var c=$('liveCandleChart');if(!c)return;var ctx=c.getContext('2d'),W=c.width,H=c.height,pad={l:12,r:65,t:12,b:20};
+    ctx.clearRect(0,0,W,H);ctx.fillStyle=getComputedStyle(document.body).getPropertyValue('--canvas');ctx.fillRect(0,0,W,H);
+    if(!liveCandles.length){ctx.fillStyle=getComputedStyle(document.body).getPropertyValue('--muted');ctx.font='14px sans-serif';ctx.fillText(LANG==='en'?'Load exchange candles to view the chart.':'Pobierz świece giełdowe, aby wyświetlić wykres.',18,34);return;}
+    var min=Math.min.apply(null,liveCandles.map(function(k){return k.low;})),max=Math.max.apply(null,liveCandles.map(function(k){return k.high;}));if(max<=min){max=min+1;}
+    function y(v){return pad.t+(max-v)/(max-min)*(H-pad.t-pad.b);}
+    for(var g=0;g<=4;g++){var gy=pad.t+g*(H-pad.t-pad.b)/4;ctx.strokeStyle=getComputedStyle(document.body).getPropertyValue('--border');ctx.beginPath();ctx.moveTo(pad.l,gy);ctx.lineTo(W-pad.r,gy);ctx.stroke();ctx.fillStyle=getComputedStyle(document.body).getPropertyValue('--muted');ctx.font='11px sans-serif';ctx.fillText(liveFormat(max-g*(max-min)/4),W-pad.r+4,gy+4);}
+    var step=(W-pad.l-pad.r)/liveCandles.length,body=Math.max(2,Math.min(12,step*.62));
+    liveCandles.forEach(function(k,i){var x=pad.l+i*step+step/2,up=k.close>=k.open;ctx.strokeStyle=ctx.fillStyle=up?'#3fb950':'#f85149';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y(k.high));ctx.lineTo(x,y(k.low));ctx.stroke();var top=y(Math.max(k.open,k.close)),bottom=y(Math.min(k.open,k.close));ctx.fillRect(x-body/2,top,body,Math.max(1,bottom-top));});
+    ctx.fillStyle=getComputedStyle(document.body).getPropertyValue('--muted');ctx.font='11px sans-serif';ctx.fillText(new Date(liveCandles[0].openTime).toLocaleString(LANG==='en'?'en-GB':'pl-PL'),pad.l,H-4);ctx.textAlign='right';ctx.fillText(new Date(liveCandles[liveCandles.length-1].openTime).toLocaleString(LANG==='en'?'en-GB':'pl-PL'),W-pad.r,H-4);ctx.textAlign='left';
+  }
+  async function loadLiveCandles(){
+    if(liveCandleBusy||!$('livePair'))return;liveCandleBusy=true;
+    var symbol=$('livePair').value,interval=$('liveInterval').value;
+    $('liveCandleMeta').textContent=LANG==='en'?'Loading real OHLCV candles…':'Pobieranie rzeczywistych świec OHLCV…';
+    try{
+      var result=await fetchBinance('/api/v3/klines?symbol='+encodeURIComponent(symbol)+'&interval='+encodeURIComponent(interval)+'&limit=48',9000);
+      if(!Array.isArray(result)||!result.length)throw new Error('No candle data returned');
+      liveCandles=result.map(function(r){return {openTime:Number(r[0]),open:Number(r[1]),high:Number(r[2]),low:Number(r[3]),close:Number(r[4]),volume:Number(r[5]),closeTime:Number(r[6])};}).filter(function(k){return [k.openTime,k.open,k.high,k.low,k.close].every(Number.isFinite);});
+      if(!liveCandles.length)throw new Error('Invalid candle data');
+      var last=liveCandles[liveCandles.length-1];$('liveCandleMeta').textContent=LIVE_PAIRS[symbol]+' · '+interval+' · '+(LANG==='en'?'Last candle close: ':'Zamknięcie ostatniej świecy: ')+new Date(last.closeTime).toLocaleString(LANG==='en'?'en-GB':'pl-PL')+' · '+(LANG==='en'?'Close ':'Zamknięcie ')+liveFormat(last.close);
+      drawLiveCandles();
+    }catch(e){liveCandles=[];$('liveCandleMeta').textContent=(LANG==='en'?'Could not load exchange candles: ':'Nie udało się pobrać świec: ')+e.message;drawLiveCandles();}
+    finally{liveCandleBusy=false;}
+  }
+  $('btnLiveRefresh').addEventListener('click',function(){loadLiveMarket();});
+  $('btnLiveCandles').addEventListener('click',function(){loadLiveCandles();});
+  $('livePair').addEventListener('change',loadLiveCandles);
+  $('liveInterval').addEventListener('change',loadLiveCandles);
+  setInterval(function(){if(!$('tab-dane').classList.contains('hidden'))loadLiveMarket();},15000);
+  setInterval(function(){if(!$('tab-dane').classList.contains('hidden'))loadLiveCandles();},60000);
 
   // ================= HANDEL =================
   function openPosition(side){
@@ -1278,7 +1393,7 @@
     $('pRsi').value=s.rsiBuy;$('pRsiS').value=s.rsiSell;$('pStake').value=s.stakePct;
     $('vEmaF').textContent=s.emaFast;$('vEmaS').textContent=s.emaSlow;$('vRsi').textContent=s.rsiBuy;$('vRsiS').textContent=s.rsiSell;$('vStake').textContent=s.stakePct;
     document.querySelectorAll('#tabs button').forEach(function(x){x.classList.toggle('active',x.dataset.tab==='backtest');});
-    ['dashboard','trade','backtest','strategie','rynek','wykresy','hyperopt','logi','tutorial','scenariusze','grid','biblioteka','ustawienia','pomoc'].forEach(function(t){$('tab-'+t).classList.toggle('hidden',t!=='backtest');});
+    ['dashboard','trade','backtest','strategie','rynek','dane','wykresy','hyperopt','logi','tutorial','scenariusze','grid','biblioteka','ustawienia','pomoc'].forEach(function(t){$('tab-'+t).classList.toggle('hidden',t!=='backtest');});
     toast('Wczytano preset: '+s.name+' — kliknij Uruchom backtest.');
   }
   function copyPreset(i){
@@ -1330,11 +1445,11 @@
   // ================= I18N PL/EN =================
   var LANG='pl';
   var I18N={
-    pl:{dashboard:'📊 Dashboard',trade:'🕹️ Handel',backtest:'🧪 Backtest',strategie:'🎯 Strategie',rynek:'🌍 Rynek',wykresy:'📈 Wykresy',hyperopt:'🤖 Hyperopt/AI',logi:'📋 Logi/Telegram',tutorial:'🧭 Przewodnik',scenariusze:'🎬 Scenariusze',grid:'🤖 Grid/DCA',biblioteka:'📚 Biblioteka',ustawienia:'⚙️ Ustawienia',pomoc:'❓ Pomoc',theme:'☀️ Tryb jasny',lang:'🇬🇧 EN'},
-    en:{dashboard:'📊 Dashboard',trade:'🕹️ Trading',backtest:'🧪 Backtest',strategie:'🎯 Strategies',rynek:'🌍 Market',wykresy:'📈 Charts',hyperopt:'🤖 Hyperopt/AI',logi:'📋 Logs/Telegram',tutorial:'🧭 Guide',scenariusze:'🎬 Scenarios',grid:'🤖 Grid/DCA',biblioteka:'📚 Library',ustawienia:'⚙️ Settings',pomoc:'❓ Help',theme:'☀️ Light mode',lang:'🇵🇱 PL'}
+    pl:{dashboard:'📊 Dashboard',trade:'🕹️ Handel',backtest:'🧪 Backtest',strategie:'🎯 Strategie',rynek:'🌍 Snapshot',dane:'📡 Dane live',wykresy:'📈 Wykresy',hyperopt:'🤖 Hyperopt/AI',logi:'📋 Logi/Telegram',tutorial:'🧭 Przewodnik',scenariusze:'🎬 Scenariusze',grid:'🤖 Grid/DCA',biblioteka:'📚 Biblioteka',ustawienia:'⚙️ Ustawienia',pomoc:'❓ Pomoc',theme:'☀️ Tryb jasny',lang:'🇬🇧 EN'},
+    en:{dashboard:'📊 Dashboard',trade:'🕹️ Trading',backtest:'🧪 Backtest',strategie:'🎯 Strategies',rynek:'🌍 Snapshot',dane:'📡 Live data',wykresy:'📈 Charts',hyperopt:'🤖 Hyperopt/AI',logi:'📋 Logs/Telegram',tutorial:'🧭 Guide',scenariusze:'🎬 Scenarios',grid:'🤖 Grid/DCA',biblioteka:'📚 Library',ustawienia:'⚙️ Settings',pomoc:'❓ Help',theme:'☀️ Light mode',lang:'🇵🇱 PL'}
   };
   var EN_TEXT={
-    'Backend: niepodłączony':'Backend: disconnected','● Symulacja: ON':'● Simulation: ON','☀️ Tryb jasny':'☀️ Light mode',
+    '📡 Rzeczywiste dane rynku — Binance Spot':'📡 Real market data — Binance Spot','Ta zakładka pobiera publiczne dane rynkowe bezpośrednio z API Binance. Nie wymaga klucza API i nie składa zleceń. Dane live są oddzielone od symulatora — nie wpływają na wirtualne pozycje, saldo, Grid/DCA ani backtest.':'This tab fetches public market data directly from the Binance API. No API key is needed and no orders are placed. Live data is separate from the simulator and does not affect virtual positions, balance, Grid/DCA or backtests.','Źródło:':'Source:','Binance Spot Public REST API · pary USDT · odświeżanie tabeli co 15 s tylko gdy ta zakładka jest otwarta. Dane mogą mieć opóźnienie, limity lub być niedostępne przez CORS/sieć.':'Binance Spot Public REST API · USDT pairs · table refreshes every 15 seconds while this tab is open. Data may be delayed, rate-limited or unavailable due to CORS/network restrictions.','● Nie pobrano danych':'● No data loaded','Ostatnia aktualizacja: —':'Last update: —','↻ Odśwież teraz':'↻ Refresh now','Notowania spot — dane z giełdy':'Spot prices — exchange data','Ostatnia cena':'Last price','Zmiana 24 h':'24h change','Wolumen quote':'Quote volume','Otwórz zakładkę lub kliknij „Odśwież teraz”, aby pobrać dane.':'Open this tab or click “Refresh now” to load data.','Jeśli API jest niedostępne, pokażemy błąd — nie podstawiamy danych symulowanych.':'If the API is unavailable, an error is shown — simulated data is never substituted.','Świece z giełdy (OHLCV)':'Exchange candles (OHLCV)','Para Binance':'Binance pair','15 minut':'15 minutes','1 godzina':'1 hour','4 godziny':'4 hours','1 dzień':'1 day','Pobierz świece':'Load candles','Brak danych świec.':'No candle data.','Interaktywne demo edukacyjne MAX — nie prawdziwy handel.':'Interactive educational demo MAX — not real trading.','Demo edukacyjne — nie składa prawdziwych zleceń.':'Educational demo — no real orders are placed.','Handel, pozycje, Grid/DCA i Backtest są symulowane.':'Trading, positions, Grid/DCA and backtests are simulated.','Rzeczywiste notowania Binance znajdziesz osobno w zakładce „Dane live”; nie wpływają na symulator.':'Real Binance quotes are shown separately in the “Live data” tab and do not affect the simulator.','Połączenie read-only, bez kluczy API.':'Read-only connection; no API keys.','Snapshot':'Snapshot','Backend: niepodłączony':'Backend: disconnected','● Symulacja: ON':'● Simulation: ON','☀️ Tryb jasny':'☀️ Light mode',
     'Kapitał':'Capital','Cena bazowa:':'Base price:','Zatrzymany':'Stopped','▶ Działa':'▶ Running','⏹ Zatrzymany':'⏹ Stopped',
     'Poziomy siatki':'Grid levels','Zakres ±%':'Range ±%','Stake / poziom (USDT)':'Stake / level (USDT)',
     'Para':'Pair','Kwota / zakup (USDT)':'Amount / purchase (USDT)','Częstotliwość':'Frequency','Liczba zakupów':'Number of purchases',
@@ -1382,7 +1497,7 @@
     document.querySelectorAll('#tabs button').forEach(function(b){b.textContent=I18N[LANG][b.dataset.tab]||b.textContent;});
     document.documentElement.lang=LANG==='en'?'en':'pl';
     applyLanguage(document.body);this.textContent=I18N[LANG].lang;
-    renderScenarioStatus();renderRiskOverview();renderGrid();
+    renderScenarioStatus();renderRiskOverview();renderGrid();renderLiveMarket();drawLiveCandles();
     if(tutorialStep>=0)showTutorialStep();
     toast(LANG==='pl'?'Przełączono na polski.':'Switched to English.');
   });
