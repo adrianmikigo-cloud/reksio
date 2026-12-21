@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freqtrade UI — Full Demo MAX (bez bota) | Handel symulowany</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2330; --border:#30363d;
+    --text:#e6edf3; --muted:#8b949e; --green:#3fb950; --red:#f85149;
+    --accent:#58a6ff; --warn:#d29922; --purple:#bc8cff; --canvas:#0d1117;
+  }
+  body.light{
+    --bg:#f6f8fa; --panel:#ffffff; --panel2:#eaeef2; --border:#d0d7de;
+    --text:#1f2328; --muted:#59636e; --canvas:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text)}
+  header{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  header .logo{font-weight:700;font-size:18px}
+  header .logo span{color:var(--accent)}
+  .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+  .badge-demo{background:#3a2d00;color:#e3b341;border:1px solid #9e6a03}
+  body.light .badge-demo{background:#fff8c5;color:#7a5c00}
+  .badge-off{background:#3d0d0d;color:#ff9a93;border:1px solid #8e2b2b}
+  .badge-sim{background:#0d2b16;color:#7ee787;border:1px solid #1f6feb}
+  header .spacer{flex:1}
+  header .muted{color:var(--muted);font-size:13px}
+  nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--border);position:sticky;top:57px;z-index:19}
+  nav button{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 12px;cursor:pointer;font-size:13px}
+  nav button.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  nav button:hover{border-color:var(--accent)}
+  main{max-width:1180px;margin:0 auto;padding:20px}
+  .banner{background:#2d1b00;border:1px solid #9e6a03;color:#ffd9a0;border-radius:8px;padding:12px 16px;margin-bottom:20px;font-size:14px;line-height:1.6}
+  body.light .banner{background:#fff8c5;color:#5c4a00}
+  .banner strong{color:inherit}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:20px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:20px}
+  @media(max-width:900px){.grid2,.grid3{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:16px}
+  .card .label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+  .card .value{font-size:24px;font-weight:700}
+  .card .sub{color:var(--muted);font-size:13px;margin-top:4px}
+  .up{color:var(--green)} .down{color:var(--red)}
+  .panel{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:20px}
+  .panel h2{margin:0 0 8px;font-size:17px}
+  .panel h3{margin:16px 0 8px;font-size:15px}
+  .panel p{color:var(--muted);font-size:14px;line-height:1.6;margin:6px 0}
+  .panel p strong{color:var(--text)}
+  canvas{width:100%;height:220px;display:block;background:var(--canvas);border-radius:8px;border:1px solid var(--border)}
+  canvas.small{height:150px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border)}
+  th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase}
+  tr:last-child td{border-bottom:none}
+  .pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600}
+  .pill-long{background:#0d2b16;color:#7ee787}
+  .pill-short{background:#3d0d0d;color:#ff9a93}
+  .pill-closed{background:#21262d;color:#8b949e}
+  body.light .pill-closed{background:#eaeef2;color:#59636e}
+  .btn{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:10px 18px;font-size:14px;font-weight:600;cursor:pointer}
+  .btn:hover{opacity:.9}
+  .btn-green{background:#238636}
+  .btn-red{background:#da3633}
+  .btn-ghost{background:var(--panel2);border:1px solid var(--border);color:var(--text)}
+  .btn-purple{background:#8957e5}
+  .btn-sm{padding:6px 12px;font-size:13px}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+  .field{display:flex;flex-direction:column;gap:4px}
+  .field label{font-size:12px;color:var(--muted);text-transform:uppercase}
+  .field input,.field select,.field textarea{background:var(--canvas);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-size:14px;min-width:130px}
+  .field input[type=range]{min-width:180px;padding:0}
+  .ticker{display:flex;gap:10px;flex-wrap:wrap}
+  .tick{background:var(--canvas);border:1px solid var(--border);border-radius:10px;padding:12px 16px;min-width:150px;flex:1;cursor:pointer}
+  .tick.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  .tick .sym{font-weight:700}
+  .tick .price{font-size:20px;font-weight:700;margin:4px 0}
+  .tick .chg{font-size:13px}
+  .gauge{height:10px;border-radius:999px;background:linear-gradient(90deg,#f85149,#d29922,#3fb950);position:relative;margin:10px 0 6px}
+  .gauge .dot{position:absolute;top:-4px;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid #111;left:14%}
+  .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+  .feat .card h3{margin:0 0 6px;font-size:15px}
+  .feat .card p{font-size:13px}
+  .strat{border-left:4px solid var(--accent)}
+  .strat h3{margin:0 0 6px}
+  .tag{display:inline-block;background:var(--panel2);border-radius:6px;padding:2px 8px;font-size:12px;margin:2px 4px 2px 0;color:var(--muted)}
+  .progress{height:8px;background:var(--panel2);border-radius:999px;overflow:hidden;margin:10px 0}
+  .progress > div{height:100%;background:var(--accent);width:0%;transition:width .3s}
+  .hidden{display:none}
+  .note{background:var(--canvas);border:1px solid var(--border);border-radius:8px;padding:12px 14px;font-size:13px;color:var(--muted);line-height:1.6;margin-top:12px}
+  .console{background:#010409;color:#7ee787;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.7;border-radius:8px;padding:12px;height:220px;overflow-y:auto;border:1px solid var(--border)}
+  body.light .console{background:#1f2328;color:#a5d6a7}
+  .console .t{color:#8b949e} .console .warn{color:#e3b341} .console .err{color:#ff9a93} .console .info{color:#58a6ff}
+  .chat{background:var(--canvas);border:1px solid var(--border);border-radius:8px;padding:12px;height:260px;overflow-y:auto}
+  .msg{margin:8px 0;padding:8px 12px;border-radius:12px;max-width:85%;font-size:14px;line-height:1.5}
+  .msg.user{background:var(--accent);color:#fff;margin-left:auto}
+  .msg.bot{background:var(--panel2);border:1px solid var(--border)}
+  .msg .who{font-size:11px;opacity:.7;display:block;margin-bottom:2px}
+  pre.config{background:#010409;color:#e6edf3;border-radius:8px;padding:14px;font-size:12px;overflow-x:auto;border:1px solid var(--border);line-height:1.6}
+  body.light pre.config{background:#1f2328}
+  .toast{position:fixed;bottom:20px;right:20px;background:var(--panel);border:1px solid var(--accent);color:var(--text);border-radius:10px;padding:14px 18px;box-shadow:0 8px 30px rgba(0,0,0,.4);z-index:50;max-width:320px}
+  footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 16px;line-height:1.6}
+  footer code{background:var(--panel2);padding:1px 6px;border-radius:4px}
+  .spark{font-family:ui-monospace,monospace;letter-spacing:1px}
+  .ind{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+  .ind .card{padding:12px}
+  .ind .value{font-size:20px}
+  .guide-highlight{outline:3px solid var(--warn)!important;box-shadow:0 0 0 6px rgba(210,153,34,.22)!important;position:relative;z-index:2;border-radius:8px}
+  .progress #tutProgressBar{height:100%;background:var(--green);width:0%;transition:width .3s}
+  button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  @media(max-width:600px){main{padding:12px}.panel{padding:12px}nav{top:0;position:relative}header{position:relative}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Freqtrade <span>UI</span></div>
+  <span class="badge badge-demo">FULL DEMO MAX — bez bota</span>
+  <span class="badge badge-off">Backend: niepodłączony</span>
+  <span class="badge badge-sim">● Symulacja: ON</span>
+  <div class="spacer"></div>
+  <button class="btn btn-ghost btn-sm" id="btnLang">🇬🇧 EN</button>
+  <button class="btn btn-ghost btn-sm" id="btnTheme">☀️ Tryb jasny</button>
+  <span class="muted" id="clock">—</span>
+</header>
+
+<nav id="tabs">
+  <button data-tab="dashboard" class="active">📊 Dashboard</button>
+  <button data-tab="trade">🕹️ Handel</button>
+  <button data-tab="backtest">🧪 Backtest</button>
+  <button data-tab="strategie">🎯 Strategie</button>
+  <button data-tab="rynek">🌍 Rynek</button>
+  <button data-tab="wykresy">📈 Wykresy</button>
+  <button data-tab="hyperopt">🤖 Hyperopt/AI</button>
+  <button data-tab="logi">📋 Logi/Telegram</button>
+  <button data-tab="tutorial">🧭 Przewodnik</button>
+  <button data-tab="scenariusze">🎬 Scenariusze</button>
+  <button data-tab="grid">🤖 Grid/DCA</button>
+  <button data-tab="biblioteka">📚 Biblioteka</button>
+  <button data-tab="ustawienia">⚙️ Ustawienia</button>
+  <button data-tab="pomoc">❓ Pomoc</button>
+</nav>
+
+<main>
+  <div class="banner">
+    <strong>Interaktywne demo edukacyjne MAX — nie prawdziwy handel.</strong>
+    Wszystko działa lokalnie w przeglądarce (GitHub Pages, bez serwera). Ceny symulowane, pieniądze wirtualne, zero kluczy API.
+    Prawdziwy Freqtrade robi to samo na żywo na giełdzie. <strong>Nie jest to porada inwestycyjna.</strong>
+  </div>
+
+  <!-- ============ DASHBOARD ============ -->
+  <section id="tab-dashboard">
+    <div class="grid">
+      <div class="card"><div class="label">Kapitał (symulacja)</div><div class="value" id="dBalance">$10 000</div><div class="sub">Start: <span id="dStart">$10 000</span> · Dry-run</div></div>
+      <div class="card"><div class="label">Zysk / strata</div><div class="value" id="dPnl">$0</div><div class="sub" id="dPnlPct">0,00%</div></div>
+      <div class="card"><div class="label">Otwarte pozycje</div><div class="value" id="dOpen">0</div><div class="sub">Handel → Kup/Sprzedaj</div></div>
+      <div class="card"><div class="label">Zamknięte trady</div><div class="value" id="dClosed">0</div><div class="sub" id="dWinrate">Winrate: —</div></div>
+      <div class="card"><div class="label">Profit Factor</div><div class="value" id="dPF">—</div><div class="sub">Brutto zysk / brutto strata</div></div>
+      <div class="card"><div class="label">Expectancy</div><div class="value" id="dExp">—</div><div class="sub">Śr. zysk na trade</div></div>
+    </div>
+
+    <div class="panel">
+      <h2>Krzywa kapitału (symulacja)</h2>
+      <p>Otwórz pozycję w zakładce <strong>Handel</strong>, a linia zacznie się ruszać. Prawdziwy FreqUI pokazuje tu equity z giełdy na żywo.</p>
+      <canvas id="equityChart" width="1000" height="220"></canvas>
+    </div>
+
+    <div class="grid2">
+      <div class="panel" style="margin:0">
+        <h2>Otwarte pozycje</h2>
+        <div id="dashPositions"><p style="color:var(--muted)">Brak otwartych pozycji.</p></div>
+      </div>
+      <div class="panel" style="margin:0">
+        <h2>Ostatnie zamknięte trady</h2>
+        <div id="dashHistory"><p style="color:var(--muted)">Brak historii.</p></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>🛡️ Ryzyko portfela (symulacja)</h2>
+      <p>Przegląd ekspozycji otwartych pozycji, spadku kapitału od szczytu i orientacyjnego ryzyka. Szacunki są poglądowe, nie uwzględniają płynności ani likwidacji giełdowej.</p>
+      <div class="grid"><div class="card"><div class="label">Ekspozycja nominalna</div><div class="value" id="riskExposure">$0</div><div class="sub">Suma stake × dźwignia</div></div><div class="card"><div class="label">Drawdown od szczytu</div><div class="value" id="riskDrawdown">0.00%</div><div class="sub">Bieżące equity względem szczytu</div></div><div class="card"><div class="label">Strata przy SL</div><div class="value" id="riskAtStops">$0</div><div class="sub">Z ustawionych SL; brak SL liczymy jako nieograniczone</div></div><div class="card"><div class="label">Stan limitu ryzyka</div><div class="value" id="riskStatus" style="font-size:18px">OK</div><div class="sub" id="riskStatusHint">Ustaw alert drawdown:</div></div></div>
+      <div class="row"><div class="field"><label>Ostrzegaj od drawdown %</label><input id="riskLimit" type="number" value="10" min="1" max="100" step="1"></div><div class="field"><label>&nbsp;</label><button id="btnRiskLimit" class="btn btn-ghost btn-sm">Zapisz limit</button></div></div>
+      <div id="riskWarnings" class="note">Brak aktywnych ostrzeżeń.</div>
+    </div>
+
+    <div class="panel">
+      <h2>📓 Dziennik / notatki</h2>
+      <p>Zapisywane lokalnie w przeglądarce (localStorage). Prawdziwy Freqtrade nie ma dziennika — traderzy prowadzą go sami (np. w Notion). Tu możesz zapisać obserwacje z symulacji.</p>
+      <textarea id="journal" rows="4" style="width:100%;background:var(--canvas);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:10px" placeholder="np. 21.12: BTC testuje $45k, RSI niski, czekam na sygnał…"></textarea>
+      <div class="row" style="margin-top:10px">
+        <button class="btn btn-sm" id="btnSaveJournal">💾 Zapisz notatki</button>
+        <button class="btn btn-ghost btn-sm" id="btnExportCSV">⬇️ Eksport CSV (historia)</button>
+        <span id="journalSaved" style="color:var(--muted);font-size:13px"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HANDEL ============ -->
+  <section id="tab-trade" class="hidden">
+    <div class="panel">
+      <h2>🕹️ Handel symulowany (paper trading)</h2>
+      <p><strong>Co to jest:</strong> ćwiczysz handel bez ryzyka. <strong>Prawdziwy Freqtrade</strong> robi to samo z prawdziwymi pieniędzmi (po Dry-Run). Kliknij kartę pary, aby wybrać ją do wykresu i wskaźników.</p>
+      <div class="ticker" id="ticker"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Nowa pozycja (symulacja)</h2>
+      <div class="row">
+        <div class="field"><label>Para</label>
+          <select id="tPair">
+            <option value="BTC/USDT">BTC/USDT</option><option value="ETH/USDT">ETH/USDT</option>
+            <option value="SOL/USDT">SOL/USDT</option><option value="XRP/USDT">XRP/USDT</option>
+            <option value="DOGE/USDT">DOGE/USDT</option><option value="ADA/USDT">ADA/USDT</option>
+            <option value="AVAX/USDT">AVAX/USDT</option><option value="LINK/USDT">LINK/USDT</option>
+          </select>
+        </div>
+        <div class="field"><label>Kwota (USDT)</label><input id="tAmount" type="number" value="1000" min="10" step="10"></div>
+        <div class="field"><label>Dźwignia</label>
+          <select id="tLev"><option value="1">1× (spot)</option><option value="2">2×</option><option value="5">5×</option><option value="10">10×</option></select>
+        </div>
+        <div class="field"><label>Stop-loss %</label><input id="tSL" type="number" value="0" min="0" step="0.5" placeholder="0 = brak"></div>
+        <div class="field"><label>Take-profit %</label><input id="tTP" type="number" value="0" min="0" step="0.5" placeholder="0 = brak"></div>
+        <div class="field"><label>&nbsp;</label>
+          <div class="row">
+            <button class="btn btn-green" id="btnBuy">▲ KUP (LONG)</button>
+            <button class="btn btn-red" id="btnSell">▼ SPRZEDAJ (SHORT)</button>
+          </div>
+        </div>
+      </div>
+      <div class="note">💡 <strong>SL/TP:</strong> wpisz np. 3 i 6 — pozycja zamknie się automatycznie przy −3% / +6% (z dźwignią licz na cenę). <strong>SHORT</strong> = zysk na spadku. Prowizja 0,1% (zmienisz w Ustawieniach). Prawdziwy Freqtrade ma też trailing-stop, stoploss_guard i max open trades.</div>
+    </div>
+
+    <div class="panel">
+      <h2>Otwarte pozycje (symulacja)</h2>
+      <div id="tradePositions"><p style="color:var(--muted)">Brak otwartych pozycji.</p></div>
+    </div>
+
+    <div class="panel">
+      <h2>🔔 Alerty cenowe (demo)</h2>
+      <p>Ustaw alert — zadzwoni, gdy symulowana cena przekroczy poziom. Prawdziwy bot może wysyłać alerty na Telegram.</p>
+      <div class="row">
+        <div class="field"><label>Para</label><select id="aPair"><option>BTC/USDT</option><option>ETH/USDT</option><option>SOL/USDT</option></select></div>
+        <div class="field"><label>Cena</label><input id="aPrice" type="number" value="47000"></div>
+        <div class="field"><label>Warunek</label><select id="aDir"><option value="above">powyżej</option><option value="below">poniżej</option></select></div>
+        <div class="field"><label>&nbsp;</label><button class="btn btn-sm" id="btnAlert">+ Dodaj alert</button></div>
+      </div>
+      <div id="alertList" style="margin-top:10px"><p style="color:var(--muted)">Brak alertów.</p></div>
+    </div>
+
+    <div class="panel">
+      <h2>Historia (symulacja)</h2>
+      <div id="tradeHistory"><p style="color:var(--muted)">Brak zamkniętych tradów.</p></div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn btn-ghost btn-sm" id="btnReset">↺ Resetuj symulację</button>
+        <button class="btn btn-ghost btn-sm" id="btnExportCSV2">⬇️ Eksport CSV</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BACKTEST ============ -->
+  <section id="tab-backtest" class="hidden">
+    <div class="panel">
+      <h2>🧪 Backtest — test strategii na historii</h2>
+      <p><strong>Co to jest:</strong> sprawdzasz, jak strategia zachowałaby się w przeszłości. <strong>Prawdziwy Freqtrade</strong> pobiera prawdziwe świece z giełdy i symuluje każdy sygnał z prowizjami i poślizgiem.</p>
+      <div class="row">
+        <div class="field"><label>Strategia</label>
+          <select id="bStrategy">
+            <option value="ema">EMA Cross (trend)</option>
+            <option value="rsi">RSI Reversion</option>
+            <option value="macd">MACD (momentum)</option>
+            <option value="bb">Bollinger Breakout</option>
+            <option value="super">Supertrend</option>
+            <option value="stoch">Stochastic</option>
+            <option value="ichimoku">Ichimoku</option>
+            <option value="donchian">Donchian Breakout</option>
+            <option value="combo">EMA + RSI (combo)</option>
+          </select>
+        </div>
+        <div class="field"><label>Para</label>
+          <select id="bPair"><option>BTC/USDT</option><option>ETH/USDT</option><option>SOL/USDT</option><option>XRP/USDT</option></select>
+        </div>
+        <div class="field"><label>Interwał</label>
+          <select id="bTf"><option>1h</option><option>4h</option><option>1d</option></select>
+        </div>
+        <div class="field"><label>Kapitał startowy</label><input id="bCapital" type="number" value="10000" min="100"></div>
+        <div class="field"><label>&nbsp;</label><button class="btn" id="btnBacktest">▶ Uruchom backtest</button></div>
+      </div>
+      <h3>Parametry strategii (wpływają na backtest)</h3>
+      <div class="row">
+        <div class="field"><label>EMA szybka: <span id="vEmaF">9</span></label><input id="pEmaF" type="range" min="2" max="30" value="9"></div>
+        <div class="field"><label>EMA wolna: <span id="vEmaS">21</span></label><input id="pEmaS" type="range" min="10" max="60" value="21"></div>
+        <div class="field"><label>RSI próg kupna: <span id="vRsi">30</span></label><input id="pRsi" type="range" min="10" max="45" value="30"></div>
+        <div class="field"><label>RSI próg sprzedaży: <span id="vRsiS">70</span></label><input id="pRsiS" type="range" min="55" max="90" value="70"></div>
+        <div class="field"><label>Stake / trade %: <span id="vStake">5</span></label><input id="pStake" type="range" min="1" max="25" value="5"></div>
+      </div>
+      <div class="progress hidden" id="btProgress"><div></div></div>
+      <p id="btStatus" style="color:var(--muted);font-size:13px"></p>
+    </div>
+
+    <div class="panel hidden" id="btResults">
+      <h2>Wyniki backtestu (demo)</h2>
+      <div class="grid" id="btStats"></div>
+      <canvas id="btChart" width="1000" height="220"></canvas>
+      <h3>Trady z backtestu (pierwsze 10)</h3>
+      <div id="btTrades"></div>
+      <div class="row" style="margin-top:10px"><button class="btn btn-ghost btn-sm" id="btnExportBT">⬇️ Eksport CSV (backtest)</button></div>
+      <div class="note">⚠️ Backtest ≠ gwarancja zysku. Sprawdzaj: liczbę tradów (min. 30–100), max drawdown, wrażliwość na parametry, test out-of-sample. Prawdziwy Freqtrade ma <strong>lookahead-analysis</strong> i <strong>recursive-analysis</strong>.</div>
+    </div>
+  </section>
+
+  <!-- ============ STRATEGIE ============ -->
+  <section id="tab-strategie" class="hidden">
+    <div class="panel">
+      <h2>🎯 Strategie — co potrafi prawdziwy Freqtrade</h2>
+      <p>Strategia to <strong>plik Pythona</strong> z regułami wejścia/wyjścia. Przetestuj je w backteście powyżej — zmień parametry suwakami i porównaj wyniki.</p>
+    </div>
+    <div class="feat" id="stratCards"></div>
+    <div class="panel">
+      <h2>Jak powstaje strategia w prawdziwym Freqtrade</h2>
+      <p>1) <code>freqtrade new-strategy</code> → 2) <code>populate_indicators()</code> → 3) <code>populate_buy_trend()</code> / <code>populate_sell_trend()</code> → 4) <code>backtesting</code> → 5) <code>hyperopt</code> → 6) <code>trade</code> w Dry-Run → 7) live. Sterowanie: <strong>FreqUI</strong> lub <strong>Telegram</strong>.</p>
+    </div>
+  </section>
+
+  <!-- ============ RYNEK ============ -->
+  <section id="tab-rynek" class="hidden">
+    <div class="panel">
+      <h2>🌍 Rynek — snapshot 21.12.2026 (demo)</h2>
+      <p>Kontekst: silny risk-off, Extreme Fear, odpływy z ETF-ów BTC. Ceny symulowane poruszają się wokół tych poziomów.</p>
+      <div class="grid">
+        <div class="card"><div class="label">BTC</div><div class="value">$45 038</div><div class="sub down">−3,1% (24h) · −23,4% (30d)</div></div>
+        <div class="card"><div class="label">ETH</div><div class="value">$1 487</div><div class="sub down">−4,4% (24h) · −8,2% (30d)</div></div>
+        <div class="card"><div class="label">Cały rynek</div><div class="value">$1,68 bln</div><div class="sub">Dominacja BTC 53,9%</div></div>
+        <div class="card"><div class="label">ETF BTC (tydz.)</div><div class="value down">−$902 mln</div><div class="sub">Piątek +$12,6 mln</div></div>
+      </div>
+      <div class="label" style="color:var(--muted);font-size:12px;text-transform:uppercase">Fear &amp; Greed: <strong style="color:var(--text)">14 / 100 — Extreme Fear</strong></div>
+      <div class="gauge"><div class="dot"></div></div>
+      <div style="display:flex;justify-content:space-between;color:var(--muted);font-size:12px"><span>0 · Fear</span><span>50</span><span>100 · Greed</span></div>
+    </div>
+    <div class="panel">
+      <h2>📋 Tabela rynku (symulacja na żywo)</h2>
+      <div style="overflow-x:auto"><table>
+        <thead><tr><th>Para</th><th>Cena</th><th>24h (demo)</th><th>Trend</th><th>Wolumen (demo)</th></tr></thead>
+        <tbody id="marketTable"></tbody>
+      </table></div>
+    </div>
+    <div class="panel">
+      <h2>Kalendarz katalizatorów (koniec grudnia)</h2>
+      <table>
+        <thead><tr><th>Data</th><th>Wydarzenie</th><th>Dlaczego ważne</th></tr></thead>
+        <tbody>
+          <tr><td>21.12</td><td>Stopy BoJ 1,50% · CFTC konsultacje</td><td>Presja na risk assets, regulacje</td></tr>
+          <tr><td>23.12</td><td>PCE USA (listopad)</td><td>Inflacja → stopy Fed</td></tr>
+          <tr><td>25.12</td><td>Wygaśnięcie opcji BTC $10 mld</td><td>Zmienność przy cienkiej płynności</td></tr>
+        </tbody>
+      </table>
+      <div class="note">📌 Bot nie przewiduje wydarzeń — ale możesz zaprogramować „nie handluj 1h przed/po PCE” (time filter).</div>
+    </div>
+  </section>
+
+  <!-- ============ WYKRESY ============ -->
+  <section id="tab-wykresy" class="hidden">
+    <div class="panel">
+      <h2>📈 Wykres świecowy OHLC (symulacja)</h2>
+      <p>Świece generowane z symulowanych cen (co ~10 ticków nowa świeca). Prawdziwy Freqtrade rysuje świece z giełdy (OHLCV) i dokłada wskaźniki.</p>
+      <div class="row" style="margin-bottom:10px">
+        <div class="field"><label>Para</label><select id="cPair"><option>BTC/USDT</option><option>ETH/USDT</option><option>SOL/USDT</option></select></div>
+        <div class="field"><label>OHLC</label><div id="ohlcText" style="font-family:ui-monospace,monospace;font-size:13px">—</div></div>
+      </div>
+      <canvas id="candleChart" width="1000" height="260"></canvas>
+    </div>
+    <div class="panel">
+      <h2>📐 Wskaźniki na żywo (symulacja)</h2>
+      <p>Liczniki z historii symulowanych cen. Interpretacja: RSI &lt;30 wyprzedanie, &gt;70 wykupienie; MACD &gt;0 momentum wzrostowe.</p>
+      <div class="ind" id="indicators"></div>
+    </div>
+    <div class="grid2">
+      <div class="panel" style="margin:0">
+        <h2>📉 Drawdown (symulacja)</h2>
+        <canvas id="ddChart" class="small" width="600" height="150"></canvas>
+      </div>
+      <div class="panel" style="margin:0">
+        <h2>📅 Zwroty miesięczne (demo)</h2>
+        <div id="monthly"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HYPEROPT / AI ============ -->
+  <section id="tab-hyperopt" class="hidden">
+    <div class="panel">
+      <h2>🤖 Hyperopt — optymalizacja parametrów (demo)</h2>
+      <p><strong>Co to jest:</strong> bot testuje dziesiątki kombinacji parametrów (np. EMA 5/15, 9/21, 12/26…) i wybiera najlepszą wg zysku i drawdown. <strong>Prawdziwy Freqtrade</strong> robi to na prawdziwych danych z giełdy.</p>
+      <div class="row">
+        <div class="field"><label>Strategia</label><select id="hStrategy"><option value="ema">EMA Cross</option><option value="rsi">RSI Reversion</option></select></div>
+        <div class="field"><label>Prób</label><select id="hTrials"><option value="12">12</option><option value="24" selected>24</option><option value="48">48</option></select></div>
+        <div class="field"><label>&nbsp;</label><button class="btn btn-purple" id="btnHyperopt">▶ Uruchom Hyperopt</button></div>
+      </div>
+      <div class="progress hidden" id="hProgress"><div></div></div>
+      <div id="hyperoptResults"></div>
+      <div class="note">⚠️ <strong>Overfitting:</strong> najlepszy wynik na historii często nie działa na żywo. Zawsze waliduj na danych out-of-sample i prostszych parametrach.</div>
+    </div>
+    <div class="panel">
+      <h2>🧠 FreqAI — predykcja ML (demo)</h2>
+      <p><strong>Co to jest:</strong> model uczy się na cechach (RSI, MACD, wolumen…) i przewiduje kierunek ruchu z pewnością %. <strong>Prawdziwy FreqAI</strong> retrenuje się sam na bieżąco.</p>
+      <div class="grid" id="freqaiCards"></div>
+      <div class="row"><button class="btn btn-purple" id="btnFreqAI">🔮 Nowa predykcja</button><span style="color:var(--muted);font-size:13px">Demo: losowa predykcja z „pewnością” — nie jest to sygnał inwestycyjny.</span></div>
+    </div>
+  </section>
+
+  <!-- ============ LOGI / TELEGRAM ============ -->
+  <section id="tab-logi" class="hidden">
+    <div class="grid2">
+      <div class="panel" style="margin:0">
+        <h2>📋 Logi bota (symulacja)</h2>
+        <p>Tak wyglądają logi prawdziwego bota (sygnały, wejścia/wyjścia, błędy). Tu strumień demo.</p>
+        <div class="console" id="logConsole"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn btn-ghost btn-sm" id="btnLogPause">⏸ Pauza</button>
+          <button class="btn btn-ghost btn-sm" id="btnLogClear">🗑 Wyczyść</button>
+        </div>
+      </div>
+      <div class="panel" style="margin:0">
+        <h2>✈️ Telegram demo</h2>
+        <p>Prawdziwy Freqtrade sterujesz z Telegrama: <span class="tag">/status</span><span class="tag">/balance</span><span class="tag">/profit</span><span class="tag">/stop</span><span class="tag">/help</span>. Wypróbuj poniżej:</p>
+        <div class="chat" id="chatBox"></div>
+        <div class="row" style="margin-top:10px">
+          <input id="chatInput" placeholder="np. /status" style="flex:1;background:var(--canvas);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px 12px">
+          <button class="btn btn-sm" id="btnChat">Wyślij</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ USTAWIENIA ============ -->
+  <section id="tab-ustawienia" class="hidden">
+    <div class="panel">
+      <h2>⚙️ Ustawienia symulacji</h2>
+      <div class="row">
+        <div class="field"><label>Kapitał startowy (USDT)</label><input id="sCapital" type="number" value="10000" min="100"></div>
+        <div class="field"><label>Prowizja %</label><input id="sFee" type="number" value="0.1" min="0" step="0.05"></div>
+        <div class="field"><label>Poślizg %</label><input id="sSlip" type="number" value="0.05" min="0" step="0.01"></div>
+        <div class="field"><label>&nbsp;</label><button class="btn" id="btnApplySettings">Zastosuj + reset</button></div>
+      </div>
+      <div class="note">Prowizja i poślizg wpływają na P&amp;L i backtest. Prawdziwy bot pobiera je z giełdy (taker/maker fees).</div>
+    </div>
+    <div class="panel">
+      <h2>📄 Podgląd config.json (mock)</h2>
+      <p>Tak wygląda konfiguracja prawdziwego bota. W demo tylko do odczytu — pokazuje, co ustawia się na VPS.</p>
+      <pre class="config">{
+  "exchange": { "name": "binance", "enabled": true,
+    "key": "***", "secret": "***", "pair_whitelist": ["BTC/USDT","ETH/USDT"] },
+  "dry_run": true, "stake_currency": "USDT", "stake_amount": 100,
+  "max_open_trades": 3, "tradable_balance_ratio": 0.99,
+  "api_server": { "enabled": true, "port": 8080, "auth": { "username": "***" } },
+  "telegram": { "enabled": true, "chat_id": "***" },
+  "strategy": "SampleStrategy", "timeframe": "5m"
+}</pre>
+    </div>
+    <div class="panel">
+      <h2>💾 Dane</h2>
+      <div class="row">
+        <button class="btn btn-ghost btn-sm" id="btnExportAll">⬇️ Eksport wszystkiego (CSV)</button>
+        <button class="btn btn-ghost btn-sm" id="btnWipe">🗑 Wyczyść zapisane dane</button>
+      </div>
+      <p style="color:var(--muted);font-size:13px">Dziennik i ustawienia zapisują się w localStorage (tylko Twoja przeglądarka).</p>
+    </div>
+  </section>
+
+  <!-- ============ POMOC ============ -->
+  <section id="tab-pomoc" class="hidden">
+    <div class="panel">
+      <h2>❓ Co potrafi prawdziwy Freqtrade — pełna lista</h2>
+      <p>To demo pokazuje <em>jak to wygląda</em>. Prawdziwy bot (Python 3.12+, Docker, Binance/Kraken/Bybit/OKX/Bitget/Gate/Hyperliquid):</p>
+    </div>
+    <div class="feat">
+      <div class="card"><h3>🕹️ Handel na żywo + Dry-Run</h3><p>Tryb papierowy, potem live. Stoploss/trailing, take-profit, max open trades, stake management, futures + dźwignia.</p></div>
+      <div class="card"><h3>🧪 Backtesting + analiza</h3><p>Prawdziwe świece OHLCV, raporty (profit, drawdown, Sharpe, expectancy), lookahead/recursive analysis, wykresy.</p></div>
+      <div class="card"><h3>🤖 Hyperopt + FreqAI + Edge</h3><p>Optymalizacja ML, adaptacyjne modele, filtr statystyczny blokujący słabe sygnały.</p></div>
+      <div class="card"><h3>📊 FreqUI + Telegram + API</h3><p>Panel webowy (Vue), sterowanie z Telegrama, REST API. To demo naśladuje FreqUI — prawdziwy wymaga backendu.</p></div>
+      <div class="card"><h3>📥 Dane + wykresy</h3><p>Pobieranie świec, konwersja formatów, plotowanie, eksport CSV, pairlist dynamiczny.</p></div>
+      <div class="card"><h3>🛡️ Bezpieczeństwo</h3><p>Klucze API bez withdraw, auth, whitelist/blacklist, dry-run first. Nigdy nie wystawiaj bota publicznie bez hasła.</p></div>
+    </div>
+    <div class="panel">
+      <h2>Słownik</h2>
+      <table>
+        <thead><tr><th>Pojęcie</th><th>Co znaczy</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Dry-Run</strong></td><td>Handel papierowy bez pieniędzy.</td></tr>
+          <tr><td><strong>Backtest</strong></td><td>Test strategii na historii.</td></tr>
+          <tr><td><strong>Hyperopt</strong></td><td>Automatyczne szukanie parametrów strategii.</td></tr>
+          <tr><td><strong>FreqAI</strong></td><td>Model ML uczący się rynku na bieżąco.</td></tr>
+          <tr><td><strong>Pairlist</strong></td><td>Lista par do handlu.</td></tr>
+          <tr><td><strong>Stake</strong></td><td>Kwota na jeden trade.</td></tr>
+          <tr><td><strong>Drawdown</strong></td><td>Największy spadek od szczytu.</td></tr>
+          <tr><td><strong>Overfitting</strong></td><td>Dopasowanie pod historię, które nie działa na żywo.</td></tr>
+          <tr><td><strong>FreqUI</strong></td><td>Panel webowy bota.</td></tr>
+          <tr><td><strong>SL / TP</strong></td><td>Stop-loss (limit straty) / Take-profit (limit zysku).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel">
+      <h2>Jak przejść z demo na prawdziwego bota</h2>
+      <p>1) VPS + Docker → 2) <code>freqtrade new-config</code> (klucze bez withdraw) → 3) strategia → 4) <code>download-data</code> + <code>backtesting</code> → 5) <code>hyperopt</code> → 6) <code>trade</code> w Dry-Run (2–4 tyg.) → 7) live małymi kwotami. Szczegóły: <a href="https://www.freqtrade.io/" style="color:var(--accent)">freqtrade.io</a>.</p>
+      <div class="note">⚠️ <strong>Ryzyko:</strong> handel krypto (zwłaszcza z dźwignią) może zakończyć się utratą kapitału. Bot nie gwarantuje zysku. Zaczynaj od Dry-Run. To demo nie jest poradą inwestycyjną.</div>
+    </div>
+  </section>
+
+  <!-- ============ PRZEWODNIK ============ -->
+  <section id="tab-tutorial" class="hidden">
+    <div class="panel">
+      <h2>🧭 Przewodnik interaktywny — pierwsza symulacja</h2>
+      <p>Krótki spacer po panelu: wybierz parę, otwórz pozycję wirtualną, obserwuj wynik i zamknij ją. Nic nie jest wysyłane na giełdę. Możesz cofnąć kroki albo przerwać w dowolnym momencie.</p>
+      <div class="grid">
+        <div class="card"><div class="label">Postęp</div><div class="value" id="tutProgress">0 / 5</div><div class="progress"><div id="tutProgressBar"></div></div></div>
+        <div class="card"><div class="label">Krok</div><div class="value" id="tutStepTitle" style="font-size:18px">Gotowy?</div><div class="sub" id="tutStepHint">Kliknij „Rozpocznij przewodnik”.</div></div>
+      </div>
+      <div class="row"><button id="btnTutStart" class="btn btn-green">▶ Rozpocznij przewodnik</button><button id="btnTutNext" class="btn" disabled>Następny krok →</button><button id="btnTutBack" class="btn btn-ghost" disabled>← Wstecz</button><button id="btnTutExit" class="btn btn-ghost">Zakończ</button></div>
+      <div class="note" id="tutMessage">Samouczek nie otwiera ani nie zamyka transakcji za Ciebie. Wykonuj wskazane czynności na własną rękę.</div>
+    </div>
+    <div class="panel"><h2>Bezpieczne zasady testowania</h2><div class="feat"><div class="card"><h3>1. Najpierw obserwuj</h3><p>Ceny są syntetyczne i zmieniają się lokalnie — nie są notowaniami giełdowymi.</p></div><div class="card"><h3>2. Ogranicz ekspozycję</h3><p>Sprawdź kalkulator ryzyka przed otwarciem wirtualnej pozycji.</p></div><div class="card"><h3>3. Wynik to nie prognoza</h3><p>Symulacja ani backtest nie gwarantują przyszłego wyniku.</p></div></div></div>
+  </section>
+
+  <!-- ============ SCENARIUSZE RYNKU ============ -->
+  <section id="tab-scenariusze" class="hidden">
+    <div class="panel">
+      <h2>🎬 Scenariusze rynku — odtwarzanie warunków demo</h2>
+      <p>Wybierz warunek syntetyczny. Demo zmieni ceny w przeglądarce, by pokazać wpływ zmienności na wirtualne pozycje, grid i ryzyko. To nie są dane historyczne ani prognozy. Scenariusz trwa ograniczoną liczbę ticków i można go przerwać.</p>
+      <div class="grid3">
+        <div class="card"><h3>📈 Silny wzrost</h3><p>Stopniowy dodatni dryf z umiarkowaną zmiennością.</p><button class="btn btn-green btn-sm" onclick="runScenario('bull')">Odtwórz wzrost</button></div>
+        <div class="card"><h3>📉 Gwałtowny spadek</h3><p>Ujemny dryf; obserwuj stop-loss i ekspozycję.</p><button class="btn btn-red btn-sm" onclick="runScenario('crash')">Odtwórz spadek</button></div>
+        <div class="card"><h3>↔️ Ruch boczny</h3><p>Niewielkie wahania wokół bieżących cen.</p><button class="btn btn-sm" onclick="runScenario('sideways')">Odtwórz konsolidację</button></div>
+        <div class="card"><h3>⚡ Nagły szok</h3><p>Jednorazowy spadek i wysoka zmienność przez krótki czas.</p><button class="btn btn-purple btn-sm" onclick="runScenario('shock')">Odtwórz szok</button></div>
+      </div>
+      <div class="grid" style="margin-top:14px"><div class="card"><div class="label">Aktywny scenariusz</div><div class="value" id="scenarioName" style="font-size:18px">Brak — losowa symulacja</div><div class="sub" id="scenarioTicks">Naturalny ruch cen demo</div></div><div class="card"><div class="label">Ruch BTC od startu</div><div class="value" id="scenarioMove">0.00%</div><div class="sub">W danym scenariuszu</div></div><div class="card"><div class="label">Pozycje narażone</div><div class="value" id="scenarioPositions">0</div><div class="sub">Wirtualne pozycje otwarte</div></div></div>
+      <div class="row"><button class="btn btn-ghost btn-sm" id="btnScenarioStop">⏹ Zatrzymaj scenariusz</button><button class="btn btn-ghost btn-sm" id="btnScenarioReset">↺ Resetuj ceny demo</button></div>
+      <div class="note">Przyjęte parametry są umowne. Grid/DCA nie gwarantują zysku; gwałtowne ruchy mogą generować straty i poślizg w prawdziwym handlu.</div>
+    </div>
+  </section>
+
+  <!-- ============ GRID / DCA ============ -->
+  <section id="tab-grid" class="hidden">
+    <div class="panel">
+      <h2>🤖 Grid Trading — bot siatki (symulacja)</h2>
+      <p><strong>Co to jest:</strong> bot stawia zlecenia kupna poniżej i sprzedaży powyżej ceny — zarabia na oscylacjach w przedziale. <strong>Prawdziwy Freqtrade</strong> nie ma wbudowanego grida, ale zrobisz go strategią (buy/sell na poziomach). Tu symulacja: cena chodzi, bot kupuje nisko / sprzedaje wysoko.</p>
+      <div class="row">
+        <div class="field"><label>Para</label><select id="gPair"><option>BTC/USDT</option><option>ETH/USDT</option><option>SOL/USDT</option></select></div>
+        <div class="field"><label>Poziomy siatki</label><select id="gLevels"><option value="5">5</option><option value="10" selected>10</option><option value="20">20</option></select></div>
+        <div class="field"><label>Zakres ±%</label><input id="gRange" type="number" value="5" min="1" max="30" step="0.5"></div>
+        <div class="field"><label>Stake / poziom (USDT)</label><input id="gStake" type="number" value="100" min="10"></div>
+        <div class="field"><label>&nbsp;</label><div class="row"><button class="btn btn-green btn-sm" id="btnGridStart">▶ Start grida</button><button class="btn btn-red btn-sm" id="btnGridStop">⏹ Stop</button></div></div>
+      </div>
+      <div class="grid" style="margin-top:14px">
+        <div class="card"><div class="label">Status</div><div class="value" id="gStatus" style="font-size:18px">Zatrzymany</div><div class="sub">Cena bazowa: <span id="gBase">—</span></div></div>
+        <div class="card"><div class="label">Cykle (kup→sprzedaj)</div><div class="value" id="gCycles">0</div><div class="sub">Ukończone cykle siatki</div></div>
+        <div class="card"><div class="label">Zysk grida</div><div class="value" id="gProfit">$0</div><div class="sub">Po prowizjach</div></div>
+        <div class="card"><div class="label">Otwarte zlecenia</div><div class="value" id="gOpen">0</div><div class="sub">Pozycje w siatce</div></div>
+      </div>
+      <canvas id="gridChart" class="small" width="1000" height="150"></canvas>
+      <div id="gridOrders" style="margin-top:10px"><p style="color:var(--muted)">Uruchom grida, aby zobaczyć zlecenia.</p></div>
+    </div>
+
+    <div class="panel">
+      <h2>📅 DCA — kupowanie cykliczne (symulacja)</h2>
+      <p><strong>Co to jest:</strong> kupujesz stałą kwotę co tydzień/miesiąc niezależnie od ceny — uśredniasz cenę wejścia. <strong>Prawdziwy Freqtrade</strong> zrobi to strategią z filtrem czasu. Tu szybka symulacja: przewijamy 12 zakupów po symulowanych cenach.</p>
+      <div class="row">
+        <div class="field"><label>Para</label><select id="dPair"><option>BTC/USDT</option><option>ETH/USDT</option><option>SOL/USDT</option></select></div>
+        <div class="field"><label>Kwota / zakup (USDT)</label><input id="dAmount" type="number" value="250" min="10"></div>
+        <div class="field"><label>Częstotliwość</label><select id="dFreq"><option value="7">Co tydzień</option><option value="30">Co miesiąc</option><option value="1">Codziennie</option></select></div>
+        <div class="field"><label>Liczba zakupów</label><input id="dCount" type="number" value="12" min="1" max="52"></div>
+        <div class="field"><label>&nbsp;</label><button class="btn" id="btnDCA">▶ Symuluj DCA</button></div>
+      </div>
+      <div class="grid" style="margin-top:14px" id="dcaStats">
+        <div class="card"><div class="label">Średnia cena zakupu</div><div class="value" id="dAvg">—</div><div class="sub">Uśredniona</div></div>
+        <div class="card"><div class="label">Nabyta ilość</div><div class="value" id="dQty">—</div><div class="sub">Suma zakupów</div></div>
+        <div class="card"><div class="label">Wartość dziś (demo)</div><div class="value" id="dVal">—</div><div class="sub">Po cenie symulowanej</div></div>
+        <div class="card"><div class="label">P&amp;L DCA</div><div class="value" id="dcaPnl">—</div><div class="sub">Vs wpłacona kwota</div></div>
+      </div>
+      <div id="dcaTable"></div>
+    </div>
+
+    <div class="panel">
+      <h2>🧮 Kalkulator ryzyka (position sizing)</h2>
+      <p>Ile możesz postawić na jeden trade, ryzykując np. 1% kapitału przy stop-lossie 3% w dół? Prawdziwy bot liczy to w <code>stake_amount</code> / <code>tradable_balance_ratio</code>.</p>
+      <div class="row">
+        <div class="field"><label>Kapitał (USDT)</label><input id="rCap" type="number" value="10000"></div>
+        <div class="field"><label>Ryzyko / trade %</label><input id="rRisk" type="number" value="1" step="0.5" min="0.1"></div>
+        <div class="field"><label>Stop-loss %</label><input id="rSL" type="number" value="3" step="0.5"></div>
+        <div class="field"><label>Dźwignia</label><input id="rLev" type="number" value="1" min="1" max="20"></div>
+        <div class="field"><label>&nbsp;</label><button class="btn btn-sm" id="btnRisk">Oblicz</button></div>
+      </div>
+      <div class="grid" style="margin-top:14px">
+        <div class="card"><div class="label">Max strata na trade</div><div class="value" id="rLoss">—</div><div class="sub">Kapitał × ryzyko</div></div>
+        <div class="card"><div class="label">Pozycja (z dźwignią)</div><div class="value" id="rPos">—</div><div class="sub">Stake × dźwignia</div></div>
+        <div class="card"><div class="label">Stake do wpłaty</div><div class="value" id="rStake">—</div><div class="sub">Pozycja / dźwignia</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BIBLIOTEKA ============ -->
+  <section id="tab-biblioteka" class="hidden">
+    <div class="panel">
+      <h2>📚 Biblioteka strategii — presety, kopiuj, wczytaj, eksportuj</h2>
+      <p>Każdy preset to gotowy zestaw parametrów do backtestu + fragment kodu Pythona (jak w prawdziwym Freqtrade). <strong>Wczytaj</strong> ustawia suwaki i uruchamia backtest, <strong>Kopiuj</strong> kopiuje kod, <strong>Eksport</strong> pobiera JSON.</p>
+    </div>
+    <div class="feat" id="libCards"></div>
+    <div class="panel">
+      <h2>📥 Import parametrów (JSON)</h2>
+      <p>Wklej JSON z parametrami (np. po eksporcie) i kliknij Wczytaj — suwaki backtestu się ustawią.</p>
+      <textarea id="importJson" rows="4" style="width:100%;background:var(--canvas);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:10px;font-family:ui-monospace,monospace;font-size:13px" placeholder='{"strategy":"ema","emaFast":12,"emaSlow":26,"rsiBuy":30,"rsiSell":70,"stakePct":5}'></textarea>
+      <div class="row" style="margin-top:10px"><button class="btn btn-sm" id="btnImport">Wczytaj JSON</button><span id="importMsg" style="color:var(--muted);font-size:13px"></span></div>
+    </div>
+    <div class="panel">
+      <h2>📊 Alokacja portfela (symulacja)</h2>
+      <p>Podział kapitału: gotówka vs otwarte pozycje wg par. Prawdziwy FreqUI pokazuje to z giełdy.</p>
+      <canvas id="allocChart" class="small" width="600" height="150"></canvas>
+      <div id="allocTable" style="margin-top:10px"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Freqtrade UI — Full Demo MAX · statyczny interfejs na GitHub Pages · <strong>symulacja, nie handel</strong><br>
+  Ceny i trady generowane lokalnie · Snapshot rynku: 21.12.2026 (CoinGecko/CoinMarketCap) · Freqtrade © freqtrade.io
+</footer>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+  // ================= STAN =================
+  var START = 10000, FEE = 0.001, SLIP = 0.0005;
+  var state = { balance: START, positions: [], history: [], equity: [START], nextId: 1, alerts: [], btLast: [] };
+  var prices = { 'BTC/USDT':45038,'ETH/USDT':1487,'SOL/USDT':59.20,'XRP/USDT':0.77,'DOGE/USDT':0.048,'ADA/USDT':0.42,'AVAX/USDT':18.5,'LINK/USDT':12.3 };
+  var base = Object.assign({}, prices);
+  var hist = {}; Object.keys(prices).forEach(function(k){ hist[k]=[]; for(var i=0;i<60;i++) hist[k].push(prices[k]*(1+(Math.random()-0.5)*0.01)); });
+  var candles = []; var curCandle = null; var tickN = 0;
+  var selPair = 'BTC/USDT';
+  var logPaused = false;
+  var marketScenario={key:'',name:'',ticks:0,total:0,drift:0,vol:0,startBtc:prices['BTC/USDT']};
+
+  function fmt(n){ return '$' + n.toLocaleString('pl-PL',{minimumFractionDigits:2, maximumFractionDigits:2}); }
+  function fmtPrice(p){ return p < 1 ? '$'+p.toFixed(4) : '$'+p.toLocaleString('pl-PL',{minimumFractionDigits:2, maximumFractionDigits:2}); }
+  function $(id){ return document.getElementById(id); }
+  function toast(msg){ var t=$('toast'); t.textContent=msg; t.classList.remove('hidden'); setTimeout(function(){ t.classList.add('hidden'); }, 3500); }
+
+  setInterval(function(){ $('clock').textContent = new Date().toLocaleString(LANG==='en'?'en-GB':'pl-PL'); }, 1000);
+
+  // ================= ZAKŁADKI =================
+  document.querySelectorAll('#tabs button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('#tabs button').forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      ['dashboard','trade','backtest','strategie','rynek','wykresy','hyperopt','logi','tutorial','scenariusze','grid','biblioteka','ustawienia','pomoc'].forEach(function(t){
+        $('tab-'+t).classList.toggle('hidden', t !== b.dataset.tab);
+      });
+      if(b.dataset.tab==='dashboard'){ drawEquity(); renderDash(); }
+      if(b.dataset.tab==='wykresy'){ drawCandles(); renderIndicators(); drawDD(); renderMonthly(); }
+    });
+  });
+
+  // ================= THEME =================
+  $('btnTheme').addEventListener('click', function(){
+    document.body.classList.toggle('light');
+    var light=document.body.classList.contains('light'),plLabel=light?'🌙 Tryb ciemny':'☀️ Tryb jasny';
+    this.textContent=LANG==='en'?(light?'🌙 Dark mode':'☀️ Light mode'):plLabel;
+    if(this.firstChild)this.firstChild.__plOriginal=plLabel;
+    drawEquity(); drawCandles(); drawDD();
+  });
+
+  // ================= SYMULACJA CEN =================
+  setInterval(function(){
+    Object.keys(prices).forEach(function(k){
+      var drift;
+      if(marketScenario.ticks>0){
+        drift=marketScenario.drift+(Math.random()-0.5)*marketScenario.vol;
+      } else { drift=(Math.random()-0.5)*0.006; }
+      prices[k] = Math.max(prices[k]*(1+drift), base[k]*0.4);
+      hist[k].push(prices[k]); if(hist[k].length>120) hist[k].shift();
+    });
+    if(marketScenario.ticks>0){marketScenario.ticks--;renderScenarioStatus();if(marketScenario.ticks===0){marketScenario.name+=' · zakończony';marketScenario.key='';toast('Scenariusz zakończony — ceny wróciły do zwykłej symulacji.');}}
+    tickN++;
+    // świece: nowa co 10 ticków
+    var p = prices[selPair];
+    if(!curCandle){ curCandle = {o:p,h:p,l:p,c:p}; }
+    curCandle.c = p; curCandle.h = Math.max(curCandle.h,p); curCandle.l = Math.min(curCandle.l,p);
+    if(tickN % 10 === 0){ candles.push(Object.assign({},curCandle)); if(candles.length>60) candles.shift(); curCandle = {o:p,h:p,l:p,c:p}; }
+    renderTicker(); renderMarket(); updatePositionsPnl(); pushEquity(); renderDash(); checkAlerts(); checkSLTP(); renderIndicators(); drawCandles();
+  }, 2000);
+
+  function renderTicker(){
+    var html='';
+    Object.keys(prices).forEach(function(k){
+      var chg=(prices[k]-base[k])/base[k]*100, cls=chg>=0?'up':'down';
+      html+='<div class="tick'+(k===selPair?' sel':'')+'" onclick="selectPair(\''+k+'\')"><div class="sym">'+k+'</div><div class="price">'+fmtPrice(prices[k])+'</div><div class="chg '+cls+'">'+(chg>=0?'+':'')+chg.toFixed(2)+'% (demo)</div></div>';
+    });
+    $('ticker').innerHTML=html;
+  }
+  function selectPair(k){ selPair=k; $('tPair').value=k; $('cPair').value=k; renderTicker(); drawCandles(); renderIndicators(); }
+  function renderMarket(){
+    var h='';
+    Object.keys(prices).forEach(function(k){
+      var chg=(prices[k]-base[k])/base[k]*100, cls=chg>=0?'up':'down';
+      var vol=(Math.random()*20+5).toFixed(1)+' mld';
+      h+='<tr><td><strong>'+k+'</strong></td><td>'+fmtPrice(prices[k])+'</td><td class="'+cls+'">'+(chg>=0?'+':'')+chg.toFixed(2)+'%</td><td class="spark">'+(chg>=0?'▲▲▲':'▼▼▼')+'</td><td>'+vol+'</td></tr>';
+    });
+    $('marketTable').innerHTML=h;
+  }
+
+  // ================= HANDEL =================
+  function openPosition(side){
+    var pair=$('tPair').value, amount=parseFloat($('tAmount').value), lev=parseInt($('tLev').value);
+    var sl=parseFloat($('tSL').value)||0, tp=parseFloat($('tTP').value)||0;
+    if(!amount||amount<10){ alert('Podaj kwotę min. 10 USDT.'); return; }
+    if(amount>state.balance){ alert('Za mało środków w symulacji.'); return; }
+    var entry=prices[pair]*(1+SLIP), qty=(amount*lev)/entry, fee=amount*FEE;
+    state.positions.push({id:state.nextId++,pair:pair,side:side,entry:entry,qty:qty,stake:amount,lev:lev,fee:fee,sl:sl,tp:tp,opened:new Date()});
+    state.balance-=(amount+fee);
+    addLog('info','Otwarto '+side+' '+pair+' '+fmt(amount)+' @ '+fmtPrice(entry)+' ('+lev+'×)');
+    renderPositions(); renderDash();
+  }
+  function pnlOf(p){
+    var cur=prices[p.pair];
+    var diff=p.side==='LONG'?(cur-p.entry):(p.entry-cur);
+    return diff*p.qty - p.fee*2;
+  }
+  function pnlPct(p){ return p.stake? pnlOf(p)/p.stake*100 : 0; }
+  function updatePositionsPnl(){ renderPositions(); }
+  function closePosition(id, reason){
+    var idx=state.positions.findIndex(function(p){return p.id===id;});
+    if(idx<0) return;
+    var p=state.positions[idx], pnl=pnlOf(p);
+    state.balance+=(p.stake+pnl);
+    state.history.unshift({pair:p.pair,side:p.side,entry:p.entry,exit:prices[p.pair],pnl:pnl,stake:p.stake,reason:reason||'Ręczne'});
+    state.positions.splice(idx,1);
+    addLog(pnl>=0?'info':'warn','Zamknięto '+p.pair+' '+(pnl>=0?'+':'')+fmt(pnl)+' ('+(reason||'ręczne')+')');
+    renderPositions(); renderDash(); saveAll();
+  }
+  function checkSLTP(){
+    state.positions.slice().forEach(function(p){
+      var pct=pnlPct(p);
+      if(p.sl && pct <= -p.sl) closePosition(p.id,'SL');
+      else if(p.tp && pct >= p.tp) closePosition(p.id,'TP');
+    });
+  }
+  function renderPositions(){
+    function table(list, withClose){
+      if(!list.length) return '<p style="color:var(--muted)">Brak otwartych pozycji.</p>';
+      var h='<div style="overflow-x:auto"><table><thead><tr><th>Para</th><th>Strona</th><th>Wejście</th><th>Cena</th><th>Kwota</th><th>Dźw.</th><th>SL/TP</th><th>P&amp;L</th>'+(withClose?'<th></th>':'')+'</tr></thead><tbody>';
+      list.forEach(function(p){
+        var pnl=pnlOf(p), cls=pnl>=0?'up':'down';
+        h+='<tr><td>'+p.pair+'</td><td><span class="pill '+(p.side==='LONG'?'pill-long':'pill-short')+'">'+p.side+'</span></td><td>'+fmtPrice(p.entry)+'</td><td>'+fmtPrice(prices[p.pair])+'</td><td>'+fmt(p.stake)+'</td><td>'+p.lev+'×</td><td>'+(p.sl?'-'+p.sl+'%':'—')+' / '+(p.tp?'+'+p.tp+'%':'—')+'</td><td class="'+cls+'">'+(pnl>=0?'+':'')+fmt(pnl)+'</td>'+(withClose?'<td><button class="btn btn-ghost btn-sm" onclick="closePosition('+p.id+')">Zamknij</button></td>':'')+'</tr>';
+      });
+      return h+'</tbody></table></div>';
+    }
+    $('tradePositions').innerHTML=table(state.positions,true);
+    $('dashPositions').innerHTML=state.positions.length?table(state.positions,false):'<p style="color:var(--muted)">Brak otwartych pozycji.</p>';
+    var hh='';
+    if(!state.history.length){ hh='<p style="color:var(--muted)">Brak zamkniętych tradów.</p>'; }
+    else{
+      hh='<div style="overflow-x:auto"><table><thead><tr><th>Para</th><th>Strona</th><th>Wejście</th><th>Wyjście</th><th>Stake</th><th>P&amp;L</th><th>Powód</th></tr></thead><tbody>';
+      state.history.slice(0,15).forEach(function(t){
+        hh+='<tr><td>'+t.pair+'</td><td><span class="pill '+(t.side==='LONG'?'pill-long':'pill-short')+'">'+t.side+'</span></td><td>'+fmtPrice(t.entry)+'</td><td>'+fmtPrice(t.exit)+'</td><td>'+fmt(t.stake)+'</td><td class="'+(t.pnl>=0?'up':'down')+'">'+(t.pnl>=0?'+':'')+fmt(t.pnl)+'</td><td>'+t.reason+'</td></tr>';
+      });
+      hh+='</tbody></table></div>';
+    }
+    $('tradeHistory').innerHTML=hh; $('dashHistory').innerHTML=hh;
+  }
+  function totalEquity(){ return state.balance + state.positions.reduce(function(s,p){return s+p.stake+pnlOf(p);},0); }
+  function pushEquity(){ state.equity.push(totalEquity()); if(state.equity.length>150) state.equity.shift(); }
+  function renderDash(){
+    var eq=totalEquity(), pnl=eq-START;
+    $('dBalance').textContent=fmt(eq); $('dStart').textContent=fmt(START);
+    $('dPnl').textContent=(pnl>=0?'+':'')+fmt(pnl); $('dPnl').className='value '+(pnl>=0?'up':'down');
+    $('dPnlPct').textContent=(pnl/START*100).toFixed(2)+'% vs start';
+    $('dOpen').textContent=state.positions.length; $('dClosed').textContent=state.history.length;
+    if(state.history.length){
+      var wins=state.history.filter(function(t){return t.pnl>0;}).length;
+      $('dWinrate').textContent='Winrate: '+Math.round(wins/state.history.length*100)+'% ('+wins+'/'+state.history.length+')';
+      var gp=state.history.filter(function(t){return t.pnl>0;}).reduce(function(s,t){return s+t.pnl;},0);
+      var gl=-state.history.filter(function(t){return t.pnl<0;}).reduce(function(s,t){return s+t.pnl;},0);
+      $('dPF').textContent=gl>0?(gp/gl).toFixed(2):'∞';
+      $('dExp').textContent=fmt(state.history.reduce(function(s,t){return s+t.pnl;},0)/state.history.length);
+    } else { $('dWinrate').textContent='Winrate: —'; $('dPF').textContent='—'; $('dExp').textContent='—'; }
+    drawEquity();
+    if(typeof renderRiskOverview==='function') renderRiskOverview();
+  }
+  function drawEquity(){
+    var c=$('equityChart'); if(!c||$('tab-dashboard').classList.contains('hidden')) return;
+    var ctx=c.getContext('2d'),W=c.width,H=c.height,pad=30;
+    var d=state.equity.length<2?[START,START]:state.equity;
+    var min=Math.min.apply(null,d),max=Math.max.apply(null,d);
+    if(max-min<1){max+=50;min-=50;}
+    function x(i){return pad+i*(W-2*pad)/(d.length-1);}
+    function y(v){return H-pad-(v-min)/(max-min)*(H-2*pad);}
+    ctx.clearRect(0,0,W,H);
+    ctx.strokeStyle=getComputedStyle(document.body).getPropertyValue('--border');ctx.lineWidth=1;
+    for(var g=0;g<4;g++){var yy=pad+g*(H-2*pad)/3;ctx.beginPath();ctx.moveTo(pad,yy);ctx.lineTo(W-pad,yy);ctx.stroke();}
+    ctx.beginPath();d.forEach(function(v,i){if(i===0)ctx.moveTo(x(i),y(v));else ctx.lineTo(x(i),y(v));});
+    ctx.strokeStyle='#58a6ff';ctx.lineWidth=2;ctx.stroke();
+    ctx.lineTo(x(d.length-1),H-pad);ctx.lineTo(x(0),H-pad);ctx.closePath();
+    ctx.fillStyle='rgba(88,166,255,0.12)';ctx.fill();
+    ctx.fillStyle='#8b949e';ctx.font='11px sans-serif';
+    ctx.fillText(fmt(max),2,y(max)+4);ctx.fillText(fmt(min),2,y(min)+4);
+  }
+  $('btnBuy').addEventListener('click',function(){openPosition('LONG');});
+  $('btnSell').addEventListener('click',function(){openPosition('SHORT');});
+  $('btnReset').addEventListener('click',function(){resetSim();});
+  function resetSim(){ state={balance:START,positions:[],history:[],equity:[START],nextId:1,alerts:[],btLast:[]}; renderPositions(); renderDash(); renderAlerts(); saveAll(); }
+
+  // ================= ALERTY =================
+  $('btnAlert').addEventListener('click',function(){
+    var pair=$('aPair').value, price=parseFloat($('aPrice').value), dir=$('aDir').value;
+    if(!price){alert('Podaj cenę alertu.');return;}
+    state.alerts.push({pair:pair,price:price,dir:dir});
+    renderAlerts();
+  });
+  function renderAlerts(){
+    if(!state.alerts.length){$('alertList').innerHTML='<p style="color:var(--muted)">Brak alertów.</p>';return;}
+    var h='<table><thead><tr><th>Para</th><th>Warunek</th><th>Cena</th><th></th></tr></thead><tbody>';
+    state.alerts.forEach(function(a,i){h+='<tr><td>'+a.pair+'</td><td>'+a.dir+'</td><td>'+fmtPrice(a.price)+'</td><td><button class="btn btn-ghost btn-sm" onclick="delAlert('+i+')">Usuń</button></td></tr>';});
+    $('alertList').innerHTML=h+'</tbody></table>';
+  }
+  function delAlert(i){state.alerts.splice(i,1);renderAlerts();}
+  function checkAlerts(){
+    state.alerts.slice().forEach(function(a,i){
+      var p=prices[a.pair];
+      if((a.dir==='above'&&p>=a.price)||(a.dir==='below'&&p<=a.price)){
+        toast('🔔 Alert: '+a.pair+' '+a.dir+' '+fmtPrice(a.price)+' (cena '+fmtPrice(p)+')');
+        addLog('warn','ALERT '+a.pair+' '+a.dir+' '+fmtPrice(a.price));
+        state.alerts.splice(i,1); renderAlerts();
+      }
+    });
+  }
+
+  // ================= CSV =================
+  function downloadCSV(name, rows){
+    var csv=rows.map(function(r){return r.join(';');}).join('\n');
+    var blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();
+  }
+  function exportHistory(){
+    var rows=[['Para','Strona','Wejscie','Wyjscie','Stake','PnL','Powod']];
+    state.history.forEach(function(t){rows.push([t.pair,t.side,t.entry.toFixed(4),t.exit.toFixed(4),t.stake.toFixed(2),t.pnl.toFixed(2),t.reason]);});
+    downloadCSV('freqtrade-demo-historia.csv',rows);
+  }
+  $('btnExportCSV').addEventListener('click',exportHistory);
+  $('btnExportCSV2').addEventListener('click',exportHistory);
+  $('btnExportAll').addEventListener('click',function(){
+    exportHistory();
+    var rows=[['Para','Cena demo']];Object.keys(prices).forEach(function(k){rows.push([k,prices[k]]);});
+    downloadCSV('freqtrade-demo-rynek.csv',rows);
+  });
+  $('btnExportBT').addEventListener('click',function(){
+    var rows=[['Wejscie','Wyjscie','PnL','Procent']];
+    state.btLast.forEach(function(t){rows.push([t.entry.toFixed(4),t.exit.toFixed(4),t.pnl.toFixed(2),t.pnlPct.toFixed(2)]);});
+    downloadCSV('freqtrade-demo-backtest.csv',rows);
+  });
+
+  // ================= DZIENNIK =================
+  $('btnSaveJournal').addEventListener('click',function(){
+    localStorage.setItem('ft-journal',$('journal').value);
+    $('journalSaved').textContent='Zapisano '+new Date().toLocaleTimeString('pl-PL');
+  });
+  $('journal').value=localStorage.getItem('ft-journal')||'';
+  function saveAll(){ try{localStorage.setItem('ft-state',JSON.stringify({balance:state.balance,history:state.history,equity:state.equity,nextId:state.nextId}));}catch(e){} }
+  (function load(){ try{var s=JSON.parse(localStorage.getItem('ft-state')||'null');if(s){state.balance=s.balance;state.history=s.history||[];state.equity=s.equity||[START];state.nextId=s.nextId||1;}}catch(e){} })();
+
+  // ================= BACKTEST =================
+  ['pEmaF','pEmaS','pRsi','pRsiS','pStake'].forEach(function(id){
+    $(id).addEventListener('input',function(){
+      $('vEmaF').textContent=$('pEmaF').value;$('vEmaS').textContent=$('pEmaS').value;
+      $('vRsi').textContent=$('pRsi').value;$('vRsiS').textContent=$('pRsiS').value;$('vStake').textContent=$('pStake').value;
+    });
+  });
+  $('btnBacktest').addEventListener('click',function(){
+    $('btProgress').classList.remove('hidden');$('btResults').classList.add('hidden');
+    $('btStatus').textContent='Generowanie świec i symulacja sygnałów…';
+    var bar=$('btProgress').firstElementChild,pct=0;
+    var iv=setInterval(function(){pct+=20;bar.style.width=pct+'%';if(pct>=100){clearInterval(iv);$('btProgress').classList.add('hidden');$('btStatus').textContent='';runBacktest();}},300);
+  });
+  function ema(arr,idx,len){var s=0,n=Math.min(len,idx+1);for(var j=idx-n+1;j<=idx;j++)s+=arr[j];return s/n;}
+  function rsiCalc(arr,idx){var g=0,l=0;for(var j=Math.max(1,idx-13);j<=idx;j++){var d=arr[j]-arr[j-1];if(d>0)g+=d;else l-=d;}if(l===0)return 100;return 100-100/(1+g/l);}
+  function runBacktest(){
+    var strat=$('bStrategy').value,pair=$('bPair').value,cap=parseFloat($('bCapital').value)||10000;
+    var eF=parseInt($('pEmaF').value),eS=parseInt($('pEmaS').value),rB=parseInt($('pRsi').value),rS=parseInt($('pRsiS').value),stakePct=parseInt($('pStake').value);
+    var N=200,price=base[pair]||45038,candles=[],equity=[cap],trades=[],bal=cap,pos=null;
+    for(var i=0;i<N;i++){price=Math.max(price*(1+(Math.random()-0.5)*0.03),price*0.5);candles.push(price);}
+    for(var i=25;i<N-1;i++){
+      var buy=false,sell=false;
+      if(strat==='ema'){buy=ema(candles,i,eF)>ema(candles,i,eS)&&ema(candles,i-1,eF)<=ema(candles,i-1,eS);sell=ema(candles,i,eF)<ema(candles,i,eS)&&ema(candles,i-1,eF)>=ema(candles,i-1,eS);}
+      if(strat==='rsi'){buy=rsiCalc(candles,i)<rB;sell=rsiCalc(candles,i)>rS;}
+      if(strat==='macd'){var m=ema(candles,i,12)-ema(candles,i,26),mp=ema(candles,i-1,12)-ema(candles,i-1,26);buy=m>0&&mp<=0;sell=m<0&&mp>=0;}
+      if(strat==='bb'){var mm=ema(candles,i,20);buy=candles[i]>mm*1.02;sell=candles[i]<mm;}
+      if(strat==='super'){var tr=Math.abs(candles[i]-candles[i-1]);buy=candles[i]>ema(candles,i,10)+tr*2;sell=candles[i]<ema(candles,i,10)-tr*2;}
+      if(strat==='stoch'){var lo=Math.min.apply(null,candles.slice(i-13,i+1)),hi=Math.max.apply(null,candles.slice(i-13,i+1));var k=hi>lo?(candles[i]-lo)/(hi-lo)*100:50;buy=k<20;sell=k>80;}
+      if(strat==='ichimoku'){var hi9=Math.max.apply(null,candles.slice(i-8,i+1)),lo9=Math.min.apply(null,candles.slice(i-8,i+1)),ten=(hi9+lo9)/2;buy=candles[i]>ten;sell=candles[i]<ten;}
+      if(strat==='donchian'){var hi20=Math.max.apply(null,candles.slice(i-19,i+1)),lo20=Math.min.apply(null,candles.slice(i-19,i+1));buy=candles[i]>=hi20;sell=candles[i]<=lo20;}
+      if(strat==='combo'){buy=ema(candles,i,eF)>ema(candles,i,eS)&&rsiCalc(candles,i)<45;sell=ema(candles,i,eF)<ema(candles,i,eS)||rsiCalc(candles,i)>rS;}
+      if(buy&&!pos)pos={entry:candles[i]};
+      if(sell&&pos){var pnlPct=(candles[i]-pos.entry)/pos.entry;var pnl=cap*stakePct/100*pnlPct;bal+=pnl;trades.push({entry:pos.entry,exit:candles[i],pnl:pnl,pnlPct:pnlPct*100});pos=null;}
+      equity.push(bal);
+    }
+    state.btLast=trades;
+    var wins=trades.filter(function(t){return t.pnl>0;}).length,totalPnl=bal-cap,peak=cap,maxDD=0;
+    equity.forEach(function(v){if(v>peak)peak=v;var dd=(peak-v)/peak*100;if(dd>maxDD)maxDD=dd;});
+    var avg=trades.length?trades.reduce(function(s,t){return s+t.pnl;},0)/trades.length:0;
+    var best=trades.length?Math.max.apply(null,trades.map(function(t){return t.pnl;})):0;
+    var worst=trades.length?Math.min.apply(null,trades.map(function(t){return t.pnl;})):0;
+    $('btResults').classList.remove('hidden');
+    $('btStats').innerHTML=
+      '<div class="card"><div class="label">Zysk netto</div><div class="value '+(totalPnl>=0?'up':'down')+'">'+(totalPnl>=0?'+':'')+fmt(totalPnl)+'</div><div class="sub">'+(totalPnl/cap*100).toFixed(1)+'% z kapitału</div></div>'+
+      '<div class="card"><div class="label">Trady</div><div class="value">'+trades.length+'</div><div class="sub">Winrate: '+(trades.length?Math.round(wins/trades.length*100):0)+'%</div></div>'+
+      '<div class="card"><div class="label">Max drawdown</div><div class="value down">−'+maxDD.toFixed(1)+'%</div><div class="sub">Największy spadek od szczytu</div></div>'+
+      '<div class="card"><div class="label">Śr. zysk / trade</div><div class="value '+(avg>=0?'up':'down')+'">'+fmt(avg)+'</div><div class="sub">Best '+fmt(best)+' · Worst '+fmt(worst)+'</div></div>';
+    var c=$('btChart'),ctx=c.getContext('2d'),W=c.width,H=c.height,pad=30;
+    var min=Math.min.apply(null,equity),max=Math.max.apply(null,equity);
+    if(max-min<1){max+=100;min-=100;}
+    function x(i){return pad+i*(W-2*pad)/(equity.length-1);}
+    function y(v){return H-pad-(v-min)/(max-min)*(H-2*pad);}
+    ctx.clearRect(0,0,W,H);
+    ctx.strokeStyle='#30363d';
+    for(var g=0;g<4;g++){var yy=pad+g*(H-2*pad)/3;ctx.beginPath();ctx.moveTo(pad,yy);ctx.lineTo(W-pad,yy);ctx.stroke();}
+    ctx.beginPath();equity.forEach(function(v,i){if(i===0)ctx.moveTo(x(i),y(v));else ctx.lineTo(x(i),y(v));});
+    ctx.strokeStyle=totalPnl>=0?'#3fb950':'#f85149';ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle='#8b949e';ctx.font='11px sans-serif';
+    ctx.fillText(fmt(max),2,y(max)+4);ctx.fillText(fmt(min),2,y(min)+4);
+    var th='<div style="overflow-x:auto"><table><thead><tr><th>#</th><th>Wejście</th><th>Wyjście</th><th>P&amp;L</th><th>%</th></tr></thead><tbody>';
+    trades.slice(0,10).forEach(function(t,i){th+='<tr><td>'+(i+1)+'</td><td>'+fmtPrice(t.entry)+'</td><td>'+fmtPrice(t.exit)+'</td><td class="'+(t.pnl>=0?'up':'down')+'">'+(t.pnl>=0?'+':'')+fmt(t.pnl)+'</td><td class="'+(t.pnl>=0?'up':'down')+'">'+t.pnlPct.toFixed(2)+'%</td></tr>';});
+    $('btTrades').innerHTML=th+'</tbody></table></div>'+(trades.length>10?'<p style="color:var(--muted);font-size:13px">… i '+(trades.length-10)+' kolejnych.</p>':'');
+  }
+
+  // ================= STRATEGIE KARTY =================
+  var STRATS=[
+    ['EMA Cross','Kup, gdy szybka EMA przecina wolną od dołu; sprzedaj przy przecięciu w dół. Trend, gorzej w bok.','EMA 9/21','trend'],
+    ['RSI Reversion','Kup przy RSI <30, sprzedaj przy RSI >70. Konsolidacja tak, silny trend nie.','RSI 14','range'],
+    ['MACD','Przecięcia MACD/histogramu. Momentum, opóźniona — wyższe interwały.','12/26/9','momentum'],
+    ['Bollinger Breakout','Wybicie powyżej pasma = początek ruchu. Ryzyko fałszywych wybić.','BB 20/2','volatility'],
+    ['Supertrend','Pasmo ATR: cena powyżej = trend wzrostowy. Prosty i skuteczny.','ATR 10×3','trend'],
+    ['Stochastic','Oscylator 0–100: <20 wyprzedanie, >80 wykupienie.','%K 14','oscylator'],
+    ['Ichimoku','Tenkan/Kijun + chmura. Kompletny obraz trendu i wsparcia/oporu.','9/26/52','trend'],
+    ['Donchian Breakout','Wybicie z kanału N świec. Klasyka (Turtle).','20','breakout'],
+    ['EMA + RSI Combo','Trend EMA + filtr RSI — mniej fałszywych sygnałów.','EMA+RSI','combo'],
+    ['Hyperopt','Bot sam dobiera parametry na historii. Uwaga na overfitting!','ML','optymalizacja'],
+    ['FreqAI','Model ML retrenujący się na bieżąco. Wymaga mocy i danych.','ML','self-training'],
+    ['Edge','Filtr statystyczny: blokuje sygnały bez przewagi.','statystyka','filtr']
+  ];
+  $('stratCards').innerHTML=STRATS.map(function(s){return '<div class="card strat"><h3>'+s[0]+'</h3><p>'+s[1]+'</p><span class="tag">'+s[2]+'</span><span class="tag">'+s[3]+'</span></div>';}).join('');
+
+  // ================= WYKRESY =================
+  $('cPair').addEventListener('change',function(){selPair=this.value;candles=[];curCandle=null;drawCandles();renderIndicators();});
+  function drawCandles(){
+    var c=$('candleChart');if(!c||$('tab-wykresy').classList.contains('hidden'))return;
+    var ctx=c.getContext('2d'),W=c.width,H=c.height,pad=30;
+    var data=candles.slice(-40);
+    if(curCandle)data.push(curCandle);
+    if(data.length<2)return;
+    var min=Math.min.apply(null,data.map(function(d){return d.l;})),max=Math.max.apply(null,data.map(function(d){return d.h;}));
+    if(max-min<0.01){max+=1;min-=1;}
+    function x(i){return pad+i*(W-2*pad)/data.length;}
+    function y(v){return H-pad-(v-min)/(max-min)*(H-2*pad);}
+    ctx.clearRect(0,0,W,H);
+    ctx.strokeStyle='#30363d';
+    for(var g=0;g<4;g++){var yy=pad+g*(H-2*pad)/3;ctx.beginPath();ctx.moveTo(pad,yy);ctx.lineTo(W-pad,yy);ctx.stroke();}
+    var bw=Math.max(4,(W-2*pad)/data.length*0.6);
+    data.forEach(function(d,i){
+      var up=d.c>=d.o,col=up?'#3fb950':'#f85149';
+      ctx.strokeStyle=col;ctx.fillStyle=col;
+      ctx.beginPath();ctx.moveTo(x(i)+bw/2,y(d.h));ctx.lineTo(x(i)+bw/2,y(d.l));ctx.stroke();
+      var y1=y(Math.max(d.o,d.c)),y2=y(Math.min(d.o,d.c));
+      ctx.fillRect(x(i),y1,bw,Math.max(2,y2-y1));
+    });
+    ctx.fillStyle='#8b949e';ctx.font='11px sans-serif';
+    ctx.fillText(fmtPrice(max),2,y(max)+4);ctx.fillText(fmtPrice(min),2,y(min)+4);
+    var last=data[data.length-1];
+    $('ohlcText').textContent='O '+fmtPrice(last.o)+' H '+fmtPrice(last.h)+' L '+fmtPrice(last.l)+' C '+fmtPrice(last.c);
+  }
+  function renderIndicators(){
+    var el=$('indicators');if(!el||$('tab-wykresy').classList.contains('hidden'))return;
+    var h=hist[selPair];if(!h||h.length<30)return;
+    var idx=h.length-1;
+    var r=rsiCalc(h,idx);
+    var macd=ema(h,idx,12)-ema(h,idx,26);
+    var e9=ema(h,idx,9),e21=ema(h,idx,21);
+    var mom=h[idx]-h[idx-10];
+    function cls(v,lo,hi){return v<lo?'down':(v>hi?'up':'');}
+    el.innerHTML=
+      '<div class="card"><div class="label">RSI (14)</div><div class="value '+cls(r,30,70)+'">'+r.toFixed(1)+'</div><div class="sub">'+(r<30?'Wyprzedanie':r>70?'Wykupienie':'Neutralnie')+'</div></div>'+
+      '<div class="card"><div class="label">MACD</div><div class="value '+(macd>=0?'up':'down')+'">'+macd.toFixed(2)+'</div><div class="sub">'+(macd>=0?'Momentum ↑':'Momentum ↓')+'</div></div>'+
+      '<div class="card"><div class="label">EMA 9 / 21</div><div class="value '+(e9>e21?'up':'down')+'" style="font-size:16px">'+fmtPrice(e9)+' / '+fmtPrice(e21)+'</div><div class="sub">'+(e9>e21?'Trend ↑':'Trend ↓')+'</div></div>'+
+      '<div class="card"><div class="label">Momentum (10)</div><div class="value '+(mom>=0?'up':'down')+'">'+(mom>=0?'+':'')+fmtPrice(mom)+'</div><div class="sub">Zmiana vs 10 ticków temu</div></div>';
+  }
+  function drawDD(){
+    var c=$('ddChart');if(!c||$('tab-wykresy').classList.contains('hidden'))return;
+    var ctx=c.getContext('2d'),W=c.width,H=c.height,pad=20;
+    var d=state.equity.length<2?[START,START]:state.equity;
+    var peak=d[0],dd=[];
+    d.forEach(function(v){if(v>peak)peak=v;dd.push((peak-v)/peak*100);});
+    var max=Math.max.apply(null,dd);if(max<0.1)max=0.1;
+    function x(i){return pad+i*(W-2*pad)/(dd.length-1);}
+    function y(v){return H-pad-(v/max)*(H-2*pad);}
+    ctx.clearRect(0,0,W,H);
+    ctx.beginPath();dd.forEach(function(v,i){if(i===0)ctx.moveTo(x(i),y(v));else ctx.lineTo(x(i),y(v));});
+    ctx.strokeStyle='#f85149';ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle='#8b949e';ctx.font='11px sans-serif';ctx.fillText('Max DD: '+max.toFixed(1)+'%',2,14);
+  }
+  function renderMonthly(){
+    var months=['Lip','Sie','Wrz','Paź','Lis','Gru'];
+    var vals=months.map(function(){return (Math.random()-0.45)*8;});
+    $('monthly').innerHTML='<table><thead><tr><th>Miesiąc</th><th>Zwrot (demo)</th></tr></thead><tbody>'+
+      months.map(function(m,i){var v=vals[i];return '<tr><td>'+m+'</td><td class="'+(v>=0?'up':'down')+'">'+(v>=0?'+':'')+v.toFixed(1)+'%</td></tr>';}).join('')+'</tbody></table>';
+  }
+
+  // ================= HYPEROPT =================
+  $('btnHyperopt').addEventListener('click',function(){
+    var trials=parseInt($('hTrials').value);
+    $('hProgress').classList.remove('hidden');
+    var bar=$('hProgress').firstElementChild,pct=0,results=[];
+    var iv=setInterval(function(){
+      pct+=100/trials;bar.style.width=Math.min(100,pct)+'%';
+      var eF=2+Math.floor(Math.random()*20),eS=10+Math.floor(Math.random()*40);
+      var profit=(Math.random()-0.55)*12,dd=Math.random()*15+2;
+      results.push({eF:eF,eS:eS,profit:profit,dd:dd,score:profit-dd*0.3});
+      if(pct>=100){
+        clearInterval(iv);$('hProgress').classList.add('hidden');
+        results.sort(function(a,b){return b.score-a.score;});
+        var h='<h3>Top 5 kombinacji (demo)</h3><div style="overflow-x:auto"><table><thead><tr><th>EMA szybka</th><th>EMA wolna</th><th>Zysk %</th><th>Drawdown %</th><th>Score</th></tr></thead><tbody>';
+        results.slice(0,5).forEach(function(r,i){h+='<tr'+(i===0?' style="background:rgba(88,166,255,0.12)"':'')+'><td>'+r.eF+'</td><td>'+r.eS+'</td><td class="'+(r.profit>=0?'up':'down')+'">'+r.profit.toFixed(1)+'%</td><td>'+r.dd.toFixed(1)+'%</td><td>'+r.score.toFixed(1)+'</td></tr>';});
+        $('hyperoptResults').innerHTML=h+'</tbody></table></div><p style="color:var(--muted);font-size:13px">Przetestowano '+trials+' kombinacji. Najlepsza oznaczona na niebiesko. W prawdziwym Hyperopt liczy się też liczba tradów i out-of-sample.</p>';
+      }
+    },120);
+  });
+  $('btnFreqAI').addEventListener('click',function(){
+    var pairs=['BTC/USDT','ETH/USDT','SOL/USDT'];
+    var h='';
+    pairs.forEach(function(p){
+      var dir=Math.random()>0.5?'Wzrost ↑':'Spadek ↓',conf=Math.round(Math.random()*40+55);
+      h+='<div class="card"><div class="label">'+p+' — predykcja</div><div class="value '+(dir.indexOf('Wzrost')>=0?'up':'down')+'">'+dir+'</div><div class="sub">Pewność modelu: '+conf+'% · horyzont: 1h (demo)</div></div>';
+    });
+    $('freqaiCards').innerHTML=h;
+  });
+
+  // ================= LOGI =================
+  var logMsgs=[
+    ['info','Pobrano świece BTC/USDT 5m (200)'],
+    ['info','Sygnał kupna: EMA9 > EMA21'],
+    ['info','Otwarte pozycje: 1/3'],
+    ['warn','Wysoka zmienność — spread 0,08%'],
+    ['info','RSI 42 — neutralnie'],
+    ['info','Synchronizacja z giełdą OK (12 ms)'],
+    ['warn','ETF outflow: -$89 mln (dzień)'],
+    ['info','Balance: $10 000 (dry-run)'],
+    ['err','Połączenie WebSocket przerwane — ponawianie…'],
+    ['info','Połączono ponownie ✓']
+  ];
+  function addLog(type,msg){
+    var el=$('logConsole');if(!el)return;
+    var t=new Date().toLocaleTimeString('pl-PL');
+    var div=document.createElement('div');
+    div.innerHTML='<span class="t">['+t+']</span> <span class="'+type+'">'+msg+'</span>';
+    el.appendChild(div);
+    while(el.children.length>60)el.removeChild(el.firstChild);
+    el.scrollTop=el.scrollHeight;
+  }
+  setInterval(function(){ if(logPaused||$('tab-logi').classList.contains('hidden'))return; var m=logMsgs[Math.floor(Math.random()*logMsgs.length)]; addLog(m[0],m[1]); },2500);
+  $('btnLogPause').addEventListener('click',function(){logPaused=!logPaused;this.textContent=logPaused?'▶ Wznów':'⏸ Pauza';});
+  $('btnLogClear').addEventListener('click',function(){$('logConsole').innerHTML='';});
+
+  // ================= TELEGRAM DEMO =================
+  function chatMsg(who,text){
+    var box=$('chatBox');
+    var d=document.createElement('div');
+    d.className='msg '+who;
+    d.innerHTML='<span class="who">'+(who==='user'?'Ty':'Freqtrade Bot (demo)')+'</span>'+text;
+    box.appendChild(d);box.scrollTop=box.scrollHeight;
+  }
+  function botReply(cmd){
+    var c=cmd.toLowerCase().trim();
+    if(c==='/status')return '📊 <b>Status (demo):</b><br>Kapitał: '+fmt(totalEquity())+'<br>Otwarte: '+state.positions.length+'<br>Zamknięte: '+state.history.length;
+    if(c==='/balance')return '💰 <b>Saldo (demo):</b> '+fmt(state.balance)+' USDT (dry-run)';
+    if(c==='/profit')return '📈 <b>Zysk (demo):</b> '+(totalEquity()-START>=0?'+':'')+fmt(totalEquity()-START);
+    if(c==='/stop')return '🛑 <b>Stop:</b> w prawdziwym bocie zatrzymuje handel. W demo nic nie zatrzymałem 😄';
+    if(c==='/help')return '🤖 Komendy: /status /balance /profit /stop /help — spróbuj!';
+    return '❓ Nie znam komendy „'+cmd+'”. Wpisz /help.';
+  }
+  $('btnChat').addEventListener('click',function(){
+    var v=$('chatInput').value.trim();if(!v)return;
+    chatMsg('user',v);$('chatInput').value='';
+    setTimeout(function(){chatMsg('bot',botReply(v));},400);
+  });
+  $('chatInput').addEventListener('keydown',function(e){if(e.key==='Enter')$('btnChat').click();});
+  chatMsg('bot','Cześć! Jestem demo bota Freqtrade. Wpisz <b>/status</b>, <b>/balance</b> lub <b>/help</b>.');
+
+  // ================= USTAWIENIA =================
+  $('btnApplySettings').addEventListener('click',function(){
+    START=parseFloat($('sCapital').value)||10000;
+    FEE=(parseFloat($('sFee').value)||0.1)/100;
+    SLIP=(parseFloat($('sSlip').value)||0)/100;
+    resetSim();toast('Zastosowano ustawienia i zresetowano symulację.');
+  });
+  $('btnWipe').addEventListener('click',function(){localStorage.removeItem('ft-journal');localStorage.removeItem('ft-state');$('journal').value='';toast('Wyczyszczono zapisane dane.');});
+
+  // ================= PRZEWODNIK INTERAKTYWNY =================
+  var tutorialStep=-1;
+  var TUTORIAL=[
+    {title:'1. Wybierz parę',hint:'W Handel wybierz parę z listy lub kliknij kartę ceny.',tab:'trade',target:'tPair',message:'Wybierz instrument demo. Ceny są syntetyczne — nie połączono się z giełdą.'},
+    {title:'2. Ustaw wielkość pozycji',hint:'Wpisz małą kwotę i dodaj przykładowy stop-loss.',tab:'trade',target:'tAmount',message:'Kwota jest wirtualna. Stop-loss może ograniczyć symulowaną stratę, ale nie usuwa ryzyka.'},
+    {title:'3. Otwórz pozycję demo',hint:'Kliknij KUP (LONG), aby dodać wirtualną pozycję.',tab:'trade',target:'btnBuy',message:'Pozycja pozostaje tylko w stanie tej strony. Nie wysyłamy zlecenia do brokera ani giełdy.'},
+    {title:'4. Obserwuj P&L i ryzyko',hint:'Sprawdź otwartą pozycję i panel ryzyka na Dashboardzie.',tab:'dashboard',target:'riskExposure',message:'P&L zmienia się wraz z ceną demo. Wartości nie uwzględniają wszystkich warunków prawdziwego rynku.'},
+    {title:'5. Zamknij i oceń wynik',hint:'Wróć do Handel, zamknij pozycję i przejrzyj historię.',tab:'trade',target:'tradePositions',message:'Zamknij pozycję ręcznie lub poczekaj na ustawiony SL/TP. Zakończony wynik nie przewiduje przyszłości.'}
+  ];
+  function selectTab(name){var b=document.querySelector('#tabs button[data-tab="'+name+'"]');if(b)b.click();}
+  function showTutorialStep(){
+    var s=TUTORIAL[tutorialStep];document.querySelectorAll('.guide-highlight').forEach(function(el){el.classList.remove('guide-highlight');});
+    if(!s){$('tutStepTitle').textContent=LANG==='en'?'Ready?':'Gotowy?';$('tutStepHint').textContent=LANG==='en'?'Click “Start the guide”.':'Kliknij „Rozpocznij przewodnik”.';$('tutMessage').textContent=LANG==='en'?'The guide will not open or close trades for you. Perform the suggested actions yourself.':'Samouczek nie otwiera ani nie zamyka transakcji za Ciebie. Wykonuj wskazane czynności na własną rękę.';$('tutProgress').textContent='0 / '+TUTORIAL.length;$('tutProgressBar').style.width='0%';$('btnTutNext').disabled=true;$('btnTutBack').disabled=true;return;}
+    $('tutStepTitle').textContent=LANG==='en'?(EN_TEXT[s.title]||s.title):s.title;$('tutStepHint').textContent=LANG==='en'?(EN_TEXT[s.hint]||s.hint):s.hint;$('tutMessage').textContent=LANG==='en'?(EN_TEXT[s.message]||s.message):s.message;
+    $('tutProgress').textContent=(tutorialStep+1)+' / '+TUTORIAL.length;$('tutProgressBar').style.width=((tutorialStep+1)/TUTORIAL.length*100)+'%';
+    $('btnTutNext').disabled=false;$('btnTutBack').disabled=tutorialStep===0;selectTab(s.tab);
+    setTimeout(function(){var target=$(s.target);if(target){target.classList.add('guide-highlight');target.scrollIntoView({behavior:'smooth',block:'center'});if(['INPUT','SELECT'].includes(target.tagName))target.focus({preventScroll:true});}},80);
+  }
+  $('btnTutStart').addEventListener('click',function(){tutorialStep=0;showTutorialStep();});
+  $('btnTutNext').addEventListener('click',function(){if(tutorialStep<TUTORIAL.length-1){tutorialStep++;showTutorialStep();}else{tutorialStep=-1;showTutorialStep();toast('Przewodnik ukończony. Możesz powtórzyć go w dowolnym momencie.');selectTab('tutorial');}});
+  $('btnTutBack').addEventListener('click',function(){if(tutorialStep>0){tutorialStep--;showTutorialStep();}});
+  $('btnTutExit').addEventListener('click',function(){tutorialStep=-1;showTutorialStep();document.querySelectorAll('.guide-highlight').forEach(function(el){el.classList.remove('guide-highlight');});selectTab('tutorial');});
+
+  // ================= SCENARIUSZE RYNKU (syntetyczne) =================
+  var scenarioStartBtc=prices['BTC/USDT'];
+  function renderScenarioStatus(){
+    var scenarioTitle=marketScenario.name||'Brak — losowa symulacja';
+    $('scenarioName').textContent=LANG==='en'?(EN_TEXT[scenarioTitle]||scenarioTitle):scenarioTitle;
+    $('scenarioTicks').textContent=marketScenario.ticks>0?(LANG==='en'?marketScenario.ticks+' ticks remaining (every 2 sec)':marketScenario.ticks+' ticków pozostało (co 2 s)'):(LANG==='en'?'Normal demo price movement':'Naturalny ruch cen demo');
+    $('scenarioMove').textContent=((prices['BTC/USDT']/scenarioStartBtc-1)*100).toFixed(2)+'%';
+    $('scenarioMove').className='value '+(prices['BTC/USDT']>=scenarioStartBtc?'up':'down');
+    $('scenarioPositions').textContent=state.positions.length;
+  }
+  function runScenario(key){
+    var cfg={bull:{name:'Silny wzrost',ticks:45,drift:0.0012,vol:0.003},crash:{name:'Gwałtowny spadek',ticks:35,drift:-0.0022,vol:0.005},sideways:{name:'Ruch boczny',ticks:45,drift:0,vol:0.0018},shock:{name:'Nagły szok',ticks:24,drift:-0.0005,vol:0.009}}[key];
+    if(!cfg)return;
+    if(key==='shock')Object.keys(prices).forEach(function(k){prices[k]*=0.93;});
+    scenarioStartBtc=prices['BTC/USDT'];marketScenario={key:key,name:cfg.name,ticks:cfg.ticks,total:cfg.ticks,drift:cfg.drift,vol:cfg.vol,startBtc:scenarioStartBtc};
+    renderScenarioStatus();renderTicker();renderMarket();updatePositionsPnl();addLog('warn','Scenariusz demo: '+cfg.name+' ('+cfg.ticks+' ticków)');toast('Uruchomiono scenariusz demo: '+cfg.name+'.');
+  }
+  $('btnScenarioStop').addEventListener('click',function(){marketScenario.ticks=0;marketScenario.key='';marketScenario.name='Zatrzymany';renderScenarioStatus();toast(LANG==='en'?'Scenario stopped.':'Zatrzymano scenariusz.');});
+  $('btnScenarioReset').addEventListener('click',function(){
+    if(state.positions.length&&!confirm('Reset cen może zmienić P&L otwartych pozycji. Kontynuować?'))return;
+    marketScenario.ticks=0;marketScenario.key='';marketScenario.name='';Object.keys(base).forEach(function(k){prices[k]=base[k];});scenarioStartBtc=prices['BTC/USDT'];
+    renderTicker();renderMarket();updatePositionsPnl();renderDash();renderScenarioStatus();toast('Ceny demo wróciły do poziomów startowych.');
+  });
+  setInterval(renderScenarioStatus,2000);
+
+  // ================= RYZYKO PORTFELA =================
+  var riskLimit=parseFloat(localStorage.getItem('ft-risk-limit'))||10;
+  $('riskLimit').value=riskLimit;
+  $('btnRiskLimit').addEventListener('click',function(){riskLimit=Math.max(1,Math.min(100,parseFloat($('riskLimit').value)||10));$('riskLimit').value=riskLimit;localStorage.setItem('ft-risk-limit',riskLimit);renderRiskOverview();toast('Limit ostrzeżenia ustawiono na '+riskLimit+'% drawdown.');});
+  function renderRiskOverview(){
+    if(!$('riskExposure'))return;
+    var exposure=state.positions.reduce(function(sum,p){return sum+p.stake*p.lev;},0);
+    var equity=totalEquity(),peak=Math.max.apply(null,state.equity.concat([equity])),dd=peak>0?Math.max(0,(peak-equity)/peak*100):0;
+    var atRisk=0,unprotected=0;
+    state.positions.forEach(function(p){if(p.sl>0)atRisk+=p.stake*p.sl/100;else unprotected++;});
+    $('riskExposure').textContent=fmt(exposure);$('riskDrawdown').textContent=dd.toFixed(2)+'%';$('riskAtStops').textContent=unprotected?fmt(atRisk)+' + '+unprotected+' bez SL':fmt(atRisk);
+    var warnings=[];
+    if(dd>=riskLimit)warnings.push(LANG==='en'?'Drawdown exceeded the '+riskLimit+'% limit.':'Drawdown przekroczył limit '+riskLimit+'%.');
+    if(unprotected)warnings.push(LANG==='en'?unprotected+' open position(s) have no stop-loss.':unprotected+' otwarta pozycja(e) bez stop-loss.');
+    if(equity>0&&exposure/equity>2)warnings.push(LANG==='en'?'Notional exposure exceeds 2× equity.':'Ekspozycja nominalna przekracza 2× equity.');
+    $('riskStatus').textContent=warnings.length?(LANG==='en'?'⚠ Attention':'⚠ Uwaga'):(LANG==='en'?'✓ Within limits':'✓ W normie');$('riskStatus').className='value '+(warnings.length?'down':'up');
+    $('riskStatusHint').textContent=(LANG==='en'?'Drawdown limit: ':'Limit drawdown: ')+riskLimit+'%';$('riskWarnings').textContent=warnings.length?'⚠ '+warnings.join(' '):(LANG==='en'?'No active warnings within configured thresholds.':'Brak aktywnych ostrzeżeń w ustawionych progach.');
+    $('riskDrawdown').className='value '+(dd>=riskLimit?'down':'');
+  }
+
+  // ================= GRID TRADING (demo) =================
+  var grid = { on:false, pair:'BTC/USDT', base:0, levels:10, range:5, stake:100, orders:[], cycles:0, profit:0, hist:[] };
+  $('btnGridStart').addEventListener('click',function(){
+    grid.pair=$('gPair').value; grid.levels=parseInt($('gLevels').value);
+    grid.range=Math.max(1,Math.min(30,parseFloat($('gRange').value)||5)); grid.stake=Math.max(10,Math.min(100000,parseFloat($('gStake').value)||100));
+    grid.base=prices[grid.pair]; grid.orders=[]; grid.cycles=0; grid.profit=0; grid.hist=[grid.base]; grid.on=true;
+    for(var i=1;i<=grid.levels;i++){
+      var lvl=grid.base*(1-grid.range/100*i/grid.levels);
+      grid.orders.push({type:'BUY',price:lvl,qty:grid.stake/lvl,filled:false});
+      var lvl2=grid.base*(1+grid.range/100*i/grid.levels);
+      grid.orders.push({type:'SELL',price:lvl2,qty:grid.stake/lvl2,filled:false});
+    }
+    $('gStatus').textContent='▶ Działa'; $('gBase').textContent=fmtPrice(grid.base);
+    addLog('info','Grid START '+grid.pair+' '+grid.levels+' poziomów ±'+grid.range+'%');
+    renderGrid();
+  });
+  $('btnGridStop').addEventListener('click',function(){ grid.on=false; $('gStatus').textContent='⏹ Zatrzymany'; addLog('warn','Grid STOP'); renderGrid(); });
+  function gridTick(){
+    if(!grid.on) return;
+    var p=prices[grid.pair]; grid.hist.push(p); if(grid.hist.length>80)grid.hist.shift();
+    grid.orders.forEach(function(o){
+      if(o.filled) return;
+      if(o.type==='BUY'&&p<=o.price){o.filled=true;o.side='LONG';o.entry=o.price;}
+      if(o.type==='SELL'&&p>=o.price){o.filled=true;o.side='SHORT';o.entry=o.price;}
+    });
+    // realizacja: pozycja LONG sprzedaje przy +range/levels, SHORT odkupuje
+    grid.orders.forEach(function(o){
+      if(!o.filled||o.done) return;
+      var target=o.entry*(1+grid.range/100/grid.levels);
+      var target2=o.entry*(1-grid.range/100/grid.levels);
+      if(o.side==='LONG'&&p>=target){grid.profit+=o.qty*(p-o.entry)-o.qty*o.entry*FEE*2;grid.cycles++;o.filled=false;o.done=false;o.side=null;o.type='BUY';o.price=p*(1-grid.range/100/grid.levels);}
+      if(o.side==='SHORT'&&p<=target2){grid.profit+=o.qty*(o.entry-p)-o.qty*o.entry*FEE*2;grid.cycles++;o.filled=false;o.done=false;o.side=null;o.type='SELL';o.price=p*(1+grid.range/100/grid.levels);}
+    });
+    renderGrid();
+  }
+  function renderGrid(){
+    $('gCycles').textContent=grid.cycles;
+    $('gProfit').textContent=(grid.profit>=0?'+':'')+fmt(grid.profit);
+    $('gProfit').className='value '+(grid.profit>=0?'up':'down');
+    $('gOpen').textContent=grid.orders.filter(function(o){return o.filled&&!o.done;}).length;
+    var h='<div style="overflow-x:auto"><table><thead><tr><th>'+(LANG==='en'?'Type':'Typ')+'</th><th>'+(LANG==='en'?'Level':'Poziom')+'</th><th>'+(LANG==='en'?'Quantity':'Ilość')+'</th><th>'+(LANG==='en'?'Status':'Status')+'</th></tr></thead><tbody>';
+    grid.orders.slice(0,12).forEach(function(o){h+='<tr><td>'+o.type+'</td><td>'+fmtPrice(o.price)+'</td><td>'+o.qty.toFixed(4)+'</td><td>'+(o.filled?(LANG==='en'?'Filled':'Wypełnione'):(LANG==='en'?'Pending':'Oczekujące'))+'</td></tr>';});
+    $('gridOrders').innerHTML=h+'</tbody></table></div>';
+    var c=$('gridChart');if(!c||$('tab-grid').classList.contains('hidden'))return;
+    var ctx=c.getContext('2d'),W=c.width,H=c.height,pad=20;
+    var d=grid.hist.length>1?grid.hist:[grid.base||45038,grid.base||45038];
+    var min=Math.min.apply(null,d.concat([grid.base*(1-grid.range/100),grid.base*(1+grid.range/100)]));
+    var max=Math.max.apply(null,d.concat([grid.base*(1-grid.range/100),grid.base*(1+grid.range/100)]));
+    if(max-min<0.01){max+=1;min-=1;}
+    function x(i){return pad+i*(W-2*pad)/(d.length-1);}
+    function y(v){return H-pad-(v-min)/(max-min)*(H-2*pad);}
+    ctx.clearRect(0,0,W,H);
+    ctx.strokeStyle='#30363d';
+    for(var i=1;i<=grid.levels;i++){
+      var y1=y(grid.base*(1-grid.range/100*i/grid.levels)),y2=y(grid.base*(1+grid.range/100*i/grid.levels));
+      ctx.beginPath();ctx.moveTo(pad,y1);ctx.lineTo(W-pad,y1);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(pad,y2);ctx.lineTo(W-pad,y2);ctx.stroke();
+    }
+    ctx.beginPath();d.forEach(function(v,i){if(i===0)ctx.moveTo(x(i),y(v));else ctx.lineTo(x(i),y(v));});
+    ctx.strokeStyle='#58a6ff';ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle='#8b949e';ctx.font='11px sans-serif';ctx.fillText('Cena '+fmtPrice(prices[grid.pair]),pad+4,14);
+  }
+  setInterval(gridTick,2000);
+
+  // ================= DCA (demo) =================
+  $('btnDCA').addEventListener('click',function(){
+    var pair=$('dPair').value,amount=Math.max(10,Math.min(100000,parseFloat($('dAmount').value)||250)),count=Math.max(1,Math.min(52,parseInt($('dCount').value)||12)),interval=parseInt($('dFreq').value)||7;
+    var price=base[pair]||45038,totalQty=0,totalCost=0,rows=[];
+    for(var i=0;i<count;i++){
+      price=Math.max(price*(1+(Math.random()-0.5)*0.08),price*0.4);
+      var qty=amount/price;totalQty+=qty;totalCost+=amount;
+      rows.push({n:i+1,day:(i+1)*interval,price:price,qty:qty,avg:totalCost/totalQty});
+    }
+    var val=totalQty*prices[pair],pnl=val-totalCost;
+    $('dAvg').textContent=fmtPrice(totalCost/totalQty);
+    $('dQty').textContent=totalQty.toFixed(4);
+    $('dVal').textContent=fmt(val);
+    $('dcaPnl').textContent=(pnl>=0?'+':'')+fmt(pnl);$('dcaPnl').className='value '+(pnl>=0?'up':'down');
+    var h='<div style="overflow-x:auto"><table><thead><tr><th>#</th><th>'+(LANG==='en'?'Sim day':'Dzień symulacji')+'</th><th>'+(LANG==='en'?'Purchase price':'Cena zakupu')+'</th><th>'+(LANG==='en'?'Quantity':'Ilość')+'</th><th>'+(LANG==='en'?'Average':'Średnia')+'</th></tr></thead><tbody>';
+    rows.forEach(function(r){h+='<tr><td>'+r.n+'</td><td>'+r.day+'</td><td>'+fmtPrice(r.price)+'</td><td>'+r.qty.toFixed(4)+'</td><td>'+fmtPrice(r.avg)+'</td></tr>';});
+    $('dcaTable').innerHTML=h+'</tbody></table></div>';
+    addLog('info','DCA symulacja: '+count+'× '+fmt(amount)+' '+pair);
+  });
+
+  // ================= KALKULATOR RYZYKA =================
+  $('btnRisk').addEventListener('click',function(){
+    var cap=Math.max(100,parseFloat($('rCap').value)||10000),risk=Math.max(0.1,Math.min(100,parseFloat($('rRisk').value)||1)),sl=Math.max(0.1,Math.min(100,parseFloat($('rSL').value)||3)),lev=Math.max(1,Math.min(20,parseFloat($('rLev').value)||1));
+    var loss=cap*risk/100,pos=loss/(sl/100),stake=pos/lev;
+    $('rLoss').textContent=fmt(loss);$('rPos').textContent=fmt(pos);$('rStake').textContent=fmt(stake);
+  });
+
+  // ================= BIBLIOTEKA STRATEGII =================
+  var LIB=[
+    {name:'Konserwatywna (EMA 12/26)',desc:'Spokojny trend-following, mały stake. Na trendujące rynki.',strategy:'ema',emaFast:12,emaSlow:26,rsiBuy:30,rsiSell:70,stakePct:3,code:'class Conservative(IStrategy):\n    timeframe = "4h"\n    def populate_indicators(self, dataframe, metadata):\n        dataframe["ema_fast"] = ta.EMA(dataframe, timeperiod=12)\n        dataframe["ema_slow"] = ta.EMA(dataframe, timeperiod=26)\n        return dataframe\n    def populate_buy_trend(self, dataframe, metadata):\n        dataframe.loc[dataframe["ema_fast"] > dataframe["ema_slow"], "buy"] = 1\n        return dataframe'},
+    {name:'Agresywna (EMA 5/15)',desc:'Szybkie sygnały, większy stake. Więcej tradów, więcej szumu.',strategy:'ema',emaFast:5,emaSlow:15,rsiBuy:30,rsiSell:70,stakePct:10,code:'class Aggressive(IStrategy):\n    timeframe = "1h"\n    def populate_indicators(self, dataframe, metadata):\n        dataframe["ema_fast"] = ta.EMA(dataframe, timeperiod=5)\n        dataframe["ema_slow"] = ta.EMA(dataframe, timeperiod=15)\n        return dataframe'},
+    {name:'Scalper (RSI 10/90)',desc:'Szybkie powroty do średniej na niskich interwałach.',strategy:'rsi',emaFast:9,emaSlow:21,rsiBuy:10,rsiSell:90,stakePct:5,code:'class Scalper(IStrategy):\n    timeframe = "5m"\n    def populate_indicators(self, dataframe, metadata):\n        dataframe["rsi"] = ta.RSI(dataframe, timeperiod=14)\n        return dataframe'},
+    {name:'Swing (Ichimoku)',desc:'Długie pozycje, cierpliwe sygnały trendu.',strategy:'ichimoku',emaFast:9,emaSlow:21,rsiBuy:30,rsiSell:70,stakePct:5,code:'class Swing(IStrategy):\n    timeframe = "1d"\n    def populate_indicators(self, dataframe, metadata):\n        dataframe["tenkan"] = ta.Ichimoku(dataframe)[0]\n        return dataframe'},
+    {name:'Breakout (Donchian 20)',desc:'Wybicia z kanału — łapie początek dużych ruchów.',strategy:'donchian',emaFast:9,emaSlow:21,rsiBuy:30,rsiSell:70,stakePct:5,code:'class Breakout(IStrategy):\n    timeframe = "4h"\n    def populate_indicators(self, dataframe, metadata):\n        dataframe["don_high"] = dataframe["high"].rolling(20).max()\n        return dataframe'},
+    {name:'Combo (EMA+RSI)',desc:'Trend + filtr RSI — mniej fałszywych wejść.',strategy:'combo',emaFast:9,emaSlow:21,rsiBuy:35,rsiSell:65,stakePct:5,code:'class Combo(IStrategy):\n    timeframe = "1h"\n    def populate_indicators(self, dataframe, metadata):\n        dataframe["ema_fast"] = ta.EMA(dataframe, timeperiod=9)\n        dataframe["rsi"] = ta.RSI(dataframe, timeperiod=14)\n        return dataframe'}
+  ];
+  $('libCards').innerHTML=LIB.map(function(s,i){
+    return '<div class="card strat"><h3>'+s.name+'</h3><p>'+s.desc+'</p><span class="tag">'+s.strategy+'</span><span class="tag">EMA '+s.emaFast+'/'+s.emaSlow+'</span><span class="tag">RSI '+s.rsiBuy+'/'+s.rsiSell+'</span><span class="tag">Stake '+s.stakePct+'%</span><div class="row" style="margin-top:10px"><button class="btn btn-sm" onclick="loadPreset('+i+')">▶ Wczytaj do backtestu</button><button class="btn btn-ghost btn-sm" onclick="copyPreset('+i+')">📋 Kopiuj kod</button><button class="btn btn-ghost btn-sm" onclick="exportPreset('+i+')">⬇️ JSON</button></div></div>';
+  }).join('');
+  function loadPreset(i){
+    var s=LIB[i];
+    $('bStrategy').value=s.strategy;$('pEmaF').value=s.emaFast;$('pEmaS').value=s.emaSlow;
+    $('pRsi').value=s.rsiBuy;$('pRsiS').value=s.rsiSell;$('pStake').value=s.stakePct;
+    $('vEmaF').textContent=s.emaFast;$('vEmaS').textContent=s.emaSlow;$('vRsi').textContent=s.rsiBuy;$('vRsiS').textContent=s.rsiSell;$('vStake').textContent=s.stakePct;
+    document.querySelectorAll('#tabs button').forEach(function(x){x.classList.toggle('active',x.dataset.tab==='backtest');});
+    ['dashboard','trade','backtest','strategie','rynek','wykresy','hyperopt','logi','tutorial','scenariusze','grid','biblioteka','ustawienia','pomoc'].forEach(function(t){$('tab-'+t).classList.toggle('hidden',t!=='backtest');});
+    toast('Wczytano preset: '+s.name+' — kliknij Uruchom backtest.');
+  }
+  function copyPreset(i){
+    var code=LIB[i].code;
+    if(navigator.clipboard){navigator.clipboard.writeText(code).then(function(){toast('Skopiowano kod: '+LIB[i].name);});}
+    else{toast('Kopiowanie niedostępne w tej przeglądarce.');}
+  }
+  function exportPreset(i){
+    var s=LIB[i];
+    var data={name:s.name,strategy:s.strategy,emaFast:s.emaFast,emaSlow:s.emaSlow,rsiBuy:s.rsiBuy,rsiSell:s.rsiSell,stakePct:s.stakePct,python:s.code};
+    var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='preset-'+s.name.replace(/\s+/g,'-')+'.json';a.click();URL.revokeObjectURL(a.href);
+  }
+  $('btnImport').addEventListener('click',function(){
+    try{
+      var j=JSON.parse($('importJson').value);
+      if(j.strategy)$('bStrategy').value=j.strategy;
+      if(j.emaFast)$('pEmaF').value=j.emaFast; if(j.emaSlow)$('pEmaS').value=j.emaSlow;
+      if(j.rsiBuy)$('pRsi').value=j.rsiBuy; if(j.rsiSell)$('pRsiS').value=j.rsiSell;
+      if(j.stakePct)$('pStake').value=j.stakePct;
+      $('vEmaF').textContent=$('pEmaF').value;$('vEmaS').textContent=$('pEmaS').value;$('vRsi').textContent=$('pRsi').value;$('vRsiS').textContent=$('pRsiS').value;$('vStake').textContent=$('pStake').value;
+      $('importMsg').textContent='✓ Wczytano. Przejdź do Backtest i uruchom.';
+    }catch(e){$('importMsg').textContent='✗ Błąd JSON: '+e.message;}
+  });
+
+  // ================= ALOKACJA =================
+  function renderAlloc(){
+    var c=$('allocChart');if(!c||$('tab-biblioteka').classList.contains('hidden'))return;
+    var ctx=c.getContext('2d'),W=c.width,H=c.height;
+    var byPair={};state.positions.forEach(function(p){byPair[p.pair]=(byPair[p.pair]||0)+p.stake;});
+    var cash=state.balance,total=cash+state.positions.reduce(function(s,p){return s+p.stake;},0)||1;
+    var items=[['Gotówka',cash,'#58a6ff']].concat(Object.keys(byPair).map(function(k,i){return [k,byPair[k],['#3fb950','#bc8cff','#d29922','#f85149'][i%4]];}));
+    var cx=W/2,cy=H/2,r=Math.min(W,H)/2-10,a0=-Math.PI/2;
+    ctx.clearRect(0,0,W,H);
+    items.forEach(function(it){
+      var ang=it[1]/total*Math.PI*2;
+      ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,a0,a0+ang);ctx.closePath();
+      ctx.fillStyle=it[2];ctx.fill();a0+=ang;
+    });
+    ctx.beginPath();ctx.arc(cx,cy,r*0.55,0,Math.PI*2);ctx.fillStyle=getComputedStyle(document.body).getPropertyValue('--panel');ctx.fill();
+    ctx.fillStyle=getComputedStyle(document.body).getPropertyValue('--text');ctx.font='bold 13px sans-serif';ctx.textAlign='center';
+    ctx.fillText(fmt(total),cx,cy+4);
+    var h='<table><thead><tr><th>Składnik</th><th>Kwota</th><th>Udział</th></tr></thead><tbody>';
+    items.forEach(function(it){h+='<tr><td>'+it[0]+'</td><td>'+fmt(it[1])+'</td><td>'+(it[1]/total*100).toFixed(1)+'%</td></tr>';});
+    $('allocTable').innerHTML=h+'</tbody></table>';
+  }
+  setInterval(renderAlloc,3000);
+
+  // ================= I18N PL/EN =================
+  var LANG='pl';
+  var I18N={
+    pl:{dashboard:'📊 Dashboard',trade:'🕹️ Handel',backtest:'🧪 Backtest',strategie:'🎯 Strategie',rynek:'🌍 Rynek',wykresy:'📈 Wykresy',hyperopt:'🤖 Hyperopt/AI',logi:'📋 Logi/Telegram',tutorial:'🧭 Przewodnik',scenariusze:'🎬 Scenariusze',grid:'🤖 Grid/DCA',biblioteka:'📚 Biblioteka',ustawienia:'⚙️ Ustawienia',pomoc:'❓ Pomoc',theme:'☀️ Tryb jasny',lang:'🇬🇧 EN'},
+    en:{dashboard:'📊 Dashboard',trade:'🕹️ Trading',backtest:'🧪 Backtest',strategie:'🎯 Strategies',rynek:'🌍 Market',wykresy:'📈 Charts',hyperopt:'🤖 Hyperopt/AI',logi:'📋 Logs/Telegram',tutorial:'🧭 Guide',scenariusze:'🎬 Scenarios',grid:'🤖 Grid/DCA',biblioteka:'📚 Library',ustawienia:'⚙️ Settings',pomoc:'❓ Help',theme:'☀️ Light mode',lang:'🇵🇱 PL'}
+  };
+  var EN_TEXT={
+    'Backend: niepodłączony':'Backend: disconnected','● Symulacja: ON':'● Simulation: ON','☀️ Tryb jasny':'☀️ Light mode',
+    'Kapitał':'Capital','Cena bazowa:':'Base price:','Zatrzymany':'Stopped','▶ Działa':'▶ Running','⏹ Zatrzymany':'⏹ Stopped',
+    'Poziomy siatki':'Grid levels','Zakres ±%':'Range ±%','Stake / poziom (USDT)':'Stake / level (USDT)',
+    'Para':'Pair','Kwota / zakup (USDT)':'Amount / purchase (USDT)','Częstotliwość':'Frequency','Liczba zakupów':'Number of purchases',
+    'Co tydzień':'Weekly','Co miesiąc':'Monthly','Codziennie':'Daily','Oblicz':'Calculate','Start grida':'Start grid','Stop':'Stop',
+    'Symuluj DCA':'Simulate DCA','Wczytaj JSON':'Import JSON','Wczytaj do backtestu':'Load into backtest','Kopiuj kod':'Copy code','Kopiuj kod Pythona':'Copy Python code',
+    'Max strata na trade':'Max loss per trade','Pozycja (z dźwignią)':'Position (with leverage)','Stake do wpłaty':'Stake required',
+    'Średnia cena zakupu':'Average purchase price','Nabyta ilość':'Quantity acquired','Wartość dziś (demo)':'Value today (demo)','Zysk grida':'Grid profit',
+    'Cykle (kup→sprzedaj)':'Cycles (buy→sell)','Otwarte zlecenia':'Open orders','Ukończone cykle siatki':'Completed grid cycles',
+    'Po prowizjach':'After fees','Gotówka':'Cash','Składnik':'Asset','Kwota':'Amount','Udział':'Share',
+    'Zatrzymany':'Stopped','Strategie':'Strategies','Backtest':'Backtest','Rynek':'Market','Handel':'Trading','Wykresy':'Charts',
+    'Eksport CSV':'Export CSV','Eksportuj':'Export','Uruchom':'Run','Uruchom backtest':'Run backtest','Wyczyść':'Clear','Reset':'Reset',
+    'Tryb jasny':'Light mode','Tryb ciemny':'Dark mode'
+  };
+  Object.assign(EN_TEXT,{
+    'FULL DEMO MAX — bez bota':'FULL DEMO MAX — no bot','Backend: niepodłączony':'Backend: disconnected','● Symulacja: ON':'● Simulation: ON','Interaktywne demo edukacyjne MAX — nie prawdziwy handel.':'Interactive educational demo MAX — not real trading.','Nie jest to porada inwestycyjna.':'This is not investment advice.',
+    'Kapitał (symulacja)':'Capital (simulation)','Otwarte pozycje':'Open positions','Zamknięte trady':'Closed trades','Zysk / strata':'Profit / loss','Brutto zysk / brutto strata':'Gross profit / gross loss','Śr. zysk na trade':'Avg. profit per trade','Krzywa kapitału (symulacja)':'Equity curve (simulation)','Ostatnie zamknięte trady':'Recently closed trades','Brak otwartych pozycji.':'No open positions.','Brak historii.':'No history yet.','Brak zamkniętych tradów.':'No closed trades.','Handel → Kup/Sprzedaj':'Trading → Buy/Sell','Dry-run':'Dry-run','Winrate: —':'Win rate: —','Zapisz notatki':'Save notes','Eksport CSV (historia)':'Export CSV (history)','np. 21.12: BTC testuje $45k, RSI niski, czekam na sygnał…':'e.g. BTC tests $45k, RSI is low, waiting for a signal…',
+    'Handel symulowany (paper trading)':'Simulated trading (paper trading)','Co to jest:':'What is it:','Prawdziwy Freqtrade':'Real Freqtrade','Nowa pozycja (symulacja)':'New position (simulation)','Kwota (USDT)':'Amount (USDT)','Dźwignia':'Leverage','Stop-loss %':'Stop-loss %','Take-profit %':'Take-profit %','powyżej':'above','poniżej':'below','+ Dodaj alert':'＋ Add alert','Alerty cenowe (demo)':'Price alerts (demo)','Historia (symulacja)':'History (simulation)','Zamknij':'Close','Usuń':'Delete','Warunek':'Condition','Cena':'Price','Powód':'Reason','Ręczne':'Manual','Resetuj symulację':'Reset simulation','Prowizja %':'Fee %','Poślizg %':'Slippage %','Zastosuj + reset':'Apply + reset','Eksport wszystkiego (CSV)':'Export all (CSV)','Wyczyść zapisane dane':'Clear saved data',
+    'Backtest — test strategii na historii':'Backtest — test strategy on historical data','Strategia':'Strategy','Para':'Pair','Interwał':'Timeframe','Kapitał startowy':'Starting capital','Uruchom backtest':'Run backtest','Parametry strategii (wpływają na backtest)':'Strategy parameters (affect backtest)','EMA szybka:':'Fast EMA:','EMA wolna:':'Slow EMA:','RSI próg kupna:':'RSI buy threshold:','RSI próg sprzedaży:':'RSI sell threshold:','Stake / trade %:':'Stake / trade %:','Wyniki backtestu (demo)':'Backtest results (demo)','Trady z backtestu (pierwsze 10)':'Backtest trades (first 10)','Eksport CSV (backtest)':'Export CSV (backtest)','Backtest ≠ gwarancja zysku.':'Backtest ≠ guarantee of profit.',
+    'Strategie — co potrafi prawdziwy Freqtrade':'Strategies — what real Freqtrade can do','Rynek — snapshot 21.12.2026 (demo)':'Market — snapshot 21 Dec 2026 (demo)','Cały rynek':'Total market','Tabela rynku (symulacja na żywo)':'Market table (live simulation)','Kalendarz katalizatorów (koniec grudnia)':'Catalyst calendar (late December)','Data':'Date','Wydarzenie':'Event','Dlaczego ważne':'Why it matters','Wykres świecowy OHLC (symulacja)':'OHLC candlestick chart (simulation)','Wskaźniki na żywo (symulacja)':'Live indicators (simulation)','Drawdown (symulacja)':'Drawdown (simulation)','Zwroty miesięczne (demo)':'Monthly returns (demo)','Odtwórz wzrost':'Play bull market','Odtwórz spadek':'Play market drop','Odtwórz konsolidację':'Play sideways market','Odtwórz szok':'Play sudden shock','Zatrzymaj scenariusz':'Stop scenario','Resetuj ceny demo':'Reset demo prices','Scenariusz zakończony':'Scenario completed','Brak — losowa symulacja':'None — random simulation','Naturalny ruch cen demo':'Normal demo price movement','ticków pozostało (co 2 s)':'ticks remaining (every 2 sec)','Pozycje narażone':'Positions exposed','Ruch BTC od startu':'BTC move since start','Aktywny scenariusz':'Active scenario','Odtwarzanie warunków demo':'Replaying demo conditions','Ruch boczny':'Sideways market','Gwałtowny spadek':'Sharp decline','Silny wzrost':'Strong rally','Nagły szok':'Sudden shock',
+    'Grid Trading — bot siatki (symulacja)':'Grid trading — grid bot (simulation)','Poziomy siatki':'Grid levels','Zakres ±%':'Range ±%','Stake / poziom (USDT)':'Stake / level (USDT)','Start grida':'Start grid','Grid profit':'Grid profit','Zysk grida':'Grid profit','Cykle (kup→sprzedaj)':'Cycles (buy→sell)','Ukończone cykle siatki':'Completed grid cycles','Otwarte zlecenia':'Open orders','DCA — kupowanie cykliczne (symulacja)':'DCA — recurring purchases (simulation)','Kwota / zakup (USDT)':'Amount / purchase (USDT)','Częstotliwość':'Frequency','Liczba zakupów':'Number of purchases','Co tydzień':'Weekly','Co miesiąc':'Monthly','Codziennie':'Daily','Symuluj DCA':'Simulate DCA','Średnia cena zakupu':'Average purchase price','Nabyta ilość':'Quantity acquired','Wartość dziś (demo)':'Value today (demo)','P&L DCA':'DCA P&L','Kalkulator ryzyka (position sizing)':'Risk calculator (position sizing)','Ryzyko / trade %':'Risk / trade %','Max strata na trade':'Max loss per trade','Pozycja (z dźwignią)':'Position (with leverage)','Stake do wpłaty':'Stake required','Oblicz':'Calculate',
+    'Biblioteka strategii — presety, kopiuj, wczytaj, eksportuj':'Strategy library — presets, copy, load, export','Wczytaj do backtestu':'Load into backtest','Kopiuj kod':'Copy code','Kopiuj kod Pythona':'Copy Python code','Wczytaj JSON':'Import JSON','Alokacja portfela (symulacja)':'Portfolio allocation (simulation)','Składnik':'Asset','Udział':'Share','Gotówka':'Cash','Przewodnik interaktywny — pierwsza symulacja':'Interactive guide — your first simulation','Rozpocznij przewodnik':'Start the guide','Następny krok →':'Next step →','← Wstecz':'← Back','Zakończ':'Exit','Gotowy?':'Ready?','Kliknij „Rozpocznij przewodnik”.':'Click “Start the guide”.','Postęp':'Progress','Krok':'Step','Wybierz parę':'Choose a pair','Ustaw wielkość pozycji':'Set position size','Otwórz pozycję demo':'Open a demo position','Obserwuj P&L i ryzyko':'Monitor P&L and risk','Zamknij i oceń wynik':'Close and review the result','Bezpieczne zasady testowania':'Safe testing principles','Najpierw obserwuj':'Observe first','Ogranicz ekspozycję':'Limit exposure','Wynik to nie prognoza':'Results are not a forecast','Wybierz instrument demo. Ceny są syntetyczne — nie połączono się z giełdą.':'Choose a demo asset. Prices are synthetic — no exchange is connected.','Kwota jest wirtualna. Stop-loss może ograniczyć symulowaną stratę, ale nie usuwa ryzyka.':'The amount is virtual. A stop-loss may limit simulated losses, but does not remove risk.','Pozycja pozostaje tylko w stanie tej strony. Nie wysyłamy zlecenia do brokera ani giełdy.':'The position exists only in this page state. No order is sent to a broker or exchange.','P&L zmienia się wraz z ceną demo. Wartości nie uwzględniają wszystkich warunków prawdziwego rynku.':'P&L changes with the demo price. Values do not reflect all real-market conditions.','Zamknij pozycję ręcznie lub poczekaj na ustawiony SL/TP. Zakończony wynik nie przewiduje przyszłości.':'Close the position manually or wait for the configured SL/TP. A completed result does not predict the future.',
+    'Ryzyko portfela (symulacja)':'Portfolio risk (simulation)','Ekspozycja nominalna':'Notional exposure','Drawdown od szczytu':'Drawdown from peak','Strata przy SL':'Loss at stop-loss','Stan limitu ryzyka':'Risk limit status','Ostrzegaj od drawdown %':'Warn at drawdown %','Zapisz limit':'Save limit','Brak aktywnych ostrzeżeń.':'No active warnings.','Brak aktywnych ostrzeżeń w ustawionych progach.':'No active warnings at the configured thresholds.','Ekspozycja nominalna przekracza 2× equity.':'Notional exposure exceeds 2× equity.','Ustaw alert drawdown:':'Set drawdown alert:','W normie':'Within limits','Zatrzymany':'Stopped','Stop-loss':'Stop-loss','Take-profit':'Take-profit','Dane':'Data','Ustawienia symulacji':'Simulation settings','Słownik':'Glossary','Jak powstała strategia w prawdziwym Freqtrade':'How a strategy is built in real Freqtrade','Jak przejść z demo na prawdziwego bota':'Moving from demo to a real bot','Wyślij':'Send','Pauza':'Pause','Wyczyść':'Clear','Tryb ciemny':'Dark mode','Tryb jasny':'Light mode','symulacja, nie handel':'simulation, not trading'
+  });
+  Object.assign(EN_TEXT,{
+    'Wszystko działa lokalnie w przeglądarce (GitHub Pages, bez serwera).':'Everything runs locally in your browser (GitHub Pages, no server).','Ceny symulowane, pieniądze wirtualne, zero kluczy API.':'Simulated prices, virtual funds, no API keys.','Prawdziwy FreqUI pokazuje tu equity z giełdy na żywo.':'Real FreqUI displays live exchange equity here.','Zapisywane lokalnie w przeglądarce (localStorage).':'Saved locally in your browser (localStorage).','Tu możesz zapisać obserwacje z symulacji.':'Write down observations from the simulation here.','Kliknij kartę pary, aby wybrać ją do wykresu i wskaźników.':'Click a pair card to select it for the chart and indicators.','Ceny są syntetyczne — nie połączono się z giełdą.':'Prices are synthetic — no exchange is connected.','Prawdziwy Freqtrade pobiera prawdziwe świece z giełdy i symuluje każdy sygnał z prowizjami i poślizgiem.':'Real Freqtrade downloads exchange candles and simulates each signal with fees and slippage.','sprawdzasz, jak strategia zachowałaby się w przeszłości.':'test how a strategy would have performed in the past.','Strategia to':'A strategy is a',' pliku Pythona z regułami wejścia/wyjścia.':'Python file containing entry and exit rules.','Wybierz warunek syntetyczny.':'Choose a synthetic market condition.','Demo zmieni ceny w przeglądarce, by pokazać wpływ zmienności na wirtualne pozycje, grid i ryzyko.':'The demo changes browser-only prices to illustrate volatility effects on virtual positions, grid and risk.','To nie są dane historyczne ani prognozy.':'These are not historical data or forecasts.','Scenariusz trwa ograniczoną liczbę ticków i można go przerwać.':'The scenario runs for a limited number of ticks and can be stopped at any time.','Stop-loss może ograniczyć symulowaną stratę, ale nie usuwa ryzyka.':'A stop-loss may limit a simulated loss, but it does not remove risk.','Wynik nie przewiduje przyszłości.':'Past results do not predict future performance.','Przegląd ekspozycji otwartych pozycji, spadku kapitału od szczytu i orientacyjnego ryzyka.':'Overview of open-position exposure, peak-to-current drawdown and estimated risk.','Szacunki są poglądowe, nie uwzględniają płynności ani likwidacji giełdowej.':'Estimates are illustrative and do not account for liquidity or exchange liquidation.','Brak SL liczymy jako nieograniczone':'Positions without a stop-loss are treated as uncapped risk','Grid Trading — bot siatki (symulacja)':'Grid trading — grid bot (simulation)','DCA — kupowanie cykliczne (symulacja)':'DCA — recurring purchases (simulation)','Ustawienia symulacji':'Simulation settings','dziennik i ustawienia zapisują się w localStorage':'journal and settings are saved in localStorage','Kontekst: silny risk-off, Extreme Fear, odpływy z ETF-ów BTC.':'Context: strong risk-off, Extreme Fear, and BTC ETF outflows.','Ceny symulowane poruszają się wokół tych poziomów.':'Simulated prices fluctuate around these levels.','Świece generowane z symulowanych cen':'Candles generated from simulated prices','Prawdziwy Freqtrade rysuje świece z giełdy (OHLCV) i dokłada wskaźniki.':'Real Freqtrade plots exchange candles (OHLCV) and overlays indicators.','Liczniki z historii symulowanych cen.':'Indicators calculated from simulated price history.','Prawdziwy bot':'A real bot','Prawdziwy Freqtrade robi to na prawdziwych danych z giełdy.':'Real Freqtrade runs this on actual exchange data.','Ustaw alert — zadzwoni, gdy symulowana cena przekroczy poziom.':'Set an alert to be notified when the simulated price crosses your level.','Tak wyglądają logi prawdziwego bota.':'This is what real bot logs look like.','Wypróbuj poniżej:':'Try it below:','Wszystkie dane są demonstracyjne.':'All data is for demonstration purposes.','Prowizja i poślizg wpływają na P&L i backtest.':'Fees and slippage affect P&L and the backtest.','Dziennik i ustawienia zapisują się w localStorage (tylko Twoja przeglądarka).':'Journal and settings are stored in localStorage (only in your browser).','Prawdziwy bot pobiera je z giełdy':'A real bot retrieves these from the exchange','Pairlist':'Pair list','Co znaczy':'Meaning','Handel papierowy bez pieniędzy.':'Paper trading without real money.','Test strategii na historii.':'Testing a strategy on historical data.','Automatyczne szukanie parametrów strategii.':'Automatic search for strategy parameters.','Model ML uczący się rynku na bieżąco.':'An ML model that learns from market data.','Największy spadek od szczytu.':'Largest decline from a peak.','Dopasowanie pod historię, które nie działa na żywo.':'Over-optimisation to historical data that fails in live markets.','Panel webowy bota.':'The bot’s web interface.','Stop-loss (limit straty) / Take-profit (limit zysku).':'Stop-loss (loss limit) / take-profit (profit target).','Wpisz JSON z parametrami (np. po eksporcie) i kliknij Wczytaj — suwaki backtestu się ustawią.':'Paste parameter JSON (for example, an exported preset) and click Import to set the backtest controls.','Każdy preset to gotowy zestaw parametrów do backtestu + fragment kodu Pythona (jak w prawdziwym Freqtrade).':'Each preset contains backtest parameters plus a Python code sample (like real Freqtrade).','Wczytaj ustawia suwaki i uruchamia backtest, Kopiuj kopiuje kod, Eksport pobiera JSON.':'Load sets the controls; Copy copies code; Export downloads JSON.','Ile możesz postawić na jeden trade, ryzykując np. 1% kapitału przy stop-lossie 3% w dół?':'How much can you allocate to a trade while risking, for example, 1% of capital with a 3% stop-loss?','Podział kapitału: gotówka vs otwarte pozycje wg par.':'Capital split: cash versus open positions by pair.','Prawdziwy FreqUI pokazuje to z giełdy.':'Real FreqUI shows exchange data here.','Krótkie przejście po panelu:':'A quick tour of the panel:','Możesz cofnąć kroki albo przerwać w dowolnym momencie.':'You can go back or stop at any time.','Samouczek nie otwiera ani nie zamyka transakcji za Ciebie.':'The guide will not open or close trades for you.','Wykonuj wskazane czynności na własną rękę.':'Perform the suggested actions yourself.','Ceny są syntetyczne i zmieniają się lokalnie — nie są notowaniami giełdowymi.':'Prices are synthetic and change locally — they are not exchange quotes.','Sprawdź kalkulator ryzyka przed otwarciem wirtualnej pozycji.':'Check the risk calculator before opening a virtual position.','Symulacja ani backtest nie gwarantują przyszłego wyniku.':'Neither the simulation nor a backtest guarantees future results.'
+  });
+  Object.assign(EN_TEXT,{
+    '1. Wybierz parę':'1. Choose a pair','2. Ustaw wielkość pozycji':'2. Set position size','3. Otwórz pozycję demo':'3. Open a demo position','4. Obserwuj P&L i ryzyko':'4. Monitor P&L and risk','5. Zamknij i oceń wynik':'5. Close and review the result','W Handel wybierz parę z listy lub kliknij kartę ceny.':'In Trading, choose a pair from the list or click its price card.','Wpisz małą kwotę i dodaj przykładowy stop-loss.':'Enter a small amount and set a sample stop-loss.','Kliknij KUP (LONG), aby dodać wirtualną pozycję.':'Click BUY (LONG) to open a virtual position.','Sprawdź otwartą pozycję i panel ryzyka na Dashboardzie.':'Check the open position and the risk panel on the Dashboard.','Wróć do Handel, zamknij pozycję i przejrzyj historię.':'Return to Trading, close the position and review the history.','Prawdziwy Freqtrade robi to samo na żywo na giełdzie.':'Real Freqtrade performs this live on an exchange.','Prawdziwy Freqtrade robi to samo z prawdziwymi pieniędzmi (po Dry-Run).':'Real Freqtrade does this with real funds (after Dry-Run).','Kliknij kartę pary, aby wybrać ją do wykresu i wskaźników.':'Click a pair card to select it for the chart and indicators.','Kliknij kartę pary, aby wybrać ją do wykresu i wskaźników.':'Click a pair card to select it for the chart and indicators.','💡 SL/TP:':'💡 SL/TP:','wpisz np. 3 i 6 — pozycja zamknie się automatycznie przy −3% / +6% (z dźwignią licz na cenę).':'enter e.g. 3 and 6 — the position will auto-close at −3% / +6% (leverage affects price movement).','Prowizja 0,1% (zmienisz w Ustawieniach).':'Fee 0.1% (change it in Settings).','Prawdziwy Freqtrade ma też trailing-stop, stoploss_guard i max open trades.':'Real Freqtrade also supports trailing stop, stoploss_guard and max open trades.','Prawdziwy bot może wysyłać alerty na Telegram.':'A real bot can send alerts to Telegram.','Ustaw alert — zadzwoni, gdy symulowana cena przekroczy poziom.':'Set an alert to be notified when the simulated price crosses your level.','Prawdziwy Freqtrade pobiera prawdziwe świece z giełdy i symuluje każdy sygnał z prowizjami i poślizgiem.':'Real Freqtrade downloads exchange candles and simulates each signal with fees and slippage.','Przetestuj je w backteście powyżej — zmień parametry suwakami i porównaj wyniki.':'Test them in the backtest above — adjust the sliders and compare results.','Prawdziwy bot nie ma wbudowanego grida, ale zrobisz go strategią (buy/sell na poziomach). Tu symulacja: cena chodzi, bot kupuje nisko / sprzedaje wysoko.':'Real Freqtrade has no built-in grid bot, but a strategy can implement grid levels. This demo simulates buying low and selling high.','Prawdziwy Freqtrade zrobi to strategią z filtrem czasu. Tu szybka symulacja: przewijamy 12 zakupów po symulowanych cenach.':'Real Freqtrade can implement this with a time filter. This demo simulates recurring purchases at generated prices.','Prawdziwy bot liczy to w':'A real bot configures this with','Wczytaj ustawia suwaki i uruchamia backtest, Kopiuj kopiuje kod, Eksport pobiera JSON.':'Load sets the backtest controls; Copy copies the code; Export downloads JSON.','Prawdziwy FreqUI pokazuje to z giełdy.':'Real FreqUI displays exchange data here.','Ceny symulowane poruszają się wokół tych poziomów.':'Simulated prices fluctuate around these levels.','Tak wygląda konfiguracja prawdziwego bota. W demo tylko do odczytu — pokazuje, co ustawia się na VPS.':'This is an example real-bot configuration. It is read-only here and illustrates VPS settings.','To demo pokazuje':'This demo shows','Prawdziwy bot (Python 3.12+, Docker, Binance/Kraken/Bybit/OKX/Bitget/Gate/Hyperliquid):':'The real bot (Python 3.12+, Docker, Binance/Kraken/Bybit/OKX/Bitget/Gate/Hyperliquid):','Tryb papierowy, potem live. Stoploss/trailing, take-profit, max open trades, stake management, futures + dźwignia.':'Paper trading, then live. Stop-loss/trailing, take-profit, max open trades, stake management, futures and leverage.','Prawdziwe świece OHLCV, raporty (profit, drawdown, Sharpe, expectancy), lookahead/recursive analysis, wykresy.':'Real OHLCV candles, reports (profit, drawdown, Sharpe, expectancy), lookahead/recursive analysis and charts.','Optymalizacja ML, adaptacyjne modele, filtr statystyczny blokujący słabe sygnały.':'ML optimisation, adaptive models and a statistical filter that blocks weak signals.','Panel webowy (Vue), sterowanie z Telegrama, REST API. To demo naśladuje FreqUI — prawdziwy wymaga backendu.':'Web panel (Vue), Telegram control and REST API. This demo imitates FreqUI; the real one requires a backend.','Pobieranie świec, konwersja formatów, plotowanie, eksport CSV, pairlist dynamiczny.':'Candle downloads, format conversion, plotting, CSV export and dynamic pairlists.','Klucze API bez withdraw, auth, whitelist/blacklist, dry-run first. Nigdy nie wystawiaj bota publicznie bez hasła.':'API keys without withdrawal permission, authentication, allow/block lists, Dry-Run first. Never expose a bot publicly without a password.','Kliknij kartę pary, aby wybrać ją do wykresu i wskaźników.':'Click a pair card to select it for the chart and indicators.','Jeśli masz otwarte pozycje, reset cen może wpłynąć na ich P&L.':'If positions are open, resetting prices can affect their P&L.','Przyjęte parametry są umowne. Grid/DCA nie gwarantują zysku; gwałtowne ruchy mogą generować straty i poślizg w prawdziwym handlu.':'Scenario parameters are illustrative. Grid/DCA do not guarantee profit; sharp moves can cause losses and slippage in real trading.','Stop-loss (limit straty) / Take-profit (limit zysku).':'Stop-loss (loss limit) / take-profit (profit target).','Prawdziwy Freqtrade ma też trailing-stop, stoploss_guard i max open trades.':'Real Freqtrade also supports trailing stops, stoploss guards and max open trades.','Cena bazowa:':'Base price:','Cena symulowana':'Simulated price','Uśredniona':'Average','Suma zakupów':'Total purchased','Po cenie symulowanej':'At simulated price','Vs wpłacona kwota':'Versus amount invested','Kapitał × ryzyko':'Capital × risk','Pozycja / dźwignia':'Position / leverage','Stake × dźwignia':'Stake × leverage','Max strata na trade':'Max loss per trade','Import parametrów (JSON)':'Import parameters (JSON)','Prawdziwy Freqtrade nie ma dziennika — traderzy prowadzą go sami (np. w Notion). Tu możesz zapisać obserwacje z symulacji.':'Real Freqtrade has no trading journal — traders maintain their own (for example in Notion). Record observations from this simulation here.','Wszystkie trady generowane lokalnie':'All trades are generated locally','Ceny i trady generowane lokalnie':'Prices and trades are generated locally','Prawdziwy bot pobiera je z giełdy':'A real bot retrieves them from the exchange','Zacznij od małych wirtualnych kwot.':'Start with small virtual amounts.','Wszystko działa lokalnie w przeglądarce (GitHub Pages, bez serwera). Ceny symulowane, pieniądze wirtualne, zero kluczy API.':'Everything runs locally in your browser (GitHub Pages, no server). Simulated prices, virtual funds, no API keys.','Wybierz warunek syntetyczny. Demo zmieni ceny w przeglądarce, by pokazać wpływ zmienności na wirtualne pozycje, grid i ryzyko. To nie są dane historyczne ani prognozy. Scenariusz trwa ograniczoną liczbę ticków i można go przerwać.':'Choose a synthetic condition. The demo changes browser-only prices to illustrate volatility effects on virtual positions, grid and risk. These are not historical data or forecasts. Scenarios run for a limited number of ticks and can be stopped.','Krótki spacer po panelu: wybierz parę, otwórz pozycję wirtualną, obserwuj wynik i zamknij ją. Nic nie jest wysyłane na giełdę. Możesz cofnąć kroki albo przerwać w dowolnym momencie.':'A quick tour: choose a pair, open a virtual position, monitor the result and close it. Nothing is sent to an exchange. Go back or stop at any time.','Przegląd ekspozycji otwartych pozycji, spadku kapitału od szczytu i orientacyjnego ryzyka. Szacunki są poglądowe, nie uwzględniają płynności ani likwidacji giełdowej.':'Overview of open-position exposure, drawdown from peak and estimated risk. Estimates are illustrative and do not account for liquidity or exchange liquidation.'
+  });
+  function applyLanguage(root){
+    if(!root)return;
+    var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),node;
+    while((node=walker.nextNode())){
+      if(!node.parentElement||['SCRIPT','STYLE'].includes(node.parentElement.tagName))continue;
+      if(node.__plOriginal===undefined)node.__plOriginal=node.nodeValue;
+      var raw=node.__plOriginal,trim=raw.trim(),leading=raw.match(/^\\s*/)[0],trailing=raw.match(/\\s*$/)[0];
+      var translated=LANG==='en'?(EN_TEXT[trim]!==undefined?leading+EN_TEXT[trim]+trailing:raw):raw;
+      if(node.nodeValue!==translated)node.nodeValue=translated;
+    }
+    if(root.querySelectorAll)root.querySelectorAll('[placeholder]').forEach(function(el){if(el.__plPlaceholder===undefined)el.__plPlaceholder=el.getAttribute('placeholder');var v=el.__plPlaceholder,t=EN_TEXT[v];if(t!==undefined)el.setAttribute('placeholder',LANG==='en'?t:v);});
+  }
+  new MutationObserver(function(records){if(LANG!=='en')return;records.forEach(function(r){r.addedNodes.forEach(function(n){if(n.nodeType===3){var p=n.parentElement;if(p&&p.__plOriginal===undefined)p.__plOriginal=n.nodeValue;applyLanguage(p||document.body);}else if(n.nodeType===1)applyLanguage(n);});});}).observe(document.body,{childList:true,subtree:true});
+  $('btnLang').addEventListener('click',function(){
+    LANG=LANG==='pl'?'en':'pl';
+    document.querySelectorAll('#tabs button').forEach(function(b){b.textContent=I18N[LANG][b.dataset.tab]||b.textContent;});
+    document.documentElement.lang=LANG==='en'?'en':'pl';
+    applyLanguage(document.body);this.textContent=I18N[LANG].lang;
+    renderScenarioStatus();renderRiskOverview();renderGrid();
+    if(tutorialStep>=0)showTutorialStep();
+    toast(LANG==='pl'?'Przełączono na polski.':'Switched to English.');
+  });
+
+  // start
+  renderTicker(); renderMarket(); renderPositions(); renderDash(); renderAlerts();
+  addLog('info','Freqtrade demo uruchomiony (bez bota, tryb statyczny)');
+  addLog('info','Symulacja cen: ON · Kapitał: '+fmt(START));
+</script>
+</body>
+</html>
