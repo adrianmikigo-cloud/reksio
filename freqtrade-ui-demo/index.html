@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Freqtrade UI — Full Demo MAX (bez bota) | Handel symulowany</title>
+<meta name="description" content="Freqtrade Market Lab: rzeczywiste, publiczne notowania Binance obok oddzielnego symulatora handlu edukacyjnego.">
+<meta name="theme-color" content="#090d0c">
+<title>Freqtrade Market Lab — Live data + symulacja</title>
 <style>
   :root{
     --bg:#0d1117; --panel:#161b22; --panel2:#1c2330; --border:#30363d;
@@ -111,6 +113,82 @@
   .progress #tutProgressBar{height:100%;background:var(--green);width:0%;transition:width .3s}
   button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   @media(max-width:600px){main{padding:12px}.panel{padding:12px}nav{top:0;position:relative}header{position:relative}}
+
+  /* Design refresh: editorial market terminal, restrained motion, clear hierarchy */
+  :root{
+    --bg:#090d0c;--panel:#111715;--panel2:#18211d;--border:rgba(179,207,191,.13);
+    --text:#eff6f1;--muted:#91a198;--green:#8ee3a5;--red:#ff7770;--accent:#c5f36b;
+    --warn:#f0bd68;--purple:#c0a4ff;--canvas:#0d1310;
+    --ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1);
+  }
+  body.light{
+    --bg:#f3f5ef;--panel:#fffefa;--panel2:#f1f3ec;--border:rgba(31,49,39,.13);
+    --text:#17231c;--muted:#66756c;--green:#177a43;--red:#bd403b;--accent:#b2e94f;
+    --warn:#97620d;--purple:#7449b9;--canvas:#fafbf7;
+    background-color:var(--bg);
+  }
+  html{scroll-behavior:smooth}
+  body{min-height:100vh;background:radial-gradient(ellipse at 15% -10%,rgba(83,122,84,.18),transparent 34%),radial-gradient(ellipse at 100% 8%,rgba(157,194,93,.07),transparent 28%),var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5;letter-spacing:-.01em}
+  body.light{background:radial-gradient(ellipse at 12% -10%,rgba(112,158,80,.12),transparent 33%),var(--bg)}
+  header{min-height:72px;padding:12px clamp(16px,3vw,40px);gap:12px;background:rgba(10,15,13,.88);border-bottom:1px solid var(--border);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+  body.light header{background:rgba(255,254,250,.88)}
+  header .logo{display:flex;align-items:center;gap:7px;font-size:19px;letter-spacing:-.055em}
+  header .logo::before{content:"";width:12px;height:12px;border-radius:4px;background:var(--accent);box-shadow:0 0 20px rgba(197,243,107,.26);transform:rotate(-12deg);margin-right:3px}
+  header .logo span{color:var(--accent)}
+  header .logo::after{content:"MARKET LAB";align-self:flex-end;margin:0 0 2px 5px;color:var(--muted);font-size:9px;font-weight:700;letter-spacing:.15em}
+  header .badge{padding:5px 10px;border-radius:999px;font-size:10px;letter-spacing:.055em;text-transform:uppercase}
+  .badge-demo{background:rgba(197,243,107,.1);color:var(--accent);border-color:rgba(197,243,107,.24)}
+  .badge-off{background:rgba(255,119,112,.09);color:#ff9b94;border-color:rgba(255,119,112,.23)}
+  .badge-sim{background:rgba(103,216,137,.09);color:var(--green);border-color:rgba(103,216,137,.23)}
+  header .muted{font-variant-numeric:tabular-nums;font-size:12px}
+  nav#tabs{top:72px;z-index:19;padding:10px clamp(16px,3vw,40px);gap:5px;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;background:rgba(9,13,12,.9);border-bottom:1px solid var(--border);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+  nav#tabs::-webkit-scrollbar{display:none}
+  body.light nav#tabs{background:rgba(243,245,239,.92)}
+  nav#tabs button{flex:0 0 auto;padding:8px 12px;border-radius:10px;background:transparent;border-color:transparent;color:var(--muted);font-size:12px;font-weight:600;white-space:nowrap;transition:background-color 180ms var(--ease-out),color 180ms var(--ease-out),border-color 180ms var(--ease-out),transform 140ms var(--ease-out)}
+  nav#tabs button.active{background:var(--accent);border-color:var(--accent);color:#15200e;box-shadow:0 4px 16px rgba(197,243,107,.12)}
+  body.light nav#tabs button.active{color:#17240d}
+  @media(hover:hover) and (pointer:fine){nav#tabs button:not(.active):hover{background:var(--panel2);color:var(--text);border-color:var(--border)}}
+  nav#tabs button:active,.btn:active{transform:scale(.975)}
+  main{max-width:1440px;padding:28px clamp(16px,3vw,40px) 48px}
+  .banner{position:relative;isolation:isolate;overflow:hidden;padding:24px 28px;border-radius:20px;background:linear-gradient(112deg,rgba(34,48,39,.98),rgba(17,25,21,.96) 60%,rgba(22,33,27,.95));border:1px solid rgba(197,243,107,.2);color:#d7e6da;box-shadow:0 18px 55px rgba(0,0,0,.16);line-height:1.75}
+  .banner::after{content:"";position:absolute;z-index:-1;right:-30px;top:-100px;width:310px;height:310px;border-radius:50%;background:radial-gradient(circle,rgba(197,243,107,.14),rgba(197,243,107,0) 68%);pointer-events:none}
+  body.light .banner{background:linear-gradient(112deg,#e9f1dc,#f7f8f2 68%,#edf3e4);color:#435344;border-color:rgba(75,121,46,.18);box-shadow:0 15px 40px rgba(35,55,28,.07)}
+  .banner strong:first-child{display:block;margin-bottom:4px;color:var(--text);font-size:clamp(18px,2vw,24px);letter-spacing:-.035em;line-height:1.25}
+  .banner strong:last-child{color:var(--accent)}body.light .banner strong:last-child{color:#486c21}
+  .grid{gap:14px}.grid2,.grid3{gap:14px}
+  .card,.panel{border:1px solid var(--border);background:linear-gradient(145deg,rgba(22,31,26,.97),rgba(16,23,20,.98));box-shadow:0 8px 26px rgba(0,0,0,.09)}
+  body.light .card,body.light .panel{background:var(--panel);box-shadow:0 6px 24px rgba(42,61,39,.045)}
+  .panel{border-radius:17px;padding:clamp(16px,2vw,24px);margin-bottom:16px}
+  .card{border-radius:15px;padding:18px}
+  .card .label,.field label{font-size:10px;letter-spacing:.11em;font-weight:700;color:var(--muted)}
+  .card .value{font-variant-numeric:tabular-nums;letter-spacing:-.045em}
+  .card .sub{font-size:12px}
+  .panel h2{font-size:16px;letter-spacing:-.025em;margin-bottom:10px}
+  .panel h3{font-size:13px;letter-spacing:-.01em}
+  .panel p{font-size:13px;max-width:82ch}
+  .note{border-radius:12px;background:rgba(7,12,9,.42);border-color:var(--border);padding:13px 15px}
+  body.light .note{background:#f7f8f3}
+  .btn{border-radius:10px;padding:10px 15px;font-size:13px;transition:transform 140ms var(--ease-out),background-color 180ms var(--ease-out),border-color 180ms var(--ease-out),color 180ms var(--ease-out),box-shadow 180ms var(--ease-out)}
+  .btn-ghost{background:var(--panel2);border-color:var(--border)}
+  @media(hover:hover) and (pointer:fine){.btn:hover{box-shadow:0 5px 16px rgba(0,0,0,.16);filter:brightness(1.07)}}
+  .field input,.field select,.field textarea,#chatInput{border-radius:10px;border-color:var(--border);transition:border-color 160ms var(--ease-out),box-shadow 160ms var(--ease-out)}
+  .field input:focus,.field select:focus,.field textarea:focus,#chatInput:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(197,243,107,.13);outline:none}
+  table{font-size:13px}th{font-size:9px;letter-spacing:.1em;color:var(--muted)}th,td{padding:10px 12px;border-color:var(--border)}
+  tbody tr{transition:background-color 140ms ease}tbody tr:hover{background:rgba(197,243,107,.035)}
+  canvas{border-radius:12px;border-color:var(--border)}
+  .tick{border-radius:14px;border-color:var(--border);background:rgba(11,17,14,.68);transition:border-color 160ms var(--ease-out),background-color 160ms var(--ease-out),transform 160ms var(--ease-out)}
+  body.light .tick{background:var(--canvas)}
+  @media(hover:hover) and (pointer:fine){.tick:hover{transform:translateY(-2px);border-color:rgba(197,243,107,.4)}}
+  .tick.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+  .toast{border-radius:14px;border-color:rgba(197,243,107,.4);background:rgba(17,23,21,.96);backdrop-filter:blur(14px);box-shadow:0 14px 45px rgba(0,0,0,.3)}
+  footer{padding:32px 16px;font-size:11px;letter-spacing:.02em}
+  .console,.chat,pre.config{border-radius:12px}
+  .progress{border-radius:999px}
+  .guide-highlight{outline-color:var(--accent)!important;box-shadow:0 0 0 5px rgba(197,243,107,.14)!important}
+  @media(max-width:1040px){header{position:relative}nav#tabs{top:0}}
+  @media(max-width:760px){header{min-height:64px;gap:8px;padding:10px 14px}header .logo::after{display:none}header .badge{font-size:9px;padding:4px 7px}nav#tabs{padding-inline:12px}main{padding:18px 14px 36px}.banner{padding:19px;border-radius:16px}.banner::after{right:-150px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2,.grid3{grid-template-columns:1fr}}
+  @media(max-width:430px){header .badge-demo{display:none}.grid{grid-template-columns:1fr}.row>.field{min-width:calc(50% - 8px)}.row .field input,.row .field select{min-width:100%;width:100%}.btn{padding:9px 12px}.panel{padding:15px}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -659,6 +737,8 @@
 
 <div id="toast" class="toast hidden"></div>
 
+<!-- GSAP is progressive enhancement: the app remains fully usable if the CDN is blocked. -->
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" crossorigin="anonymous"></script>
 <script>
   // ================= STAN =================
   var START = 10000, FEE = 0.001, SLIP = 0.0005;
@@ -679,8 +759,21 @@
   setInterval(function(){ $('clock').textContent = new Date().toLocaleString(LANG==='en'?'en-GB':'pl-PL'); }, 1000);
 
   // ================= ZAKŁADKI =================
+  function animateTabSection(name,event){
+    if(!window.gsap||!event||event.detail===0||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var section=$('tab-'+name);if(!section)return;
+    window.gsap.killTweensOf(section);
+    window.gsap.fromTo(section,{autoAlpha:0,y:8},{autoAlpha:1,y:0,duration:.22,ease:'power3.out',clearProps:'opacity,transform,visibility'});
+  }
+  function initDesignMotion(){
+    if(!window.gsap||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var banner=document.querySelector('.banner'),cards=document.querySelectorAll('#tab-dashboard > .grid .card');
+    if(banner)window.gsap.fromTo(banner,{autoAlpha:0,y:10},{autoAlpha:1,y:0,duration:.42,ease:'power3.out',clearProps:'opacity,transform,visibility'});
+    if(cards.length)window.gsap.fromTo(cards,{autoAlpha:0,y:8},{autoAlpha:1,y:0,duration:.34,stagger:.045,ease:'power3.out',delay:.08,clearProps:'opacity,transform,visibility'});
+  }
+  window.addEventListener('load',initDesignMotion,{once:true});
   document.querySelectorAll('#tabs button').forEach(function(b){
-    b.addEventListener('click', function(){
+    b.addEventListener('click', function(event){
       document.querySelectorAll('#tabs button').forEach(function(x){ x.classList.remove('active'); });
       b.classList.add('active');
       ['dashboard','trade','backtest','strategie','rynek','dane','wykresy','hyperopt','logi','tutorial','scenariusze','grid','biblioteka','ustawienia','pomoc'].forEach(function(t){
@@ -689,6 +782,7 @@
       if(b.dataset.tab==='dashboard'){ drawEquity(); renderDash(); }
       if(b.dataset.tab==='wykresy'){ drawCandles(); renderIndicators(); drawDD(); renderMonthly(); }
       if(b.dataset.tab==='dane'){ loadLiveMarket(); loadLiveCandles(); }
+      animateTabSection(b.dataset.tab,event);
     });
   });
 
@@ -1449,7 +1543,7 @@
     en:{dashboard:'📊 Dashboard',trade:'🕹️ Trading',backtest:'🧪 Backtest',strategie:'🎯 Strategies',rynek:'🌍 Snapshot',dane:'📡 Live data',wykresy:'📈 Charts',hyperopt:'🤖 Hyperopt/AI',logi:'📋 Logs/Telegram',tutorial:'🧭 Guide',scenariusze:'🎬 Scenarios',grid:'🤖 Grid/DCA',biblioteka:'📚 Library',ustawienia:'⚙️ Settings',pomoc:'❓ Help',theme:'☀️ Light mode',lang:'🇵🇱 PL'}
   };
   var EN_TEXT={
-    '📡 Rzeczywiste dane rynku — Binance Spot':'📡 Real market data — Binance Spot','Ta zakładka pobiera publiczne dane rynkowe bezpośrednio z API Binance. Nie wymaga klucza API i nie składa zleceń. Dane live są oddzielone od symulatora — nie wpływają na wirtualne pozycje, saldo, Grid/DCA ani backtest.':'This tab fetches public market data directly from the Binance API. No API key is needed and no orders are placed. Live data is separate from the simulator and does not affect virtual positions, balance, Grid/DCA or backtests.','Źródło:':'Source:','Binance Spot Public REST API · pary USDT · odświeżanie tabeli co 15 s tylko gdy ta zakładka jest otwarta. Dane mogą mieć opóźnienie, limity lub być niedostępne przez CORS/sieć.':'Binance Spot Public REST API · USDT pairs · table refreshes every 15 seconds while this tab is open. Data may be delayed, rate-limited or unavailable due to CORS/network restrictions.','● Nie pobrano danych':'● No data loaded','Ostatnia aktualizacja: —':'Last update: —','↻ Odśwież teraz':'↻ Refresh now','Notowania spot — dane z giełdy':'Spot prices — exchange data','Ostatnia cena':'Last price','Zmiana 24 h':'24h change','Wolumen quote':'Quote volume','Otwórz zakładkę lub kliknij „Odśwież teraz”, aby pobrać dane.':'Open this tab or click “Refresh now” to load data.','Jeśli API jest niedostępne, pokażemy błąd — nie podstawiamy danych symulowanych.':'If the API is unavailable, an error is shown — simulated data is never substituted.','Świece z giełdy (OHLCV)':'Exchange candles (OHLCV)','Para Binance':'Binance pair','15 minut':'15 minutes','1 godzina':'1 hour','4 godziny':'4 hours','1 dzień':'1 day','Pobierz świece':'Load candles','Brak danych świec.':'No candle data.','Interaktywne demo edukacyjne MAX — nie prawdziwy handel.':'Interactive educational demo MAX — not real trading.','Demo edukacyjne — nie składa prawdziwych zleceń.':'Educational demo — no real orders are placed.','Handel, pozycje, Grid/DCA i Backtest są symulowane.':'Trading, positions, Grid/DCA and backtests are simulated.','Rzeczywiste notowania Binance znajdziesz osobno w zakładce „Dane live”; nie wpływają na symulator.':'Real Binance quotes are shown separately in the “Live data” tab and do not affect the simulator.','Połączenie read-only, bez kluczy API.':'Read-only connection; no API keys.','Snapshot':'Snapshot','Backend: niepodłączony':'Backend: disconnected','● Symulacja: ON':'● Simulation: ON','☀️ Tryb jasny':'☀️ Light mode',
+    '📡 Rzeczywiste dane rynku — Binance Spot':'📡 Real market data — Binance Spot','Ta zakładka pobiera publiczne dane rynkowe bezpośrednio z API Binance. Nie wymaga klucza API i nie składa zleceń. Dane live są oddzielone od symulatora — nie wpływają na wirtualne pozycje, saldo, Grid/DCA ani backtest.':'This tab fetches public market data directly from the Binance API. No API key is needed and no orders are placed. Live data is separate from the simulator and does not affect virtual positions, balance, Grid/DCA or backtests.','Źródło:':'Source:','Binance Spot Public REST API · pary USDT · odświeżanie tabeli co 15 s tylko gdy ta zakładka jest otwarta. Dane mogą mieć opóźnienie, limity lub być niedostępne przez CORS/sieć.':'Binance Spot Public REST API · USDT pairs · table refreshes every 15 seconds while this tab is open. Data may be delayed, rate-limited or unavailable due to CORS/network restrictions.','● Nie pobrano danych':'● No data loaded','Ostatnia aktualizacja: —':'Last update: —','↻ Odśwież teraz':'↻ Refresh now','Notowania spot — dane z giełdy':'Spot prices — exchange data','Ostatnia cena':'Last price','Zmiana 24 h':'24h change','Wolumen quote':'Quote volume','Otwórz zakładkę lub kliknij „Odśwież teraz”, aby pobrać dane.':'Open this tab or click “Refresh now” to load data.','Jeśli API jest niedostępne, pokażemy błąd — nie podstawiamy danych symulowanych.':'If the API is unavailable, an error is shown — simulated data is never substituted.','Świece z giełdy (OHLCV)':'Exchange candles (OHLCV)','Para Binance':'Binance pair','15 minut':'15 minutes','1 godzina':'1 hour','4 godziny':'4 hours','1 dzień':'1 day','Pobierz świece':'Load candles','Brak danych świec.':'No candle data.','Interaktywne demo edukacyjne MAX — nie prawdziwy handel.':'Interactive educational demo MAX — not real trading.','Demo edukacyjne — nie składa prawdziwych zleceń.':'Educational demo — no real orders are placed.','Handel, pozycje, Grid/DCA i Backtest są symulowane.':'Trading, positions, Grid/DCA and backtests are simulated.','Handel, pozycje, Grid/DCA i Backtest są symulowane. Rzeczywiste notowania Binance znajdziesz osobno w zakładce „Dane live”; nie wpływają na symulator. Połączenie read-only, bez kluczy API.':'Trading, positions, Grid/DCA and backtests are simulated. Real Binance quotes are in the separate “Live data” tab and do not affect the simulator. Read-only connection; no API keys.','Rzeczywiste notowania Binance znajdziesz osobno w zakładce „Dane live”; nie wpływają na symulator.':'Real Binance quotes are shown separately in the “Live data” tab and do not affect the simulator.','Połączenie read-only, bez kluczy API.':'Read-only connection; no API keys.','Backend: niepodłączony':'Backend: disconnected','● Symulacja: ON':'● Simulation: ON','☀️ Tryb jasny':'☀️ Light mode',
     'Kapitał':'Capital','Cena bazowa:':'Base price:','Zatrzymany':'Stopped','▶ Działa':'▶ Running','⏹ Zatrzymany':'⏹ Stopped',
     'Poziomy siatki':'Grid levels','Zakres ±%':'Range ±%','Stake / poziom (USDT)':'Stake / level (USDT)',
     'Para':'Pair','Kwota / zakup (USDT)':'Amount / purchase (USDT)','Częstotliwość':'Frequency','Liczba zakupów':'Number of purchases',
