@@ -2,6 +2,8 @@
 
 Statyczny panel edukacyjny na GitHub Pages. **Nie uruchamia bota i nie składa zleceń.** Zakładka **Dane live** pobiera publiczne, tylko do odczytu notowania spot z Binance; pozostałe elementy handlu i backtestu są osobną symulacją.
 
+Interfejs otrzymał nowy styl Market Lab (ciemny grafit + limonkowy akcent, układ responsywny, dopracowane stany focus/hover/press). GSAP odpowiada progresywnie za krótkie wejście i przejścia między zakładkami; przy `prefers-reduced-motion` albo niedostępności CDN animacje są pomijane, a funkcje pozostają dostępne.
+
 ## Zakładki (15)
 
 | Zakładka | Zawartość |
