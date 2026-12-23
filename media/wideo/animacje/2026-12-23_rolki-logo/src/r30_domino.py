@@ -2,7 +2,7 @@
 from silnik import *
 from numba import njit
 
-SEK = 7.5
+SEK = 7.0
 SS = 2
 k, x, y = polozenie()
 kol, kr = logo('reksio_logo_czyste_ciemne-tlo', k * SS, x * SS, y * SS, 1, W * SS, H * SS)
@@ -24,16 +24,16 @@ for j in range(7):
     LIC[j] = 1 - .93 * m.astype('float32') / 255
 
 # ---- pole kostek
-PX, PY, SZ, DL, GR = 30., 26., 26.5, 52., 7.
-KX = np.arange(-7, 43) * PX + 15
-KY = np.arange(-34, 79) * PY
+PX, PY, SZ, DL, GR = 30., 26., 28.4, 52., 7.
+KX = np.arange(-14, 50) * PX + 15
+KY = np.arange(-48, 79) * PY
 GX, GY = [a.ravel() for a in np.meshgrid(KX, KY)]
 N = len(GX)
 PSF = math.pi / 2 - math.asin(GR / PY)             # końcowe pochylenie: kostka leży na następnej
 KTO = r.integers(0, 7, N).astype('int32')
 JAS = (1 + r.normal(0, .035, N)).astype('float32')
 SKR = r.normal(0, .012, N)                         # kostki nie stoją idealnie równo
-CZAS = -.55 + (GY - GY.min()) / PY * .0335 + .00050 * np.abs(GX - 540) + r.normal(0, .004, N)
+CZAS = -.95 + (GY - GY.min()) / PY * .0300 + .00055 * np.abs(GX - 540) + r.normal(0, .004, N)
 
 
 def pochyl(t, czas=CZAS):
@@ -121,7 +121,7 @@ def rysuj(ob, zb, X, Y, Z, A, rodz, sw, jas, kto, przed, tex, lic, kos, pul, lx,
                     Y_ = q0 * A[n, a, 3] + q1 * A[n, b, 3] + q2 * A[n, c, 3]
                     s = q0 * A[n, a, 4] + q1 * A[n, b, 4] + q2 * A[n, c, 4]
                     r2 = ((X_ - lx) ** 2 + (Y_ - ly) ** 2) / (820. * 820.)
-                    pl = pul + (1 - pul) * (.05 + 1.05 * math.exp(-r2))
+                    pl = pul + (1 - pul) * (.10 + 1.20 * math.exp(-r2))
                     pl *= math.exp(-max(1 / iz - 900., 0) * mgla)
                     g = sw[n] * jas[n] * pl
                     if rd == 0:
@@ -129,7 +129,7 @@ def rysuj(ob, zb, X, Y, Z, A, rodz, sw, jas, kto, przed, tex, lic, kos, pul, lx,
                         v = q0 * A[n, a, 1] + q1 * A[n, b, 1] + q2 * A[n, c, 1]
                         ui, vi = min(max(int(u), 0), tw - 1), min(max(int(v), 0), th - 1)
                         # cień kostki leżącej wyżej i jaśniejsza krawędź
-                        o = 1 - .62 * przed[n] * math.exp(-max(s - .50, 0) / .075)
+                        o = 1 - .46 * przed[n] * math.exp(-max(s - .50, 0) / .075)
                         e = .030 * max(0., (s - .955) / .045) * sw[n] * pl
                         for c_ in range(3):
                             ob[j, i, c_] = tex[vi, ui, c_] * g * o + e
@@ -178,7 +178,7 @@ def scena(ps, K, tex, uv, pul, lx, ly, mgla=.00055):
         if rd == 0:
             n, sw = B, .16 + .84 * np.clip(B @ L1, 0, 1) / ref
         elif rd == 1:
-            n, sw = -B, .10 + .62 * np.clip(-B @ L2, 0, 1)
+            n, sw = -B, .16 + .92 * np.clip(-B @ L2, 0, 1)
         elif rd == 2:
             n, sw = U, .10 + .95 * np.clip(U @ L1, 0, 1)
         else:
@@ -208,14 +208,14 @@ KUR = np.c_[r.uniform(0, W, 90), r.uniform(0, H, 90), r.normal(0, 12, 90), r.uni
 
 
 def klatka(t, i):
-    q = plynnie(.25, 4.15, t)
-    el_ = math.radians(31 + (89.99 - 31) * q)
-    d = 860 + (2600 - 860) * q
-    f = (1500 + (2600 - 1500) * q) * (1 + .030 * plynnie(4.0, 7.6, t))
-    cel = (540 + 150 * math.sin(math.pi * q) * (1 - q), 1010 - 50 * q - 0 * t, 14)
-    K = kamera3(cel, el_, d, f, 260 * (1 - q) * math.cos(.5 * t))
+    q = plynnie(.15, 3.9, t)
+    el_ = math.radians(43 + (89.99 - 43) * q)
+    d = 1250 + (2600 - 1250) * q
+    f = (1900 + (2600 - 1900) * q) * (1 + .030 * plynnie(4.0, 7.6, t))
+    cel = (540, 960, 14)
+    K = kamera3(cel, el_, d, f, 0.)
     pul = float(plynnie(3.0, 4.4, t))
-    ob = scena(pochyl(t), K, TEX, UV, pul, 540, 850 - 250 * (1 - q), .00050 * (1 - q))
+    ob = scena(pochyl(t), K, TEX, UV, pul, 540, 850 + 60 * (1 - q), .00024 * (1 - q))
     # przelot światła po gotowym obrazie
     if t > 4.5:
         yy, xx = np.mgrid[0:H, 0:W].astype('float32')
@@ -225,7 +225,7 @@ def klatka(t, i):
     punkty(b, (KUR[:, 0] + KUR[:, 2] * t) % W, (KUR[:, 1] + KUR[:, 3] * t) % H, (.045 + .035 * np.sin(1.4 * t + KUR[:, 5]))[:, None] * np.array([1., .93, .82]), KUR[:, 4])
     ob = ob + b + .08 * rozmyj(np.clip(ob - .55, 0, 4), 14)
     ob = ob * winieta(.42)
-    trz = 5 * math.exp(-max(t - 3.75, 0) / .15) * (t > 3.75) if t < 4.4 else 0
+    trz = 5 * math.exp(-max(t - 3.42, 0) / .15) if 3.42 < t < 4.2 else 0
     if trz > .2:
         ob = kamera(ob, 1.006, trz * math.sin(70 * t), trz * math.cos(61 * t))
     return ton(ob, 1.35, i)
@@ -246,4 +246,4 @@ def samo(t, i):
 
 if __name__ == '__main__':
     print(N, 'kostek')
-    start('30-domino', klatka, SEK, 6.8, samo, 'domino')
+    start('30-domino', klatka, SEK, 6.5, samo, 'domino')
