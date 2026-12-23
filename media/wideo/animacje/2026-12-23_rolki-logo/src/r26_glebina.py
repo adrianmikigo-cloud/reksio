@@ -97,7 +97,7 @@ def meduza(ob, mx, my, s, t, f, czer):
         for h_ in range(25):
             cv2.line(L, tuple(int(z) for z in pk[h_]), tuple(int(z) for z in pk[h_ + 1]), int(150 * (1 - q[h_]) + 12), 2 if s > .6 else 1, cv2.LINE_AA, 4)
     ob_ += L.astype('float32') / 255 * .42
-    gl = np.clip(1 - np.hypot((X - mx) / (300 * s), np.where(Y < my, (Y - my) / (145 * s), (Y - my) / (330 * s))), 0, 1) ** 2.2 * .075
+    gl = np.clip(1 - np.hypot((X - mx) / (300 * s), np.where(Y < my, (Y - my) / (145 * s), (Y - my) / (330 * s))), 0, 1) ** 2.6 * (.034 if czer else .06)
     ob[b0:b1, a0:a1] += (rozmyj(ob_, .9 / max(s, .4)) * (.75 + .25 * p) + gl)[..., None] * c * .85
 
 
