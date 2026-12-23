@@ -167,7 +167,7 @@ def winieta(moc=.5):
 
 
 # ---------------------------------------------------------------- iskry (tor lotu liczony wprost ze wzoru)
-from numba import njit
+from numba import njit  # noqa: E402
 
 
 @njit(fastmath=True, cache=True)
@@ -272,3 +272,42 @@ def film(nazwa, klatka, sek, okladka, crf=19):
     subprocess.run([ff, '-y', '-loglevel', 'error', '-i', str(plik), '-vf', 'scale=540:960:flags=lanczos', '-c:v', 'libx264', '-preset', 'slow', '-crf', '25', '-profile:v', 'main', *kol,
                     str(OUT / 'podglad' / f'reksio_rolka-{nazwa}_v1.mp4')], check=True)
     print(nazwa, n, 'klatek', round(plik.stat().st_size / 1e6, 1), 'MB')
+
+
+# ---------------------------------------------------------------- dodatki do rolek 11-20
+def napis(ktory, szer, cx, gora):
+    """Napis z napisy.json (Kaushan Script i Anton, SIL OFL 1.1, zamienione na ścieżki): krycie, prostokąt."""
+    import json
+    n = json.loads((TU / 'napisy.json').read_text())[ktory]
+    a, b, c, d = n['ramka']
+    s = szer / (c - a)
+    return maska(n['d'], s, cx - s * (a + c) / 2, gora - s * b), (cx - szer / 2, gora, cx + szer / 2, gora + s * (d - b))
+
+
+@njit(fastmath=True, cache=True)
+def punkty(buf, X, Y, C, R):
+    """Miękkie świecące punkty o promieniu R."""
+    h, w = buf.shape[:2]
+    for a in range(X.shape[0]):
+        x, y, rr = X[a], Y[a], R[a]
+        if C[a, 0] + C[a, 1] + C[a, 2] < 1e-4:
+            continue
+        z = 2.6 * rr + 1
+        for j in range(max(0, int(y - z)), min(h - 1, int(y + z) + 1) + 1):
+            for i in range(max(0, int(x - z)), min(w - 1, int(x + z) + 1) + 1):
+                k = math.exp(-((i - x) ** 2 + (j - y) ** 2) / (rr * rr))
+                if k > .002:
+                    for c in range(3):
+                        buf[j, i, c] += k * C[a, c]
+
+
+def obrys(m, odstep):
+    """Punkty wzdłuż najdłuższego zewnętrznego konturu maski, co odstep px, od najwyższego punktu."""
+    cc, _ = cv2.findContours((m > .5).astype('uint8'), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    c = max(cc, key=len)[:, 0, :].astype('float64')
+    c = np.roll(c, -int(c[:, 1].argmin()), 0)
+    s = np.r_[0, np.cumsum(np.hypot(*np.diff(np.r_[c, c[:1]], axis=0).T))]
+    n = max(3, int(round(s[-1] / odstep)))
+    u = np.arange(n) / n * s[-1]
+    z = np.r_[c, c[:1]]
+    return np.interp(u, s, z[:, 0]), np.interp(u, s, z[:, 1])
