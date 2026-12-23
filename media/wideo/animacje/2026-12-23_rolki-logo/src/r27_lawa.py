@@ -65,7 +65,7 @@ zr[:, -3:][s4[:, -3:] > .45] = .10
 T = cv2.resize(czas_doplywu(v, zr).astype('float32'), (W, H), interpolation=cv2.INTER_CUBIC)
 zn = ZN > .5
 q0, q1 = np.percentile(T[zn], 1), np.percentile(T[zn], 99.6)
-T = np.where(T < q0, -.45 + T * 1.55 / q0, 1.10 + (T - q0) * (4.20 - 1.10) / (q1 - q0)).astype('float32')
+T = np.where(T < q0, -1.0 + T * 2.10 / q0, 1.10 + (T - q0) * (4.20 - 1.10) / (q1 - q0)).astype('float32')
 T += .05 * (szum(8, W, H, 22, 3) - .5)
 
 # ---- płynąca faktura lawy: dwa szumy przesuwane i mieszane
@@ -123,6 +123,7 @@ def klatka(t, i):
     ob = baz * .50
     # szczeliny
     hs = SZC * jest * (.42 + .55 * F + .55 * swiez)
+    hs = np.maximum(hs, SZC * (.24 + .34 * F) * (1 - .3 * jest))         # szczeliny żarzą się od pierwszej klatki
     L = zar(hs)
     # znak wyżłobiony w skale; widać go dopiero, gdy lawa dochodzi
     ob = ob * (1 - .75 * (CIENB * prog(-.25, .2, w))[..., None])
