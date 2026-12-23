@@ -89,7 +89,7 @@ Workflow mediów doprecyzowują skille: `reksio-relacje-zdjeciowe` (zdjęcia),
     │   ├── logo/             # koncepty/ + zatwierdzone/ + eksporty/
     │   ├── plakaty/
     │   ├── social/           # posty/, karuzele/, stories/
-    │   ├── tla-i-tekstury/
+    │   ├── tla-i-tekstury/   # tła bez logo + ruchome/ (pętle MP4), galeria index.html
     │   └── szablony/         # źródła szablonów (HTML/SVG), nie same eksporty
     ├── audio/                # AUDIO — tylko legalne źródła
     │   ├── voiceover/        # lektoring PL (w tym eksporty TTS z planu z licencją)
