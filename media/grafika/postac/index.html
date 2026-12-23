@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Proste postacie wektorowe – bokser z przodu i z profilu. Pliki SVG i PNG na przezroczystym tle.">
+<title>Postacie wektorowe – bokser</title>
+<style>
+:root{color-scheme:light;--bg:#f4f3f0;--panel:#ffffff;--ink:#17191c;--muted:#5c6066;--accent:#DA2E2E;--line:#ddd9d2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(1000px,calc(100% - 32px));margin:auto;padding:40px 0 48px}
+header{margin-bottom:26px}h1{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.05;margin:0 0 10px}
+.intro{max-width:68ch;color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.preview{background:#e9e6e1;padding:18px;display:grid;place-items:center}
+.preview img{display:block;width:100%;max-width:420px;height:auto}
+.info{padding:14px 16px 16px}.info h2{font-size:1.05rem;margin:0 0 4px}.info p{font-size:.9rem;color:var(--muted);margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.actions a{font-size:.85rem;font-weight:700;text-decoration:none;color:var(--ink);border:1px solid #c9c4bb;border-radius:8px;padding:8px 13px}
+.actions a:first-child{background:var(--accent);border-color:var(--accent);color:#fff}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+</style></head><body><main>
+<header><h1>Postacie wektorowe</h1>
+<p class="intro">Prosty bokser w barwach klubu, narysowany ręcznie jako czysty wektor (SVG, bez bitmap i tekstu).
+Podglądy na jasnym tle; pliki SVG i PNG mają tło przezroczyste.</p></header>
+<section class="grid">
+<article class="card">
+  <div class="preview"><img src="robot-bok-podglad.jpg" alt="Robot z profilu – podgląd na jasnym tle"></div>
+  <div class="info"><h2>Robot – profil</h2><p>Ta sama twarz z boku: hełm, czerwone oko, dysk uszny, kołnierz.</p>
+  <div class="actions"><a href="robot-bok.svg" download>SVG</a><a href="robot-bok.png" download>PNG (przezroczyste)</a></div></div>
+</article>
+<article class="card">
+  <div class="preview"><img src="robot-baza-kolor-podglad.jpg" alt="Robot – baza kolor w barwach klubu, podgląd na jasnym tle"></div>
+  <div class="info"><h2>Robot – baza kolor</h2><p>Twarz bez tła, przebarwiona na czerwień i czerń klubu. Baza do dalszych modyfikacji.</p>
+  <div class="actions"><a href="robot-baza-kolor.svg" download>SVG</a><a href="robot-baza-kolor.png" download>PNG (przezroczyste)</a></div></div>
+</article>
+<article class="card">
+  <div class="preview"><img src="robot-baza-mono-podglad.jpg" alt="Robot – baza jeden kolor, podgląd na jasnym tle"></div>
+  <div class="info"><h2>Robot – baza jeden kolor</h2><p>Jedna czerń, białe płaty jako wycięcia – do druku jednym kolorem.</p>
+  <div class="actions"><a href="robot-baza-mono.svg" download>SVG</a><a href="robot-baza-mono.png" download>PNG (przezroczyste)</a></div></div>
+</article>
+<article class="card">
+  <div class="preview"><img src="assassin-podglad.jpg" alt="Asasyn z profilu – podgląd na jasnym tle"></div>
+  <div class="info"><h2>Asasyn – profil</h2><p>Kaptur, peleryna, łuk na plecach i sztylet. Oryginalna interpretacja wektorowa.</p>
+  <div class="actions"><a href="assassin.svg" download>SVG</a><a href="assassin.png" download>PNG (przezroczyste)</a></div></div>
+</article>
+<article class="card">
+  <div class="preview"><img src="bokser-bok-podglad.jpg" alt="Bokser z profilu – podgląd na jasnym tle"></div>
+  <div class="info"><h2>Z profilu</h2><p>Przednia ręka w jabie, tylna w gardzie pod brodą.</p>
+  <div class="actions"><a href="bokser-bok.svg" download>SVG</a><a href="bokser-bok.png" download>PNG (przezroczyste)</a></div></div>
+</article>
+<article class="card">
+  <div class="preview"><img src="bokser-prosty-podglad.jpg" alt="Bokser z przodu – podgląd na jasnym tle"></div>
+  <div class="info"><h2>Z przodu</h2><p>Ręce w gardzie, obie rękawice przy twarzy.</p>
+  <div class="actions"><a href="bokser-prosty.svg" download>SVG</a><a href="bokser-prosty.png" download>PNG (przezroczyste)</a></div></div>
+</article>
+<article class="card">
+  <div class="preview"><img src="bokser-zaawansowany-podglad.jpg" alt="Zaawansowany bokser z profilu – podgląd na jasnym tle"></div>
+  <div class="info"><h2>Zaawansowany – profil</h2><p>Gradienty, mięśnie, ochraniacz zębów, koronki rękawic, pot i linie ruchu.</p>
+  <div class="actions"><a href="bokser-zaawansowany.svg" download>SVG</a><a href="bokser-zaawansowany.png" download>PNG (przezroczyste)</a></div></div>
+</article>
+</section>
+</main></body></html>
