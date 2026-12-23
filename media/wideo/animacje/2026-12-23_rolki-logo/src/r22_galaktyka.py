@@ -94,7 +94,7 @@ def klatka(t, i):
     a = t - 3.15
     if a > -.3:
         e = gasnie(t, 2.95, .55, .35)
-        ob += (np.exp(-(np.hypot(xx - 540, yy - 800) / 620) ** 2) * .16 * e)[..., None] * np.array([1., .72, .66], 'float32')
+        ob += (np.exp(-(np.hypot(xx - 540, yy - 800) / 620) ** 2) * .055 * e)[..., None] * np.array([1., .42, .36], 'float32')
     for t0, kx, ky, vx, vy in KOM:                 # spadająca gwiazda
         q = t - t0
         if 0 < q < .8:

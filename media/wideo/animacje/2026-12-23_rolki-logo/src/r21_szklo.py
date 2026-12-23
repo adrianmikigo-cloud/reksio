@@ -28,7 +28,7 @@ WARSTWA = np.dstack([TAF * kr, kr]).astype('float32')            # premultiplied
 # ---- podział na odłamki: gęsto przy środku uderzenia, rzadziej na brzegu
 C0 = np.array([540., 700.])
 pk = []
-for ile, r0, r1 in ((26, 20, 130), (44, 110, 270), (62, 240, 440), (54, 400, 640)):
+for ile, r0, r1 in ((26, 20, 130), (44, 110, 270), (66, 240, 440), (70, 400, 640), (40, 640, 900)):
     a = r.uniform(0, 2 * math.pi, ile)
     q = r.uniform(r0, r1, ile)
     pk.append(np.c_[C0[0] + np.cos(a) * q, C0[1] + np.sin(a) * q])
@@ -37,6 +37,7 @@ pk = pk[(pk[:, 0] > 40) & (pk[:, 0] < 1040)]
 bal = np.array([[-3000, -3000], [4000, -3000], [-3000, 5000], [4000, 5000]])
 vor = Voronoi(np.r_[pk, bal])
 OD = []
+BLISKO = (cv2.dilate(kr[..., 0], cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (61, 61))) > .5).astype('float32')
 RYSY = np.zeros((H, W), 'uint8')
 for i in range(len(pk)):
     reg = vor.regions[vor.point_region[i]]
@@ -59,7 +60,8 @@ for i in range(len(pk)):
         continue
     kra = np.clip(1 - np.abs(odl(m) - 1.6) / 2.0, 0, 1) * m
     # przezroczysta część odłamka: cienkie szkło widoczne głównie na krawędzi
-    pusty = m * (1 - frag[..., 3])
+    pusty = m * (1 - frag[..., 3]) * BLISKO[y0:y1, x0:x1]          # daleko od znaku szkło się urywa
+    kra = kra * np.maximum(BLISKO[y0:y1, x0:x1], .0)
     cv2.polylines(RYSY, [np.round(P * 16).astype('int32')], True, 255, 2, cv2.LINE_AA, 4)
     d = c - C0
     dl = np.hypot(*d) + 1
@@ -102,7 +104,7 @@ def klatka(t, i):
         dod = np.zeros((H, W, 3), 'float32')
         lista = []
         for o in OD:
-            v = (t - o['op'] * .75 - .25) / (T_SKL - .25 - .34)
+            v = (t - o['op'] * .75 - .25) / (T_SKL - .25 - .50)
             u = 1 - min(max(v, 0), 1) ** 2.6                       # 1 = rozrzucone, 0 = na miejscu
             dryf = .10 * (t + .4)
             D = o['D'] * (u * (1 + dryf * u))
