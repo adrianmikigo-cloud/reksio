@@ -1,0 +1,274 @@
+"""Wspólny silnik rolek z logo REKSIO Fight Team: kształty z wektora, światło, kamera, zapis MP4.
+
+Uruchomienie:  pip install pillow numpy opencv-python-headless numba resvg-py imageio-ffmpeg
+               python r01_neon.py                 -> ../reksio_rolka-01-neon_v1.mp4 + okładka + podgląd
+               python r01_neon.py 0.5 1.2 3       -> arkusz wybranych sekund w /tmp/ark/
+Obliczenia idą w świetle liniowym (0 = czerń, 1 i więcej = bardzo jasno), na końcu mapowanie tonów.
+"""
+import io
+import math
+import multiprocessing as mp
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+import cv2
+import numpy as np
+import resvg_py
+from PIL import Image
+
+cv2.setNumThreads(1)
+W, H, FPS = 1080, 1920, 30
+TU = Path(__file__).resolve().parent
+OUT = TU.parent
+GRAFIKA = TU.parents[3] / 'grafika'
+SVG = GRAFIKA / 'logo' / 'eksporty' / 'wektor' / 'svg'
+TLA = GRAFIKA / 'tla-i-tekstury'
+CZYSTE = (SVG / 'reksio_logo_czyste_ciemne-tlo.svg').read_text()
+PELNE = (SVG / 'reksio_logo_primary_ciemne-tlo.svg').read_text()
+KZ, CY = .80, 850                      # skala logo i wysokość środka: strefa wolna od przycisków FB/IG
+
+
+# ---------------------------------------------------------------- kształty z wektora
+def polozenie(k=KZ, cy=CY, cx=W / 2):
+    return k, cx - 590 * k, cy - 523 * k
+
+
+def render(svg, w):
+    return np.asarray(Image.open(io.BytesIO(bytes(resvg_py.svg_to_bytes(svg_string=svg, width=w)))).convert('RGBA'))
+
+
+def sciezka(id_, svg=CZYSTE):
+    return re.search(rf'<path id="{id_}"[^>]* d="([^"]+)"', svg)[1]
+
+
+def maska(d, k, x, y, ss=1, w=W, h=H, styl=''):
+    """Krycie kształtu 0..1; d to dane ścieżki, ss to nadpróbkowanie."""
+    s = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}"><g {styl} transform="translate({x:.3f} {y:.3f}) scale({k:.6f})">'
+         f'<path d="{d}"/></g></svg>')
+    return render(s, w * ss)[..., 3].astype('float32') / 255
+
+
+def logo(plik, k, x, y, ss=1, w=W, h=H, eksp=1.35):
+    """Gotowe logo jako światło (premultiplied) i krycie. Odwraca krzywą z ton(), więc po zapisie kolory są wierne."""
+    t = (SVG / f'{plik}.svg').read_text()
+    s = re.search(r'<svg[^>]*>(.*)</svg>', t, re.S)[1]
+    a = render(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}"><g transform="translate({x:.3f} {y:.3f}) scale({k:.6f})">{s}</g></svg>', w * ss)
+    kr = a[..., 3:].astype('float32') / 255
+    return -np.log(1 - .97 * lin(a[..., :3].astype('float32') / 255)) / eksp * kr, kr
+
+
+def odl(m):
+    """Odległość ze znakiem od krawędzi: dodatnia w środku kształtu."""
+    b = (m > .5).astype('uint8')
+    return cv2.distanceTransform(b, cv2.DIST_L2, cv2.DIST_MASK_PRECISE) - cv2.distanceTransform(1 - b, cv2.DIST_L2, cv2.DIST_MASK_PRECISE)
+
+
+def czesci(m, os_=0):
+    """Rozłączne części kształtu, od lewej do prawej (os_=0) lub od góry (os_=1)."""
+    n, lab, st, _ = cv2.connectedComponentsWithStats((m > .5).astype('uint8'))
+    nr = [i for i in range(1, n) if st[i, 4] > 60]
+    nr.sort(key=lambda i: st[i, os_])
+    return lab, nr
+
+
+# ---------------------------------------------------------------- światło i kolor
+def lin(a):
+    return cv2.pow(np.clip(a, 0, 1).astype('float32'), 2.2)
+
+
+def tlo(plik, w=W, h=H):
+    im = Image.open(TLA / plik).convert('RGB')
+    s = max(w / im.width, h / im.height)
+    im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
+    a, b = (im.width - w) // 2, (im.height - h) // 2
+    return lin(np.asarray(im.crop((a, b, a + w, b + h))).astype('float32') / 255)
+
+
+def rozmyj(a, s):
+    """Rozmycie Gaussa; duże promienie liczone w pomniejszeniu."""
+    f = 16 if s > 90 else 8 if s > 34 else 4 if s > 10 else 2 if s > 4 else 1
+    if f == 1:
+        return cv2.GaussianBlur(a, (0, 0), s, borderType=cv2.BORDER_REPLICATE)
+    h, w = a.shape[:2]
+    m = cv2.resize(a, (w // f, h // f), interpolation=cv2.INTER_AREA)
+    m = cv2.GaussianBlur(m, (0, 0), s / f, borderType=cv2.BORDER_REPLICATE)
+    return cv2.resize(m, (w, h), interpolation=cv2.INTER_LINEAR)
+
+
+def prog(a, b, x):
+    t = np.clip((x - a) / (b - a), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+def wyjscie(t, a, b):
+    """Szybki start, miękkie lądowanie: 0..1 między sekundami a i b."""
+    u = min(max((t - a) / (b - a), 0), 1)
+    return 1 - (1 - u) ** 3
+
+
+def gasnie(t, t0, tau, narost=.03):
+    """Błysk: szybki narost i wykładnicze gaśnięcie."""
+    if t < t0:
+        return 0.
+    return min((t - t0) / narost, 1) * math.exp(-max(t - t0 - narost, 0) / tau)
+
+
+def szum(ziarno, w, h, skala, oktawy=4, seam=True):
+    """Kafelkowany szum chmurowy 0..1."""
+    r = np.random.default_rng(ziarno)
+    out = np.zeros((h, w), 'float32')
+    am = 1.
+    for o in range(oktawy):
+        nx, ny = max(2, round(w / skala * 2 ** o)), max(2, round(h / skala * 2 ** o))
+        a = r.random((ny, nx), dtype='float32')
+        a = np.pad(a, 3, mode='wrap')
+        fx, fy = w / nx, h / ny
+        M = np.array([[1 / fx, 0, 3 + .5 / fx - .5], [0, 1 / fy, 3 + .5 / fy - .5]], 'float32')
+        out += am * cv2.warpAffine(a, M, (w, h), flags=cv2.INTER_CUBIC | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
+        am *= .5
+    out -= out.min()
+    return out / out.max()
+
+
+def plyn(tex, dx, dy, w=W, h=H, skala=1.):
+    """Wycinek kafelkowanej tekstury przesunięty o dx, dy (płynący dym, chmury)."""
+    th, tw = tex.shape[:2]
+    dx, dy = dx % tw, dy % th
+    M = np.array([[1 / skala, 0, dx], [0, 1 / skala, dy]], 'float32')
+    big = np.pad(tex, ((0, h // 1 if th < 2 * h else h), (0, w)), mode='wrap') if tex.shape[0] < 2 * h else tex
+    return cv2.warpAffine(big, M, (w, h), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP)
+
+
+def kamera(a, zoom=1., dx=0., dy=0., obrot=0., cx=W / 2, cy=CY):
+    M = cv2.getRotationMatrix2D((cx, cy), obrot, zoom)
+    M[0, 2] += dx
+    M[1, 2] += dy
+    return cv2.warpAffine(a, M, (a.shape[1], a.shape[0]), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+
+
+_z = np.random.default_rng(77)
+ZIARNO = [_z.normal(0, 1, (H + 64, W + 64)).astype('float32') for _ in range(2)]
+
+
+def ton(a, eksp=1.25, i=0, ziarno=.8):
+    """Światło liniowe -> 8 bitów, z odrobiną ziarna, żeby ciemne przejścia nie miały pasów."""
+    v = cv2.pow(1 - cv2.exp(np.maximum(a, 0).astype('float32') * -eksp), 1 / 2.2) * 255
+    oy, ox = (i * 37) % 64, (i * 23) % 64
+    v += (ZIARNO[i % 2][oy:oy + H, ox:ox + W] * ziarno)[..., None]
+    return np.clip(v + .5, 0, 255).astype('uint8')
+
+
+def winieta(moc=.5):
+    y, x = np.mgrid[0:H, 0:W].astype('float32')
+    d = np.hypot((x - W / 2) / (W * .75), (y - CY) / (H * .66))
+    return (1 - moc * prog(.35, 1.15, d))[..., None].astype('float32')
+
+
+# ---------------------------------------------------------------- iskry (tor lotu liczony wprost ze wzoru)
+from numba import njit
+
+
+@njit(fastmath=True, cache=True)
+def iskry(buf, P, t, graw, opor, smuga, jasnosc):
+    """P: x, y, vx, vy, start, życie, rozmiar. Dodaje świecące smugi do buf."""
+    h, w = buf.shape[:2]
+    for i in range(P.shape[0]):
+        x0, y0, vx, vy, t0, zyc, roz = P[i]
+        wiek = t - t0
+        if wiek <= 0 or wiek >= zyc:
+            continue
+        u = 1 - wiek / zyc
+        e = jasnosc * roz * u ** 1.4
+        r, g, b = e * 1.6, e * (.12 + .85 * u * u), e * (.01 + .55 * u ** 5)
+        n = 14
+        for s in range(n):
+            a = wiek - smuga * s / n
+            if a <= 0:
+                break
+            q = (1 - math.exp(-opor * a)) / opor
+            x, y = x0 + vx * q, y0 + vy * q + .5 * graw * a * a
+            ix, iy = int(math.floor(x)), int(math.floor(y))
+            if ix < 0 or iy < 0 or ix >= w - 1 or iy >= h - 1:
+                continue
+            fx, fy = x - ix, y - iy
+            for dy in (0, 1):
+                for dx in (0, 1):
+                    k = (fx if dx else 1 - fx) * (fy if dy else 1 - fy) * (1 - .6 * s / n)
+                    buf[iy + dy, ix + dx, 0] += r * k
+                    buf[iy + dy, ix + dx, 1] += g * k
+                    buf[iy + dy, ix + dx, 2] += b * k
+    return buf
+
+
+# ---------------------------------------------------------------- czas dojścia wzdłuż konturu
+def tor(m, t0, t1, start=None, obie=False, min_dl=40):
+    """Kto biegnie po krawędzi: dla każdego piksela czas dojścia najbliższego punktu konturu.
+
+    Zwraca mapę czasu, mapę odległości od krawędzi i listę torów (t, x, y)."""
+    cc, _ = cv2.findContours((m > .5).astype('uint8'), cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE)
+    zero = np.full(m.shape, 255, 'uint8')
+    czas = np.full(m.shape, 1e3, 'float32')
+    tory = []
+    for c in cc:
+        c = c[:, 0, :]
+        if len(c) < min_dl:
+            continue
+        if start is not None:
+            c = np.roll(c, -int(np.argmin(np.hypot(c[:, 0] - start[0], c[:, 1] - start[1]))), 0)
+        u = np.arange(len(c)) / len(c)
+        if obie:
+            tt = t0 + (t1 - t0) * np.minimum(2 * u, 2 - 2 * u)
+            p = len(c) // 2
+            tory += [np.c_[tt[:p], c[:p]], np.c_[tt[p:], c[p:]][::-1]]
+        else:
+            tt = t0 + (t1 - t0) * u
+            tory.append(np.c_[tt, c])
+        zero[c[:, 1], c[:, 0]] = 0
+        czas[c[:, 1], c[:, 0]] = np.minimum(czas[c[:, 1], c[:, 0]], tt)
+    d, lab = cv2.distanceTransformWithLabels(zero, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
+    lut = np.full(lab.max() + 1, 1e3, 'float32')
+    lut[lab[zero == 0]] = czas[zero == 0]
+    return lut[lab], d, tory
+
+
+# ---------------------------------------------------------------- zapis
+_KL = None
+
+
+def _jedna(i):
+    return _KL(i / FPS, i)
+
+
+def film(nazwa, klatka, sek, okladka, crf=19):
+    """klatka(t, i) -> obraz uint8 RGB. Z argumentami w linii poleceń robi tylko arkusz próbny."""
+    global _KL
+    _KL = klatka
+    import imageio_ffmpeg
+    if len(sys.argv) > 1:
+        ts = [float(a) for a in sys.argv[1:]]
+        with mp.get_context('fork').Pool(2) as p:
+            kl = p.map(_jedna, [round(t * FPS) for t in ts])
+        k = 420 if len(ts) > 3 else 760
+        ark = np.concatenate([np.pad(cv2.resize(f, (k, round(k * H / W)), interpolation=cv2.INTER_AREA), ((0, 0), (0, 6), (0, 0)), constant_values=110) for f in kl], 1)
+        Path('/tmp/ark').mkdir(exist_ok=True)
+        Image.fromarray(ark).save(f'/tmp/ark/{nazwa}.png')
+        return
+    n = round(sek * FPS)
+    plik = OUT / f'reksio_rolka-{nazwa}_v1.mp4'
+    ff = imageio_ffmpeg.get_ffmpeg_exe()
+    wej = ['-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-']
+    kol = ['-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an']
+    x = subprocess.Popen([ff, '-y', '-loglevel', 'error', *wej, '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-preset', 'slow', '-crf', str(crf),
+                          '-maxrate', '9M', '-bufsize', '14M', '-profile:v', 'high', '-level', '4.2', '-g', str(FPS), *kol, str(plik)], stdin=subprocess.PIPE)
+    with mp.get_context('fork').Pool(2) as p:
+        for i, f in enumerate(p.imap(_jedna, range(n), chunksize=1)):
+            x.stdin.write(f.tobytes())
+            if i == round(okladka * FPS):
+                Image.fromarray(f).save(OUT / 'okladki' / f'reksio_rolka-{nazwa}_v1.jpg', quality=90, optimize=True)
+    x.stdin.close()
+    assert x.wait() == 0
+    subprocess.run([ff, '-y', '-loglevel', 'error', '-i', str(plik), '-vf', 'scale=540:960:flags=lanczos', '-c:v', 'libx264', '-preset', 'slow', '-crf', '25', '-profile:v', 'main', *kol,
+                    str(OUT / 'podglad' / f'reksio_rolka-{nazwa}_v1.mp4')], check=True)
+    print(nazwa, n, 'klatek', round(plik.stat().st_size / 1e6, 1), 'MB')
