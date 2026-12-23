@@ -11,7 +11,7 @@ yy, xx = np.mgrid[0:h2, 0:w2].astype('float32')
 L2 = cv2.resize(np.dstack([kol, kr]), (w2, h2), interpolation=cv2.INTER_AREA)
 PAD = 700
 L2 = np.pad(L2, ((PAD, PAD), (PAD, PAD), (0, 0)))
-L2m = rozmyj(L2, 7)
+L2m = rozmyj(L2, 9)
 
 
 def wir(z, skala, n=1024):
@@ -35,7 +35,7 @@ def cofnij(s, t, n=14):
         v = POLA[j % 6]
         u = cv2.remap(v, (px + 31 * t + 90 * j) % 1023, (py + 22 * t + 57 * j) % 1023, cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
         m = s * 520 / n * (.45 + .9 * q)
-        bok = np.sign(xx - w2 / 2) * .25 * s * 420 / n
+        bok = np.tanh((xx - w2 / 2) / 70) * .25 * s * 420 / n
         px += u[..., 0] * m * .62 - bok * q
         py += u[..., 1] * m * .62 - s * 300 / n * (.6 + .8 * q)
     return px, py
@@ -45,22 +45,27 @@ def klatka(t, i):
     s = (1 - prog(-.9, 3.3, t)) ** 1.25 * 1.0
     if t > 3.29:
         s = 0.
-    px, py = cofnij(s, t) if s > .0005 else (xx, yy)
-    mx, my = (px + PAD).astype('float32'), (py + PAD).astype('float32')
-    a = cv2.remap(L2m if s > .12 else L2, mx, my, cv2.INTER_LINEAR)
-    if .02 < s <= .30:                             # łagodne przejście z rozmytego dymu do ostrego kształtu
-        q = float(prog(.02, .30, s))
-        b = cv2.remap(L2m, mx, my, cv2.INTER_LINEAR)
-        a = a * (1 - q) + b * q if s <= .12 else cv2.remap(L2, mx, my, cv2.INTER_LINEAR) * (1 - q) + b * q
+    q = float(prog(.0, .36, s))
+    if s > .0005:                                  # dym to uśrednione kłęby o różnym wieku: rzadkie, miękkie, z drobnym włóknem
+        a = 0.
+        n = 6 if s > .05 else 3
+        for j in range(n):
+            u = (j + .5) / n - .5
+            px, py = cofnij(s * (1 + .62 * u), t + .8 * u * q, 11)
+            zr = L2 if (j % 3 == 1 and s < .5) else L2m
+            a = a + cv2.remap(zr, (px + PAD).astype('float32'), (py + PAD).astype('float32'), cv2.INTER_LINEAR) / n
+    else:
+        a = L2[PAD:PAD + h2, PAD:PAD + w2]
     f = CHM[0][int(200 + 26 * t):, int(100 + 40 * t):][:h2, :w2]
     g = CHM[1][int(900 - 60 * t):, int(500 - 20 * t):][:h2, :w2]
     # ciemna tarcza też jest dymem: szary odcień zamiast czerni, póki się kłębi
     gest = a[..., 3]
-    szary = np.dstack([gest] * 3) * np.array([.30, .30, .33], 'float32')
-    q = float(prog(.0, .42, s))
-    fak = np.clip(.35 + 1.25 * f, 0, 1.5)[..., None]
-    dym = (a[..., :3] * (1 - .35 * q) + szary * q) * (1 - q + q * fak) * (1 + .7 * q)
-    kryc = gest * (1 - .45 * q)
+    lum = a[..., :3].max(-1, keepdims=True)
+    fak = np.clip(1.9 * f * g * 2 - .12, .10, 1.25)[..., None]
+    odc = np.array([.205, .200, .215], 'float32') * gest[..., None] + a[..., :3] * np.array([.20, .13, .13], 'float32') + .055 * np.minimum(lum, 1)
+    lam = 1 + 1.1 * np.exp(-((yy - 420) / 230) ** 2)[..., None]   # lampy pod sufitem podświetlają kłęby
+    dym = a[..., :3] * (1 - q) + odc * fak * lam * q
+    kryc = gest * (1 - q + q * np.clip(fak[..., 0], 0, 1) * .62)
     # tło: sala i smugi dymu w świetle lamp
     ob = sala * (.55 + .45 * float(prog(0, 1.4, t)))
     mg = np.clip(1.5 * f * g * 2 - .42, 0, 1) * (.42 + .5 * np.exp(-((yy - 700) / 260) ** 2))
