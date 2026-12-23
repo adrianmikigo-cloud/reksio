@@ -11,6 +11,10 @@ SD = SD + .5
 kol, kr = logo('reksio_logo_czyste_ciemne-tlo', k, x, y)
 
 
+CZY = kol / np.maximum(kr, .02)
+BIA = prog(.25, .8, CZY.min(-1))[..., None]
+
+
 def faza(d, R):
     s = np.clip(d / R, 0, 1)
     return R * np.sqrt(np.clip(1 - (1 - s) ** 2, 0, 1))
@@ -22,7 +26,7 @@ ram = np.clip(M['obwodka'] - M['tarcza'], 0, 1) * (1 - lit)
 HK = np.zeros((H, W), 'float32')
 for m, R in ((M['ring'] * (1 - M['obwodka']), 8), (ram, 13), (M['piesci-biale'], 6), (M['piesci-czerwone'], 6), (lit, 11), (M['fight-team'], 8)):
     HK = np.maximum(HK, faza(odl(m), R) * (m > .3))
-HK = cv2.GaussianBlur(HK, (0, 0), 1.3)
+HK = cv2.GaussianBlur(HK, (0, 0), 1.9)
 KGY, KGX = [g.astype('float32') for g in np.gradient(HK)]
 FAL = [np.pad(szum(60 + j, 1200, 2100, 260, 3), ((0, H), (0, W)), mode='wrap') for j in range(2)]
 ODL = np.hypot(xx - 540, yy - 830)
@@ -98,19 +102,20 @@ def klatka(t, i):
     # barwienie: kolor rozlewa się od środka tarczy
     c = prog(0, 170, (t - 3.35) * 900 - ODL)[..., None]
     lum = odb.mean(-1, keepdims=True)
-    lak = kol / np.maximum(kr, .02) * (.50 + .85 * np.clip(lum, 0, 1.1)) + odb * .20
+    lak = CZY * (.50 + .80 * np.clip(lum, 0, 1.1)) + odb * .16
+    lak = lak * (1 - BIA) + (.55 + .55 * odb) * BIA                # rama i podpis zostają satynowym chromem
     kon = float(prog(5.3, 6.4, t)) * .55           # na koniec spokojniej, barwy zbliżone do znaku
-    lak = lak * (1 - kon) + (kol / np.maximum(kr, .02) + odb * .05) * kon
+    lak = lak * (1 - kon) + (CZY * (1 - BIA) + BIA * (.80 + .45 * odb) + odb * .05 * (1 - BIA)) * kon
     met = odb * (1.2 + .35 * e) * (1 - c) + lak * c
     czolo = np.exp(-(((t - 3.35) * 900 - ODL - 60) / 60) ** 2)[..., None]
     met += czolo * odb * .8
     # tło: ciemny, lekko lśniący blat
     tl = (.0025 + .0135 * np.exp(-(((yy - 860) / 560) ** 2 + ((xx - 540) / 480) ** 2)))[..., None] * np.array([1., .95, 1.0], 'float32')
     cie = rozmyj(np.roll(a[..., 0], (16, 8), (0, 1)), 16)[..., None]
-    pod = rozmyj((met * a), 60) * .32 + rozmyj(met * a, 14) * .10
+    pod = rozmyj((met * a), 60) * .13 + rozmyj(met * a, 14) * .03
     ob = (tl + pod * .55) * (1 - .75 * cie)
     ob = ob * (1 - a) + met * a
-    ob += .16 * rozmyj(np.clip(ob - .9, 0, 4), 9) + .14 * rozmyj(np.clip(ob - .9, 0, 4), 30)
+    ob += .15 * rozmyj(np.clip(ob - 1.3, 0, 4), 9) + .12 * rozmyj(np.clip(ob - 1.3, 0, 4), 30)
     ob = kamera(ob, 1.10 - .10 * wyjscie(t, 1.4, 3.6) + .035 * max(0, t - 3.6) / 4)
     return ton(ob, 1.35, i)
 
