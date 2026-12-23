@@ -86,7 +86,7 @@ def pudlo(rx, ry, cx, cy, a, b, mk=.05):
 
 def otoczenie(rx, ry, t):
     """Studio odbite w cieczy: duży softbox, czerwony pas, chłodna listwa."""
-    d = .10 * math.sin(t * .8)
+    d = .10 * math.sin(t * 1.0472)
     E = (pudlo(rx, ry, -.42 + d, -.52, .27, .15) * 2.3 + pudlo(rx, ry, .36 + d, -.74, .20, .045) * 1.1)[..., None] * np.array([1., .98, .95], 'float32')
     E += (pudlo(rx, ry, .70 - d, .10, .075, .42) * 1.9)[..., None] * np.array([1., .045, .05], 'float32')
     E += (pudlo(rx, ry, -.05 + d, .76, .46, .05) * .75)[..., None] * np.array([.55, .75, 1.], 'float32')
@@ -110,7 +110,7 @@ def rysuj(t, i, fi, KOL, u_logo, spl, zoom, rel=None):
     ma = np.maximum(prog(-1.2, 1.2, fi), np.clip(kf, 0, 1))
     if u_logo is not None:
         h = h + (REL2 * (1 - u_logo) + REL1 * u_logo) * np.minimum(u_logo * 1.5, 1)
-    h += 1.6 * np.sin(np.clip(fi, 0, 200) / 13 - t * 7) * np.exp(-np.clip(fi, 0, None) / 60) * (fi > 0)
+    h += 1.6 * np.sin(np.clip(fi, 0, 200) / 13 - t * 7.3304) * np.exp(-np.clip(fi, 0, None) / 60) * (fi > 0)
     h = cv2.GaussianBlur(h.astype('float32'), (0, 0), 1.0)
     if spl is not None:                                                            # wałek cieczy na brzegu spływu
         h = h + 7 * np.exp(-((spl) / 13) ** 2) * KRY[..., 0]
@@ -140,15 +140,15 @@ def rysuj(t, i, fi, KOL, u_logo, spl, zoom, rel=None):
     return ton(kamera(ob, zoom), 1.55, i)
 
 
-def kleks(t, mx, my, R, amp, faz=0.):
+def kleks(t, mx, my, R, amp, obr=None):
     """Kałuża wędrująca za magnesem: brzeg i kolce ułożone w spiralę."""
     an = np.arctan2(yy - my, xx - mx)
-    fi = R * (1 + .035 * np.sin(3 * an + 2.1 * t + faz) + .022 * np.sin(5 * an - 3.1 * t)) - np.hypot(xx - mx, yy - my)
+    fi = R * (1 + .035 * np.sin(3 * an + 2.0944 * t) + .022 * np.sin(5 * an - 3.1416 * t)) - np.hypot(xx - mx, yy - my)
     c = 37.
-    r_, a_ = FIL[:, 0] * c, FIL[:, 1] + .22 * t
+    r_, a_ = FIL[:, 0] * c, FIL[:, 1] + (.22 * t if obr is None else obr)
     X, Y = mx + r_ * np.cos(a_), my + r_ * np.sin(a_)
     wz = prog(2, 46, R - r_)
-    A = amp * 122 * wz * (.86 + .14 * np.sin(t * 6 - r_ / 42)) * (.72 + .28 * np.exp(-(r_ / (R * .75)) ** 2))
+    A = amp * 122 * wz * (.86 + .14 * np.sin(t * 6.2832 - r_ / 42)) * (.72 + .28 * np.exp(-(r_ / (R * .75)) ** 2))
     o = (.10 + .95 * np.sqrt(np.clip(r_ / 300, 0, 1.6))) * A
     return fi, X, Y, A, (34 + 5 * r_ / 300) * (.45 + .55 * wz), np.cos(a_) * o, np.sin(a_) * o
 
@@ -157,7 +157,7 @@ def klatka(t, i):
     u = wyjscie(t, -.5, 1.55)
     mx = 860 + (540 - 860) * u + 150 * math.sin(u * math.pi) * -1
     my = 1560 + (820 - 1560) * u
-    R = 262 + 178 * float(prog(1.35, 2.55, t))
+    R = 325 + 115 * float(prog(1.35, 2.55, t))
     amp = (.70 + .30 * math.sin(t * 4.2)) * (1 - float(prog(.6, 1.4, t))) + float(prog(.6, 1.4, t)) * (1 + .14 * math.sin(max(t - 1.4, 0) * 5))
     fi, X, Y, A, S, OX, OY = kleks(t, mx, my, R, amp)
     ul = None
@@ -186,7 +186,7 @@ def klatka(t, i):
 def samo(t, i):
     """Pętla: sama ciecz krąży za magnesem i faluje kolcami."""
     w = 2 * math.pi * t / 6
-    fi, X, Y, A, S, OX, OY = kleks(t, 540 + 90 * math.cos(w), 930 + 150 * math.sin(w), 385 + 25 * math.sin(2 * w), .92 + .2 * math.sin(2 * w + 1))
+    fi, X, Y, A, S, OX, OY = kleks(t, 540 + 90 * math.cos(w), 930 + 150 * math.sin(w), 385 + 25 * math.sin(2 * w), .92 + .2 * math.sin(2 * w + 1), .4 * math.sin(w))
     return rysuj(t, i, fi.astype('float32'), [X, Y, A, S, OX, OY], None, None, 1.)
 
 
