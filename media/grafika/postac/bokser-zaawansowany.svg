@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 720" role="img" aria-label="Zaawansowany bokser z profilu – grafika wektorowa"><title>Bokser zaawansowany – profil</title>
+<defs>
+  <linearGradient id="skora" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#F8D2AC"/><stop offset="1" stop-color="#E9B183"/>
+  </linearGradient>
+  <linearGradient id="wlosyG" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#3A3A3A"/><stop offset="1" stop-color="#141414"/>
+  </linearGradient>
+  <radialGradient id="czerwienG" cx="0.35" cy="0.3" r="0.95">
+    <stop offset="0" stop-color="#EF5350"/><stop offset="1" stop-color="#C1272D"/>
+  </radialGradient>
+  <linearGradient id="czerniG" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2C2C2C"/><stop offset="1" stop-color="#141414"/>
+  </linearGradient>
+</defs>
+
+<!-- linie ruchu za jabem -->
+<g id="linie-ruchu" stroke="#8B9096" stroke-width="5" stroke-linecap="round" opacity="0.65">
+  <path d="M36 205 L106 205"/><path d="M24 228 L94 228"/><path d="M44 252 L108 252"/>
+</g>
+
+<!-- nogi -->
+<g id="nogi" fill="none" stroke-linecap="round">
+  <path d="M350 578 L318 640" stroke="#F2C29B" stroke-width="36"/>
+  <path d="M318 640 L302 688" stroke="#EFC093" stroke-width="28"/>
+  <path d="M430 582 L452 642" stroke="#EFC093" stroke-width="36"/>
+  <path d="M452 642 L452 688" stroke="#E9B183" stroke-width="28"/>
+  <path d="M342 586 L316 636" stroke="#D89A66" stroke-width="9" opacity="0.45"/>
+  <path d="M436 592 L450 634" stroke="#D89A66" stroke-width="9" opacity="0.45"/>
+</g>
+
+<!-- buty -->
+<g id="buty">
+  <path fill="url(#czerwienG)" d="M262 688 Q262 666 294 664 L340 664 Q360 666 360 684 Q360 698 342 699 L282 699 Q262 697 262 688 Z"/>
+  <path fill="#FFFFFF" d="M262 692 Q300 700 360 692 Q360 700 350 702 L274 702 Q262 700 262 692 Z"/>
+  <path fill="url(#czerwienG)" d="M418 688 Q418 666 450 664 L496 664 Q516 666 516 684 Q516 698 498 699 L438 699 Q418 697 418 688 Z"/>
+  <path fill="#FFFFFF" d="M418 692 Q456 700 516 692 Q516 700 506 702 L430 702 Q418 700 418 692 Z"/>
+  <g stroke="#FFFFFF" stroke-width="4" stroke-linecap="round">
+    <path d="M306 672 L316 680"/><path d="M322 672 L332 680"/><path d="M338 672 L348 680"/>
+    <path d="M462 672 L472 680"/><path d="M478 672 L488 680"/><path d="M494 672 L504 680"/>
+  </g>
+</g>
+
+<!-- ucho -->
+<g id="ucho">
+  <ellipse cx="392" cy="178" rx="16" ry="22" fill="url(#skora)"/>
+  <path d="M388 166 Q397 178 388 190" fill="none" stroke="#D89A66" stroke-width="3" stroke-linecap="round"/>
+</g>
+
+<!-- szyja -->
+<path id="szyja" fill="url(#skora)" d="M348 250 L392 250 L396 296 Q372 310 344 296 Z"/>
+<path fill="#D89A66" opacity="0.45" d="M384 252 L392 252 L396 296 Q388 303 378 305 L380 262 Z"/>
+
+<!-- głowa -->
+<ellipse id="glowka" cx="360" cy="170" rx="82" ry="90" fill="url(#skora)"/>
+<path id="nos" fill="url(#skora)" d="M282 168 C270 176 264 184 268 192 C272 199 280 202 288 202 Z"/>
+<circle cx="276" cy="192" r="3" fill="#C98F5E"/>
+
+<!-- włosy -->
+<path id="wlosy" fill="url(#wlosyG)" d="M278 158 C278 84 320 52 366 52 C414 52 448 88 448 158 C430 116 404 100 366 100 C324 100 296 118 278 158 Z"/>
+<g fill="none" stroke-linecap="round" opacity="0.85">
+  <path d="M310 88 Q340 70 380 74" stroke="#555555" stroke-width="4"/>
+  <path d="M300 108 Q340 88 396 96" stroke="#3D3D3D" stroke-width="4"/>
+  <path d="M320 72 Q360 56 404 66" stroke="#5A5A5A" stroke-width="4"/>
+</g>
+
+<!-- twarz -->
+<g id="twarz">
+  <path d="M318 132 Q342 122 366 132" fill="none" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round"/>
+  <path d="M322 158 Q342 148 362 158 Q342 166 322 158 Z" fill="#FFFFFF"/>
+  <circle cx="340" cy="158" r="8" fill="#3B2A20"/>
+  <circle cx="340" cy="158" r="4" fill="#111111"/>
+  <circle cx="343" cy="155" r="2" fill="#FFFFFF"/>
+  <ellipse cx="330" cy="200" rx="18" ry="10" fill="#D89A66" opacity="0.25"/>
+  <path d="M296 220 Q314 228 332 220 Q328 234 314 236 Q300 234 296 220 Z" fill="#DA2E2E"/>
+  <path d="M304 224 Q314 228 324 224" fill="none" stroke="#FF8A8A" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+
+<!-- korpus -->
+<path id="korpus" fill="url(#skora)" d="M330 296 Q400 272 452 296 L462 470 Q400 492 328 470 Z"/>
+<path fill="#000000" opacity="0.08" d="M452 296 L462 470 Q430 486 400 490 Q440 420 442 330 Q448 310 452 296 Z"/>
+<circle cx="452" cy="306" r="26" fill="url(#skora)"/>
+<g id="miesnie" fill="none" stroke="#D89A66" stroke-width="4" stroke-linecap="round" opacity="0.55">
+  <path d="M350 330 Q380 344 410 332"/><path d="M418 332 Q440 340 450 330"/>
+  <path d="M396 368 L396 448"/><path d="M372 392 Q396 400 420 392"/><path d="M374 424 Q396 432 418 424"/>
+</g>
+
+<!-- ramiona -->
+<g id="ramiona" fill="none" stroke-linecap="round">
+  <path d="M368 318 L268 300" stroke="#F2C29B" stroke-width="30"/>
+  <path d="M268 300 L175 252" stroke="#EFC093" stroke-width="26"/>
+  <path d="M445 305 L428 385" stroke="#EFC093" stroke-width="30"/>
+  <path d="M428 385 L352 268" stroke="#E9B183" stroke-width="26"/>
+  <path d="M340 308 L282 290" stroke="#D89A66" stroke-width="10" opacity="0.4"/>
+</g>
+
+<!-- mankiety -->
+<g id="mankiety" fill="#FFFFFF">
+  <rect x="150" y="256" width="50" height="34" rx="9"/>
+  <rect x="312" y="266" width="44" height="32" rx="9"/>
+  <g stroke="#C9C4BB" stroke-width="2.5" stroke-dasharray="4 4">
+    <path d="M154 268 L196 268"/><path d="M316 278 L352 278"/>
+  </g>
+</g>
+
+<!-- rękawice -->
+<g id="rekaawice">
+  <ellipse cx="170" cy="252" rx="13" ry="19" transform="rotate(-18 170 252)" fill="url(#czerwienG)"/>
+  <circle cx="140" cy="225" r="42" fill="url(#czerwienG)"/>
+  <ellipse cx="356" cy="262" rx="12" ry="17" transform="rotate(-18 356 262)" fill="url(#czerwienG)"/>
+  <circle cx="330" cy="238" r="38" fill="url(#czerwienG)"/>
+  <g stroke="#8E1B20" stroke-width="4" stroke-linecap="round">
+    <path d="M126 196 L132 206"/><path d="M138 190 L144 200"/><path d="M150 188 L156 198"/><path d="M162 190 L168 200"/>
+    <path d="M318 212 L324 220"/><path d="M330 208 L336 216"/><path d="M342 210 L348 218"/>
+  </g>
+  <g fill="#FFFFFF" opacity="0.32">
+    <ellipse cx="127" cy="209" rx="12" ry="8" transform="rotate(-25 127 209)"/>
+    <ellipse cx="317" cy="222" rx="11" ry="7" transform="rotate(-25 317 222)"/>
+  </g>
+</g>
+
+<!-- spodenki -->
+<path id="spodenki" fill="url(#czerniG)" d="M322 468 L452 468 L470 580 Q392 602 312 580 Z"/>
+<path fill="#000000" opacity="0.18" d="M452 468 L470 580 Q440 594 406 598 Q448 520 446 468 Z"/>
+<rect id="pasek" x="320" y="466" width="134" height="26" rx="10" fill="url(#czerwienG)"/>
+<circle cx="387" cy="479" r="7" fill="#FFFFFF"/>
+<circle cx="387" cy="479" r="4" fill="#DA2E2E"/>
+
+<!-- pot -->
+<g id="pot" fill="#BFE3F2" opacity="0.85">
+  <path transform="translate(478 118)" d="M0 -10 C5 -2 7 3 7 7 C7 13 4 17 0 17 C-4 17 -7 13 -7 7 C-7 3 -5 -2 0 -10 Z"/>
+  <path transform="translate(500 182) scale(0.7)" d="M0 -10 C5 -2 7 3 7 7 C7 13 4 17 0 17 C-4 17 -7 13 -7 7 C-7 3 -5 -2 0 -10 Z"/>
+  <path transform="translate(306 78) scale(0.6)" d="M0 -10 C5 -2 7 3 7 7 C7 13 4 17 0 17 C-4 17 -7 13 -7 7 C-7 3 -5 -2 0 -10 Z"/>
+</g>
+</svg>

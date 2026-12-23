@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 720" role="img" aria-label="Robot – twarz z profilu"><title>Robot – profil</title>
+<!-- ramiona / tors -->
+<path id="tors" fill="#1B1B1B" d="M320 470 L460 470 L500 540 L300 540 Z"/>
+<path id="krawat" fill="#DA2E2E" d="M388 470 L420 470 L405 540 L373 540 Z"/>
+<!-- szyja -->
+<rect id="szyja" x="370" y="348" width="46" height="40" fill="#1B1B1B"/>
+<!-- kołnierz -->
+<path id="kolnierz" fill="#DA2E2E" d="M350 388 L450 388 L470 470 L330 470 Z"/>
+<path fill="#FFFFFF" d="M358 388 L442 388 L452 470 L348 470 Z" opacity="0.15"/>
+<!-- głowa -->
+<path id="glowka" fill="#FFFFFF" stroke="#1B1B1B" stroke-width="3" d="M360 110 C320 110 296 140 292 175 C290 195 282 210 270 224 C264 232 268 240 280 244 C292 248 296 256 296 266 C296 278 306 286 312 296 C304 306 306 318 318 328 C332 342 352 348 372 346 C420 342 452 310 462 260 C472 210 468 150 430 120 C412 108 388 110 360 110 Z"/>
+<!-- kaptur / hełm -->
+<path id="helm" fill="#1B1B1B" d="M288 180 C296 128 332 102 376 102 C420 102 462 140 468 200 L452 240 C440 180 410 150 368 148 C330 146 304 158 288 180 Z"/>
+<path id="plyta-tylna" fill="#1B1B1B" d="M452 240 C470 292 458 336 424 364 L398 354 C428 302 428 258 418 218 Z"/>
+<path id="pas-czerwony" fill="#DA2E2E" d="M300 140 Q380 110 460 150 L455 176 Q375 140 305 166 Z"/>
+<g id="czujniki" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.85">
+  <path d="M336 126 Q372 114 408 126"/>
+  <path d="M344 142 Q374 132 404 142"/>
+</g>
+<circle id="czujnik" cx="330" cy="140" r="6" fill="#DA2E2E"/>
+<!-- oko -->
+<ellipse id="gniazdo-oka" cx="350" cy="204" rx="30" ry="16" fill="#1B1B1B"/>
+<ellipse id="oko" cx="350" cy="204" rx="16" ry="8" fill="#DA2E2E"/>
+<circle cx="354" cy="201" r="2.5" fill="#FFFFFF"/>
+<!-- dysk uszny -->
+<ellipse id="dysk-uszny" cx="458" cy="240" rx="16" ry="30" fill="#1B1B1B"/>
+<ellipse cx="458" cy="240" rx="8" ry="18" fill="none" stroke="#DA2E2E" stroke-width="4"/>
+<!-- detale twarzy -->
+<path id="nos" d="M284 246 Q296 252 306 248" fill="none" stroke="#1B1B1B" stroke-width="4" stroke-linecap="round"/>
+<path id="usta" d="M300 302 Q318 308 336 302" fill="none" stroke="#DA2E2E" stroke-width="5" stroke-linecap="round"/>
+</svg>
