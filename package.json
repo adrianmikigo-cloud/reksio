@@ -1,0 +1,11 @@
+{
+  "name": "reksio-fight-team",
+  "version": "1.0.0",
+  "private": true,
+  "description": "REKSIO Fight Team — logo w ruchu",
+  "scripts": {
+    "dev": "node site/server.mjs",
+    "start": "node site/server.mjs",
+    "test": "node --check site/js/reels.js && node --check site/js/data/club-data.js && node --check site/server.mjs && node site/test-assets.mjs"
+  }
+}

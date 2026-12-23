@@ -10,3 +10,10 @@ jest osobnym następnym krokiem). Pełna mapa: [`../STRUKTURA.md`](../STRUKTURA.
   zapisuj w `OPIS.md` paczki w `media/`.
 - Fakty tylko z `skills/reksio-fight-team/references/FAKTY.md`; „do potwierdzenia”
   nie trafia na stronę jako fakt.
+
+## Strona z 20 rolkami logo
+
+- Wejście: `../index.html`; dawne archiwum plakatów: `../plakaty.html`.
+- Style: `css/reels.css`; interakcje: `js/reels.js`; dane: `js/data/club-data.js`.
+- Podgląd lokalny: `npm run dev` (port 4173); kontrola składni: `npm test`.
+- Źródło i opis rolek: `../projects/rolki-logo/OPIS.md`.
