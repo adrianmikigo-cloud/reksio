@@ -128,8 +128,8 @@ FB = piesc(P_B, 2.9, 600, 185, 760, 620)
 
 def ringel(S, w, h):
     """Narożnik ringu z logo."""
-    m = maska(sciezka('ring'), S, -145 * S, -265 * S, 1, w, h)
-    t_ = maska(sciezka('obwodka'), S, -145 * S, -265 * S, 1, w, h)
+    m = maska(sciezka('ring'), S, -36 * S, -268 * S, 1, w, h)
+    t_ = maska(sciezka('obwodka'), S, -36 * S, -268 * S, 1, w, h)
     m = m * (1 - t_)
     o = klad(np.zeros((h, w, 3), 'float32'), gruby(m, 22), np.ones(3, 'float32'))
     o = klad(o, gruby(m, 11), CZA)
@@ -139,13 +139,13 @@ def ringel(S, w, h):
     return np.dstack([o, gruby(m, 22)]).astype('float32')
 
 
-FC = ringel(3.5, 760, 1010)
+FC = ringel(1.75, 480, 610)
 
 # ---- kadry: wielokąt, tło, chwila wejścia, skąd wjeżdża
 KAD = [
-    dict(p=[(38, 70), (1042, 70), (1042, 585), (38, 672)], t=-.10, zz=(-1, -.2)),
-    dict(p=[(38, 706), (1042, 619), (1042, 1190), (38, 1262)], t=.62, zz=(1, .1)),
-    dict(p=[(38, 1296), (1042, 1224), (1042, 1850), (38, 1850)], t=1.32, zz=(-.2, 1)),
+    dict(p=[(38, 70), (1042, 70), (1042, 585), (38, 672)], t=-.30, zz=(-1, -.2)),
+    dict(p=[(38, 706), (1042, 619), (1042, 1190), (38, 1262)], t=.52, zz=(1, .1)),
+    dict(p=[(38, 1296), (1042, 1224), (1042, 1850), (38, 1850)], t=1.24, zz=(-.2, 1)),
 ]
 RA = raster(W, H, 17)
 
@@ -175,7 +175,7 @@ for j, K in enumerate(KAD):
     K['m'] = m.astype('float32') / 255
     K['ram'] = gruby(K['m'], 9)
     K['tlo'] = tlo_kadru(j)
-SL = [slowo('BACH!', 560), slowo('ŁUP!', 440, np.ones(3, 'float32'), hexa('FFD9A0')), slowo('TRZASK!', 640)]
+SL = [slowo('BACH!', 500), slowo('ŁUP!', 440, np.ones(3, 'float32'), hexa('FFD9A0')), slowo('TRZASK!', 640)]
 PAP = np.ones((H, W, 3), 'float32') * KREM
 PAP = klad(PAP, kropki(raster(W, H, 11, .3), .16 * np.ones((H, W), 'float32')), hexa('E6D9BC'))
 
@@ -204,13 +204,13 @@ def strona(t):
         w = wyjscie(t, ud - .10, ud + .12)
         if j == 0:
             c = naklej(c, FA, 700 + 620 * (1 - w) + sx - 24 * (t - ud), 455 + 260 * (1 - w) + sy, 1.02 + .5 * (1 - w))
-            c = naklej(c, SL[0], 330, 210, 1.0 * skok(t, ud + .02), 9 + 2 * math.sin(3 * t))
+            c = naklej(c, SL[0], 345, 205, 1.0 * skok(t, ud + .02), 9 + 2 * math.sin(3 * t))
         elif j == 1:
             c = naklej(c, FB, 330 - 620 * (1 - w) + sx + 24 * (t - ud), 1010 + 200 * (1 - w) + sy, 1.05 + .5 * (1 - w))
             c = naklej(c, SL[1], 800, 800, 1.0 * skok(t, ud + .02), -8 + 2 * math.sin(3 * t + 1))
         else:
-            c = naklej(c, FC, 300 + sx * 1.2, 1740 + 300 * (1 - w) + sy, .98 + .4 * (1 - w))
-            c = naklej(c, SL[2], 660, 1395, .98 * skok(t, ud + .02), 6 + 2 * math.sin(3 * t + 2))
+            c = naklej(c, FC, 300 + sx * 1.2, 1600 + 300 * (1 - w) + sy, 1.0 + .4 * (1 - w), 4)
+            c = naklej(c, SL[2], 690, 1385, .98 * skok(t, ud + .02), 6 + 2 * math.sin(3 * t + 2))
         B = np.array([[1, 0, dx], [0, 1, dy]], 'float32')
         m, rm = (K['m'], K['ram']) if q < .002 else (cv2.warpAffine(v, B, (W, H)) for v in (K['m'], K['ram']))
         if q >= .002:
