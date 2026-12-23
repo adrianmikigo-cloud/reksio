@@ -186,6 +186,12 @@ def skok(t, a, d=.30):
     return 0. if u <= 0 else 1 - math.exp(-5 * u) * math.cos(7.5 * u)
 
 
+def pyk(t, a, s0, d=.16):
+    """Wyskakuje od razu w skali s0 i dochodzi do 1 z małym przestrzałem."""
+    u = (t - a) / d
+    return 0. if u <= 0 else 1 - (1 - s0) * math.exp(-3.2 * u) * math.cos(3.4 * u)
+
+
 def strona(t):
     ob = PAP.copy()
     for j, K in enumerate(KAD):
@@ -280,6 +286,7 @@ def znak():
     return np.dstack([o, np.maximum(ci, kon)]).astype('float32')
 
 
+FRONT = wybuch(1500, 1900, 750, 950, 545, 640, 17, .80, 4)      # czoło wybuchu bez konturu: papier, żółty, czerwień, bez zbędnych mignięć
 ZN = znak()
 ZN = np.roll(ZN, round(H / 2 - CY), 0)             # środek znaku w środku naklejki
 GW = []
@@ -312,35 +319,36 @@ def druk(ob, i):
 
 
 def klatka(t, i):
-    if t < TW + .34:
+    if t < TW + .46:
         ob = strona(t)
-        dr = 9 * float(prog(TW - .22, TW, t)) * (t < TW + .3)
+        dr = 0.
         if dr > .3:
             ob = cv2.warpAffine(ob, np.array([[1, 0, dr * math.sin(80 * t)], [0, 1, dr * math.cos(67 * t)]], 'float32'), (W, H), borderMode=cv2.BORDER_REPLICATE)
     if t >= TW:
-        q = wyjscie(t, TW, TW + .34)
+        q = min((t - TW) / .46, 1) ** .8
         tl = okladka_tlo(t)
         if q < 1:                                  # kolczasty front odsłania okładkę
             s = .02 + 2.3 * q
-            f = cv2.warpAffine(D1, np.array([[s, 0, 540 - 750 * s], [0, s, 800 - 950 * s]], 'float32'), (W, H))
-            f2 = cv2.warpAffine(D1[..., 3], np.array([[s * .86, 0, 540 - 750 * s * .86], [0, s * .86, 800 - 950 * s * .86]], 'float32'), (W, H))
-            ob = ob * (1 - f[..., 3:]) + f[..., :3]
+            f = cv2.warpAffine(FRONT, np.array([[s, 0, 540 - 750 * s], [0, s, 800 - 950 * s]], 'float32'), (W, H))
+            s *= .95
+            f2 = cv2.warpAffine(FRONT, np.array([[s, 0, 540 - 750 * s], [0, s, 800 - 950 * s]], 'float32'), (W, H))
+            ob = klad(ob, f, ZOL)
             ob = klad(ob, f2, tl)
         else:
             ob = tl
         # odłamki i gwiazdki
         for a, v, sk, om, c in GW:
-            u = t - TW - .16
+            u = t - TW - .72
             if u > 0:
                 d = v * (1 - math.exp(-2.6 * u)) + 10 * u
                 ob = naklej(ob, GS[c], 540 + d * math.cos(a) * .72, 800 + d * math.sin(a) + 26 * u, sk * min(u * 8, 1) * 1.5, om * (1 - math.exp(-2 * u)) + 8 * math.sin(2 * t + a))
         od = .022 * math.sin(2.4 * (t - 3))
-        ob = naklej(ob, D1, 540, 800, skok(t, TW + .20, .42) * (1 + od), 2.6 * math.sin(.8 * t))
-        ob = naklej(ob, D2, 540, 800, skok(t, TW + .30, .42) * (1 - od), -2.2 * math.sin(.9 * t + 1))
-        u = (t - TW - .40) / .24
+        ob = naklej(ob, D1, 540, 800, pyk(t, TW + .42, .62) * (1 + od), 2.6 * math.sin(.8 * t))
+        ob = naklej(ob, D2, 540, 800, pyk(t, TW + .42, .62) * (1 - od), -2.2 * math.sin(.9 * t + 1))
+        u = (t - TW - .72) / .10
         if u > 0:
-            s = 1 + 1.5 * (1 - min(u, 1)) ** 2 - .085 * math.exp(-max(u - 1, 0) * 1.6) * math.sin(max(u - 1, 0) * 5) * (u > 1)
-            tr = 15 * math.exp(-max(t - TW - .64, 0) / .10) * (u > 1)
+            s = pyk(t, TW + .72, 1.16, .12)
+            tr = 3 * math.exp(-max(t - TW - .82, 0) / .10) * (u > 1)
             ob = naklej(ob, ZN, 540 + tr * math.sin(75 * t), CY - 50 + tr * math.cos(63 * t) + 50, s * (1 + .008 * math.sin(2.4 * t)), 7 * (1 - min(u, 1)) + .5 * math.sin(1.3 * t))
     return druk(ob, i)
 
