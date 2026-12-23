@@ -218,8 +218,8 @@ def sygnal():
     wzdl = ((xx - sx) * ax + (yy - sy) * ay) / dl
     wpop = ((xx - sx) * ay - (yy - sy) * ax) / dl
     t = np.clip(wzdl / dl, 0, 1)
-    pol = .004 + (r * .74 - .004) * t
-    snop = np.exp(-(np.abs(wpop) / pol) ** 2.6 * 1.6) * (wzdl > 0) * (.0085 / (t + .024) + .024) * (1 - prog(1.08, .86, d))
+    pol = .004 + (r * .80 - .004) * t
+    snop = np.exp(-(np.abs(wpop) / pol) ** 3.2 * 1.3) * (wzdl > 0) * (.0085 / (t + .024) + .075 * (1 - .35 * t)) * (1 - prog(1.08, .86, d))
     snop = gaussian_filter(snop, 1.5) * np.clip(.85 + .3 * (fakt - 1) * (1 - ziemia), .5, 1.3)
     obraz += snop[..., None] * kol + np.exp(-np.hypot(xx - sx, yy - sy) / .006)[..., None] * kol * .8
     g = np.random.default_rng(5).normal(size=(N, N, 1)).astype('float32') * .010
