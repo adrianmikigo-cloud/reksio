@@ -170,7 +170,7 @@
         });
       });
     }, { rootMargin: '-20% 0px -65% 0px', threshold: 0 });
-    ['start', 'rolki', 'logo'].forEach((id) => observer.observe(document.getElementById(id)));
+    ['start', 'rolki', 'efekty', 'logo'].forEach((id) => observer.observe(document.getElementById(id)));
   }
 
   document.querySelectorAll('[data-social]').forEach((link) => {

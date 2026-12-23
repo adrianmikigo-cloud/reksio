@@ -17,3 +17,6 @@ jest osobnym następnym krokiem). Pełna mapa: [`../STRUKTURA.md`](../STRUKTURA.
 - Style: `css/reels.css`; interakcje: `js/reels.js`; dane: `js/data/club-data.js`.
 - Podgląd lokalny: `npm run dev` (port 4173); kontrola składni: `npm test`.
 - Źródło i opis rolek: `../projects/rolki-logo/OPIS.md`.
+- Sekcja „Efekty i tła” prowadzi do galerii w `../media/` (30 rolek, tła, logo na tłach);
+  miniatury: `assets/images/kolekcja-*.webp`, złożone z okładek i teł z tych galerii.
+- Pages publikuje się tylko z `main` (`../.github/workflows/pages.yml`).

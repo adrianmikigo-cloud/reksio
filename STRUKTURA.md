@@ -57,6 +57,7 @@ Workflow mediów doprecyzowują skille: `reksio-relacje-zdjeciowe` (zdjęcia),
 │
 ├── site/                     # KANONICZNA STRONA (docelowo kod www31 z repo 01)
 │   ├── README.md
+│   │                         # strona główna Pages: ../index.html, archiwum: ../plakaty.html
 │   ├── index.html            # po przeniesieniu www31
 │   ├── css/                  # arkusze strony (zero inline CSS)
 │   ├── js/
