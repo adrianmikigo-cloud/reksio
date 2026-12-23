@@ -2,7 +2,7 @@
 
 - Data: 2026-12-23
 - Status: **do akceptacji klubu**, tak jak samo logo wektorowe.
-- Format: 20 filmów MP4, 1080×1920 (9:16), 30 kl./s, H.264, yuv420p, bez dźwięku.
+- Format: 30 filmów MP4, 1080×1920 (9:16), 30 kl./s, H.264, yuv420p, bez dźwięku.
 - Kanały: Facebook Reels, Instagram Reels, Stories, YouTube Shorts.
 - Podgląd: `index.html`. W `podglad/` są lekkie wersje 540×960 tylko na stronę,
   a w `okladki/` okładki 1080×1920.
@@ -29,6 +29,18 @@
 | `reksio_rolka-18-worek_v1.mp4` | Trzy ciosy i worek staje logo do kamery. | 7,0 s | `tlo_sala-ciemna_9x16.jpg` |
 | `reksio_rolka-19-gra_v1.mp4` | Runda 1, K.O., a potem logo z pikseli do pełnej ostrości. | 8,0 s | rysowane w kodzie |
 | `reksio_rolka-20-mroz_v1.mp4` | Lodowe paprocie rosną na szybie, a logo zastyga w lodzie. | 7,5 s | `tlo_miasto-noca_9x16.jpg` (rozmyte) |
+| `reksio_rolka-21-szklo_v1.mp4` | Odłamki zlatują się i sklejają w logo. | 7,0 s | `tlo_arena-rozmyta_9x16.jpg` |
+| `reksio_rolka-22-galaktyka_v1.mp4` | Gwiazdy z wirującej galaktyki tworzą logo. | 7,5 s | `tlo_mglawica_9x16.jpg` |
+| `reksio_rolka-23-hologram_v1.mp4` | Projektor skanuje logo i obraca je w powietrzu. | 7,5 s | `tlo_projektor_9x16.jpg` |
+| `reksio_rolka-24-wycinanka_v1.mp4` | Papier rozsuwa się warstwami, logo składa się z kartonu. | 7,0 s | rysowane w kodzie |
+| `reksio_rolka-25-graffiti_v1.mp4` | Puszka maluje logo na betonie, farba cieknie. | 8,0 s | `tlo_sciana-betonowa_9x16.jpg` |
+| `reksio_rolka-26-glebina_v1.mp4` | Ławica ryb układa się w znak. | 8,0 s | `tlo_glebina_9x16.jpg` |
+| `reksio_rolka-27-lawa_v1.mp4` | Lawa płynie szczelinami i zalewa znak. | 8,0 s | `tlo_bazalt_9x16.jpg` |
+| `reksio_rolka-28-flaga_v1.mp4` | Flaga z logo wjeżdża na maszt o zachodzie słońca. | 7,5 s | `tlo_niebo-wieczor_9x16.jpg` |
+| `reksio_rolka-29-komiks_v1.mp4` | BACH! ŁUP! TRZASK! i logo jak na okładce zeszytu. | 7,0 s | rysowane w kodzie |
+| `reksio_rolka-30-domino_v1.mp4` | Tysiące kostek padają falą, a z góry widać logo. | 7,0 s | rysowane w kodzie |
+
+Tła z 21–30 są też osobno, bez logo i w ruchu: `media/grafika/tla-i-tekstury/ruchome/`.
 
 ## Jak użyć
 
@@ -42,13 +54,14 @@
 ## Logo i tła
 
 - Kształt logo pochodzi z `media/grafika/logo/eksporty/wektor/svg/`. AI nie rysowało logo.
-- 04–07, 10–12, 14 i 16–20 kończą się logo w kolorach klubu. W 01, 02, 03, 08, 09, 13 i 15 logo jest
-  z materiału sceny (szkło, cień, metal, nici, światła, chrom, odbicie); to kreacje, a nie nowe wersje znaku.
+- 04–07, 10–12, 14, 16–22, 24, 25 i 27–30 kończą się logo w kolorach klubu. W 01, 02, 03, 08, 09, 13, 15, 23 i 26
+  logo jest z materiału sceny (rurki, cień, metal, nici, światła, chrom, odbicie, hologram, ryby); to kreacje, a nie nowe wersje znaku.
 - W neonie narożniki ringu są uproszczone do pojedynczych rurek.
 - Tła z tabeli wygenerowało AI, 2026-12-23. Nie pokazują prawdziwej sali, gali ani ludzi,
-  a miasto w 02, 12 i 20 to nie Skarszewy. Ruch, światło, iskry, dym, deszcz, ogień, mróz, haft,
+  a miasto w 02, 12 i 20 i pole w 28 to nie Skarszewy. Ruch, światło, iskry, dym, deszcz, ogień, mróz, haft,
   trybuny, worek i cała gra są policzone w kodzie.
 - Napisy w 11 i 12: Kaushan Script i Anton, oba na licencji SIL OFL 1.1, zapisane jako krzywe w `src/napisy.json`.
+- Napisy w 29: Bangers (SIL OFL 1.1), krzywe w `src/komiks.json`. Pięści w kadrach to powiększenia z logo.
 - Zawodnicy w 19 to narysowane postacie, nie podobizny osób z klubu.
 - 08 pokazuje efekt haftu, a nie projekt dla hafciarni. Do haftu trzeba osobnego pliku.
 
@@ -56,6 +69,7 @@
 
 `src/silnik.py` to wspólna część, a każda rolka ma swój plik `src/rNN_*.py`.
 `python rNN_nazwa.py 0.5 2 4` robi szybki arkusz kadrów, a bez liczb pełny film z okładką i podglądem.
+Od 21 w górę powstaje też ruchome tło bez logo; `python rNN_nazwa.py tlo` robi samo tło.
 
 ## QA
 
