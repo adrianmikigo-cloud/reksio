@@ -11,6 +11,9 @@ dist/
 *.ai
 *.sketch
 *.fig
+.arena/
+__pycache__/
+*.pyc
 
 # Ciężkie oryginały klubowe poza gitem (pełna mapa: STRUKTURA.md)
 media/zdjecia/_inbox/*
