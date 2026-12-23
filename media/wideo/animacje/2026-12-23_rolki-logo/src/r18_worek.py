@@ -149,17 +149,19 @@ def osprzet(f):
     px, py = 540, -40
     kat = sorted([f + math.pi / 4 + j * math.pi / 2 for j in range(4)], key=lambda a: math.cos(a))
     for a in kat:
-        X = 540 + R * .93 * math.sin(a)
-        Y = GORA + 44 - 30 * math.cos(a)
+        X = 540 + (XM - 16) * math.sin(a)
+        rant = OKO + (GORA - OKO) * float(PER[0, int(np.clip(X, 0, W - 1))])
+        Y = rant + (26 if math.cos(a) > .12 else 3)
         g = int(26 + 26 * (math.cos(a) + 1) / 2)
         sz = 26
         e = np.array([[px - 9, py], [px + 9, py], [X + sz * .8, Y], [X - sz * .8, Y]])
         cv2.fillPoly(w, [np.round(e * 16).astype('int32')], (g, g, g + 1, 255), cv2.LINE_AA, 4)
         for s in (-.55, .55):
             cv2.line(w, (int((px + 9 * s) * 16), int(py * 16)), (int((X + sz * .8 * s) * 16), int(Y * 16)), (g + 42, g + 40, g + 38, 255), 2, cv2.LINE_AA, 4)
-        if math.cos(a) > -.2:
-            cv2.rectangle(w, (int(X - 24), int(Y - 8)), (int(X + 24), int(Y + 50)), (g - 8, g - 8, g - 8, 255), -1, cv2.LINE_AA)
-            cv2.rectangle(w, (int(X - 27), int(Y - 14)), (int(X + 27), int(Y + 2)), (150, 146, 140, 255), 5, cv2.LINE_AA)
+        if math.cos(a) > .12:
+            zw = max(math.cos(a), .35)
+            cv2.rectangle(w, (int(X - 24 * zw), int(Y - 8)), (int(X + 24 * zw), int(Y + 50)), (g - 8, g - 8, g - 8, 255), -1, cv2.LINE_AA)
+            cv2.rectangle(w, (int(X - 27 * zw), int(Y - 14)), (int(X + 27 * zw), int(Y + 2)), (150, 146, 140, 255), 5, cv2.LINE_AA)
             for q in (14, 36):
                 cv2.circle(w, (int(X), int(Y + q)), 6, (176, 170, 160, 255), -1, cv2.LINE_AA)
                 cv2.circle(w, (int(X - 2), int(Y + q - 2)), 2, (250, 246, 240, 255), -1, cv2.LINE_AA)
