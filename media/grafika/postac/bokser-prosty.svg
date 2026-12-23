@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 560" role="img" aria-label="Prosty bokser – grafika wektorowa"><title>Bokser – postać wektorowa</title>
+<!-- nogi -->
+<g id="nogi" fill="none" stroke="#F2C29B" stroke-width="28" stroke-linecap="round">
+  <path d="M202 442 L198 518"/>
+  <path d="M278 442 L282 518"/>
+</g>
+<!-- buty -->
+<g id="buty">
+  <ellipse cx="196" cy="528" rx="32" ry="15" fill="#DA2E2E"/>
+  <ellipse cx="284" cy="528" rx="32" ry="15" fill="#DA2E2E"/>
+  <rect x="162" y="538" width="68" height="9" rx="4.5" fill="#FFFFFF"/>
+  <rect x="250" y="538" width="68" height="9" rx="4.5" fill="#FFFFFF"/>
+</g>
+<!-- uszy -->
+<g id="uszy" fill="#F2C29B">
+  <circle cx="163" cy="158" r="17"/>
+  <circle cx="317" cy="158" r="17"/>
+</g>
+<!-- szyja -->
+<rect id="szyja" x="224" y="222" width="32" height="34" fill="#F2C29B"/>
+<!-- głowa -->
+<ellipse id="glowka" cx="240" cy="152" rx="80" ry="88" fill="#F2C29B"/>
+<!-- włosy -->
+<path id="wlosy" fill="#232323" d="M160 138 C160 72 200 52 240 52 C280 52 320 72 320 138 C305 102 285 92 240 92 C195 92 175 102 160 138 Z"/>
+<!-- oczy -->
+<g id="oczy" fill="#1B1B1B">
+  <circle cx="204" cy="152" r="10"/>
+  <circle cx="276" cy="152" r="10"/>
+</g>
+<g fill="#FFFFFF">
+  <circle cx="207" cy="149" r="3.5"/>
+  <circle cx="279" cy="149" r="3.5"/>
+</g>
+<!-- brwi -->
+<g id="brwi" fill="none" stroke="#232323" stroke-width="6" stroke-linecap="round">
+  <path d="M188 128 Q204 120 220 128"/>
+  <path d="M260 128 Q276 120 292 128"/>
+</g>
+<!-- usta -->
+<path id="usta" d="M214 198 Q240 220 266 198" fill="none" stroke="#8A4B3A" stroke-width="6" stroke-linecap="round"/>
+<!-- korpus -->
+<rect id="korpus" x="168" y="250" width="144" height="118" rx="30" fill="#F2C29B"/>
+<!-- ramiona -->
+<g id="ramiona" fill="none" stroke="#F2C29B" stroke-width="28" stroke-linecap="round">
+  <path d="M148 222 L186 288"/>
+  <path d="M332 222 L294 288"/>
+</g>
+<!-- mankiety -->
+<g id="mankiety" fill="#FFFFFF">
+  <rect x="116" y="214" width="46" height="30" rx="8"/>
+  <rect x="318" y="214" width="46" height="30" rx="8"/>
+</g>
+<!-- rękawice -->
+<g id="rekaawice" fill="#DA2E2E">
+  <circle cx="139" cy="182" r="36"/>
+  <circle cx="341" cy="182" r="36"/>
+</g>
+<g fill="#FFFFFF" opacity="0.35">
+  <ellipse cx="126" cy="166" rx="12" ry="8" transform="rotate(-25 126 166)"/>
+  <ellipse cx="328" cy="166" rx="12" ry="8" transform="rotate(-25 328 166)"/>
+</g>
+<!-- spodenki -->
+<path id="spodenki" fill="#1B1B1B" d="M166 362 L314 362 L324 442 Q240 460 156 442 Z"/>
+<!-- pasek -->
+<rect id="pasek" x="166" y="362" width="148" height="22" rx="8" fill="#DA2E2E"/>
+</svg>

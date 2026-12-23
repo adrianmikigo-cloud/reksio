@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 720" role="img" aria-label="Zakapturzony asasyn z profilu – grafika wektorowa"><title>Asasyn – profil</title>
+<defs>
+  <linearGradient id="pelerynaG" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#3D3D3D"/><stop offset="1" stop-color="#191919"/>
+  </linearGradient>
+  <linearGradient id="kapturG" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#454545"/><stop offset="1" stop-color="#171717"/>
+  </linearGradient>
+  <linearGradient id="stal" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#EDEDED"/><stop offset="1" stop-color="#969696"/>
+  </linearGradient>
+</defs>
+
+<!-- nogi -->
+<g id="nogi" fill="none" stroke-linecap="round">
+  <path d="M368 566 L338 640" stroke="#242424" stroke-width="30"/>
+  <path d="M338 640 L332 688" stroke="#1D1D1D" stroke-width="26"/>
+  <path d="M424 566 L468 624" stroke="#1D1D1D" stroke-width="30"/>
+  <path d="M468 624 L486 686" stroke="#171717" stroke-width="26"/>
+</g>
+
+<!-- buty -->
+<g id="buty" fill="#121212">
+  <path d="M300 688 L364 688 Q372 700 360 704 L308 704 Q298 698 300 688 Z"/>
+  <path d="M452 686 L516 686 Q524 698 512 702 L460 702 Q450 696 452 686 Z"/>
+</g>
+<g stroke="#6E6E6E" stroke-width="3" stroke-linecap="round" opacity="0.7">
+  <path d="M306 693 L356 693"/><path d="M458 691 L508 691"/>
+</g>
+
+<!-- łuk na plecach -->
+<g id="luk">
+  <path d="M448 196 Q512 160 516 108" fill="none" stroke="#8A6B45" stroke-width="9" stroke-linecap="round"/>
+  <path d="M448 196 L516 108" stroke="#D8D8D8" stroke-width="2.5"/>
+  <path d="M470 120 L500 88" stroke="#B9B9B9" stroke-width="4" stroke-linecap="round"/>
+  <path d="M482 132 L508 98" stroke="#B9B9B9" stroke-width="4" stroke-linecap="round"/>
+  <path d="M500 88 L508 76 L512 90 Z" fill="#C9C9C9"/>
+  <path d="M508 98 L516 86 L520 100 Z" fill="#C9C9C9"/>
+</g>
+
+<!-- peleryna / płaszcz -->
+<path id="peleryna" fill="url(#pelerynaG)" d="M332 272 Q390 256 438 272 L452 470 Q470 545 512 592 Q455 582 400 568 L360 470 Q348 380 332 272 Z"/>
+<path d="M336 280 Q350 380 362 468" fill="none" stroke="#7A7A7A" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+<g id="folds" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.45">
+  <path d="M352 305 Q362 385 356 460"/>
+  <path d="M400 292 Q410 382 405 455"/>
+  <path d="M446 302 Q456 392 472 482"/>
+  <path d="M472 432 Q510 482 530 545"/>
+</g>
+
+<!-- pasek -->
+<path id="pasek" fill="#222222" d="M338 398 L452 398 L454 430 L336 430 Z"/>
+<rect x="380" y="402" width="30" height="20" rx="3" fill="none" stroke="#C9C9C9" stroke-width="4"/>
+
+<!-- kaptur -->
+<path id="kaptur" fill="url(#kapturG)" d="M305 265 C285 190 305 110 365 75 C425 42 480 85 478 155 C477 215 445 258 398 272 C365 280 325 278 305 265 Z"/>
+<path d="M310 150 C318 105 345 80 385 72" fill="none" stroke="#6E6E6E" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+<!-- cień twarzy -->
+<path id="twarz" fill="#0B0B0B" d="M320 170 C318 210 330 240 355 252 C380 262 405 250 412 222 C418 196 408 168 385 158 C360 148 326 152 320 170 Z"/>
+<circle cx="338" cy="196" r="2.5" fill="#FFFFFF" opacity="0.6"/>
+<circle cx="360" cy="196" r="2.5" fill="#FFFFFF" opacity="0.6"/>
+
+<!-- ramię tylne -->
+<g id="ramie-tylne" fill="none" stroke-linecap="round">
+  <path d="M442 302 L488 388" stroke="url(#pelerynaG)" stroke-width="34"/>
+  <path d="M488 388 L474 466" stroke="url(#pelerynaG)" stroke-width="30"/>
+</g>
+<circle cx="472" cy="470" r="16" fill="#1A1A1A"/>
+
+<!-- ramię przednie -->
+<g id="ramie-przednie" fill="none" stroke-linecap="round">
+  <path d="M352 300 L285 378" stroke="url(#pelerynaG)" stroke-width="34"/>
+  <path d="M285 378 L240 446" stroke="url(#pelerynaG)" stroke-width="30"/>
+</g>
+<circle cx="232" cy="452" r="17" fill="#1A1A1A"/>
+
+<!-- sztylet -->
+<g id="sztylet">
+  <rect x="228" y="448" width="12" height="20" rx="4" fill="#5A3A1A"/>
+  <path d="M232 464 L204 538 L214 543 L244 470 Z" fill="url(#stal)"/>
+</g>
+</svg>
