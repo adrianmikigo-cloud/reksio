@@ -176,12 +176,12 @@ def klatka(t, i):
     bi = cv2.remap(bi.astype('float32'), xx + UX, yy + UY, cv2.INTER_LINEAR)
     bx = -500 + 2100 * float(prog(7.05, 8.15, t))
     ob = skora(t, i, T, np.clip(np.maximum(ink_c, ink_r) + bi, 0, 1), 1.5, bx, red, bi)
-    # maszynka, trzy położenia na klatkę: naturalna smuga ruchu
+    # maszynka, kilka położeń na klatkę: naturalna smuga ruchu
     wyj = float(prog(7.12, 7.75, t))
     if wyj < 1:
         px, py = [], []
-        for d in (0, 1, 2):
-            a, b, pr = igla(max(t - d / FPS / 3.4, T0 + .02))
+        for d in range(7):
+            a, b, pr = igla(max(t - d / FPS / 9, T0 + .02))
             px.append(a), py.append(b)
         wys = 1 - igla(t)[2] + wyj * 3
         buz = 2.2 * math.sin(i * 2.4)
@@ -190,8 +190,8 @@ def klatka(t, i):
         for a, b in zip(px, py):
             dx = a - TIPX + os_[0] * (wys * 22 + buz) + 900 * wyj ** 1.6
             dy = b - TIPY + os_[1] * (wys * 22 + buz) + 1100 * wyj ** 1.6
-            am += cv2.warpAffine(MA, np.float32([[1, 0, dx], [0, 1, dy]]), (W, H)) / 3
-            cn += cv2.warpAffine(CI, np.float32([[1, 0, dx + 6 + 34 * wys], [0, 1, dy + 3 + 20 * wys]]), (W, H)) / 3
+            am += cv2.warpAffine(MA, np.float32([[1, 0, dx], [0, 1, dy]]), (W, H)) / 7
+            cn += cv2.warpAffine(CI, np.float32([[1, 0, dx + 6 + 34 * wys], [0, 1, dy + 3 + 20 * wys]]), (W, H)) / 7
         ob = ob * (1 - .62 * np.clip(cn, 0, 1))[..., None]
         ob = ob * (1 - am[..., 3:]) + am[..., :3] * (.55 + .6 * LAMPA)[..., None]
     zo = odd(t) + .035 * float(prog(6.9, 8.5, t)) + .05 * (1 - float(prog(0, 1.6, t)))
