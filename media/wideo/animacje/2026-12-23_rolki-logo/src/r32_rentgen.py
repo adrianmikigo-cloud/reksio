@@ -35,12 +35,12 @@ for a, b in zip(gx_, gy_):
         cv2.circle(GWI, (int(a * 8), int(b * 8)), 5 * 8, 1., -1, cv2.LINE_AA, 3)
 GWI = cv2.GaussianBlur(GWI, (0, 0), .8)
 SRO = (533., 1122.)                                                              # skrzyżowanie rąk na obrazie
-CEL = (548., 772.)                                                               # i w logo
+CEL = (545., 778.)                                                               # i w logo
 
 
-def kosci(t, s, cx, cy, zanik):
+def kosci(t, s, cx, cy, zanik, sp=1.):
     """Prześwietlenie rąk w skali s, ze skrzyżowaniem w punkcie cx, cy."""
-    Mx = np.float32([[s, 0, cx - s * SRO[0]], [0, s, cy - s * SRO[1]]])
+    Mx = np.float32([[s, 0, cx - s * SRO[0]], [0, s * sp, cy - s * sp * SRO[1]]])
     a = XR if zanik <= 0 else XR * (1 - zanik * prog(1150, 1560, yy))[..., None]
     if s < .7:
         a = cv2.GaussianBlur(a, (0, 0), .42 / s)
@@ -79,8 +79,8 @@ def klatka(t, i):
     u = float(prog(2.15, 3.45, t))
     s = 1.04 + .05 * min(t, 2.4) / 2.4
     s = s * (.40 / s) ** u
-    cx, cy = SRO[0] + (CEL[0] - SRO[0]) * u, 1010 + (CEL[1] - 1010) * u
-    ko = kosci(t, s, cx, cy, float(prog(2.3, 3.2, t)))
+    cx, cy = SRO[0] + (CEL[0] - SRO[0]) * u, 1094 + (CEL[1] - 1094) * u
+    ko = kosci(t, s, cx, cy, float(prog(2.0, 2.4, t)), 1 - .32 * u)
     y1 = -120 + (H + 260) * wyjscie(t, -.25, 1.95) if t < 2.2 else 9e9             # pierwszy skan w dół
     wid = prog(-6, 6, y1 - yy)
     swi = np.exp(-np.clip(y1 - yy, 0, None) / 260) * (t < 2.2)
@@ -96,7 +96,7 @@ def klatka(t, i):
         # w tarczy zostają kości, a na nich kreska z logo
         wn = TARM * w2
         got = float(prog(4.7, 5.5, t))
-        ob = ob * (1 - (np.clip(M['obwodka'], 0, 1) * w2)[..., None]) + (KLI * 1.7 + ko * (1.15 - .97 * got)) * wn[..., None]
+        ob = ob * (1 - (np.clip(M['obwodka'], 0, 1) * w2)[..., None]) + (KLI * 1.7 + ko * (1.15 - 1.10 * got)) * wn[..., None]
         me = RAMA * .80 + FT * .85 + GWI * RAMA * 1.0 + RI * .55 + RE * .62
         me = me * (1 - got) + 0
         q = float(prog(5.05, 6.05, t))
@@ -126,7 +126,7 @@ def samo(t, i):
     t = t % 6
     yl = H / 2 - (H / 2 + 90) * math.cos(2 * math.pi * t / 6)
     d = np.abs(yy - yl)
-    ko = kosci(t, 1.05, SRO[0], 1010, 0)
+    ko = kosci(t, 1.05, SRO[0], 1086, 0)
     ob = KLI + ko * (.55 + .95 * np.exp(-d / 210))[..., None] + listwa(yl, .8) + POD
     ob += rozmyj(ob, 11) * .16 + rozmyj(ob, 60) * .10
     return ton(koniec(ob, i % 180), 1.35, i)
