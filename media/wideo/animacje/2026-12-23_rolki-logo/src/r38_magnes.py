@@ -91,7 +91,7 @@ def otoczenie(rx, ry, t):
     E += (pudlo(rx, ry, .70 - d, .10, .075, .42) * 1.9)[..., None] * np.array([1., .045, .05], 'float32')
     E += (pudlo(rx, ry, -.05 + d, .76, .46, .05) * .75)[..., None] * np.array([.55, .75, 1.], 'float32')
     q = np.hypot(rx, ry)
-    E += (.055 * prog(.55, 1., q) + .012)[..., None]
+    E += (.030 * prog(.7, 1., q) + .006 + .17 * prog(.25, -.95, ry + .35 * rx) * prog(.1, .5, q))[..., None]
     return E
 
 
@@ -144,12 +144,13 @@ def kleks(t, mx, my, R, amp, faz=0.):
     """Kałuża wędrująca za magnesem: brzeg i kolce ułożone w spiralę."""
     an = np.arctan2(yy - my, xx - mx)
     fi = R * (1 + .035 * np.sin(3 * an + 2.1 * t + faz) + .022 * np.sin(5 * an - 3.1 * t)) - np.hypot(xx - mx, yy - my)
-    c = 40.
+    c = 37.
     r_, a_ = FIL[:, 0] * c, FIL[:, 1] + .22 * t
     X, Y = mx + r_ * np.cos(a_), my + r_ * np.sin(a_)
-    A = amp * 118 * (.35 + .65 * prog(10, 90, R - r_)) * prog(-10, 12, R - r_) * (.86 + .14 * np.sin(t * 6 - r_ / 42)) * (.72 + .28 * np.exp(-(r_ / (R * .75)) ** 2))
-    o = .62 * r_ / 300
-    return fi, X, Y, A, 46 + 5 * r_ / 300, np.cos(a_) * o * A * 1.75, np.sin(a_) * o * A * 1.75
+    wz = prog(2, 46, R - r_)
+    A = amp * 122 * wz * (.86 + .14 * np.sin(t * 6 - r_ / 42)) * (.72 + .28 * np.exp(-(r_ / (R * .75)) ** 2))
+    o = (.10 + .95 * np.sqrt(np.clip(r_ / 300, 0, 1.6))) * A
+    return fi, X, Y, A, (34 + 5 * r_ / 300) * (.45 + .55 * wz), np.cos(a_) * o, np.sin(a_) * o
 
 
 def klatka(t, i):
