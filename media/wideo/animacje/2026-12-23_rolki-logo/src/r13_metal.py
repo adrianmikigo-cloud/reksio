@@ -90,10 +90,8 @@ def klatka(t, i):
     nz = 1 / np.sqrt(gx * gx + gy * gy + 1)
     nx, ny = -gx * nz, -gy * nz
     ob_ = .55 * math.sin(.75 * (t - 1.0))          # światło obchodzi logo dookoła
-    if t > 4.2:
-        ob_ += .0
-    Rx = 2 * nz * nx + (xx - 540) / 1500 + ob_ * .55
-    Ry = 2 * nz * ny + (yy - 1050) / 1500
+    Rx = 2 * nz * nx + (xx - 540) / 1100 + (yy - 830) / 1800 * e + ob_ * .8
+    Ry = 2 * nz * ny + (yy - 1130) / 900 * e + (yy - 1050) / 1500 * (1 - e)
     sk = ENV.shape[0] / 3.2
     odb = cv2.remap(ENV, ((Rx + 1.6) * sk).astype('float32'), ((Ry + 1.6) * sk).astype('float32'), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     a = np.clip(d + .5, 0, 1)[..., None]
@@ -103,11 +101,11 @@ def klatka(t, i):
     lak = kol / np.maximum(kr, .02) * (.50 + .85 * np.clip(lum, 0, 1.1)) + odb * .20
     kon = float(prog(5.3, 6.4, t)) * .55           # na koniec spokojniej, barwy zbliżone do znaku
     lak = lak * (1 - kon) + (kol / np.maximum(kr, .02) + odb * .05) * kon
-    met = odb * 1.25 * (1 - c) + lak * c
+    met = odb * (1.2 + .35 * e) * (1 - c) + lak * c
     czolo = np.exp(-(((t - 3.35) * 900 - ODL - 60) / 60) ** 2)[..., None]
     met += czolo * odb * .8
     # tło: ciemny, lekko lśniący blat
-    tl = (.012 + .030 * np.exp(-(((yy - 830) / 620) ** 2 + ((xx - 540) / 560) ** 2)))[..., None] * np.array([1., .98, 1.05], 'float32')
+    tl = (.0025 + .0135 * np.exp(-(((yy - 860) / 560) ** 2 + ((xx - 540) / 480) ** 2)))[..., None] * np.array([1., .95, 1.0], 'float32')
     cie = rozmyj(np.roll(a[..., 0], (16, 8), (0, 1)), 16)[..., None]
     pod = rozmyj((met * a), 60) * .32 + rozmyj(met * a, 14) * .10
     ob = (tl + pod * .55) * (1 - .75 * cie)
