@@ -311,3 +311,91 @@ def obrys(m, odstep):
     u = np.arange(n) / n * s[-1]
     z = np.r_[c, c[:1]]
     return np.interp(u, s, z[:, 0]), np.interp(u, s, z[:, 1])
+
+
+# ---------------------------------------------------------------- dodatki do rolek 21-30
+def maski(k, x, y):
+    """Maski części logo oraz trzy warstwy kolorów: białe, czerwone i czarne wnętrze tarczy."""
+    M = {i: maska(sciezka(i), k, x, y) for i in ('obwodka', 'tarcza', 'piesci-biale', 'piesci-czerwone', 'ring', 'reksio', 'fight-team')}
+    lit = M['reksio']
+    M['rama'] = np.clip(M['obwodka'] - M['tarcza'], 0, 1) * (1 - lit)
+    M['BIA'] = np.maximum(np.maximum(M['rama'], M['fight-team']), M['piesci-biale'] * (1 - lit))
+    M['CZE'] = np.maximum(np.maximum(M['ring'] * (1 - M['obwodka']), lit), M['piesci-czerwone'] * (1 - lit))
+    M['CZA'] = np.clip(M['tarcza'] * (1 - lit) - M['piesci-biale'] - M['piesci-czerwone'], 0, 1)
+    M['ALL'] = np.maximum.reduce([M[i] for i in ('obwodka', 'ring', 'reksio', 'fight-team')])
+    return M
+
+
+def punkty_w(m, n, r, kraw=5., kr=1.6):
+    """n losowych punktów w środku kształtu, gęściej przy krawędzi."""
+    d = odl(m)
+    w = np.where(d > 0, .35 + kr * np.exp(-np.clip(d, 0, None) / kraw), 0).ravel()
+    i = r.choice(len(w), n, p=w / w.sum())
+    return np.c_[i % m.shape[1] + r.random(n), i // m.shape[1] + r.random(n)]
+
+
+@njit(fastmath=True, cache=True)
+def pyl_gw(buf, X, Y, C):
+    """Drobne punkty światła rozłożone na cztery sąsiednie piksele."""
+    h, w = buf.shape[:2]
+    for a in range(X.shape[0]):
+        ix, iy = int(math.floor(X[a])), int(math.floor(Y[a]))
+        if ix < 0 or iy < 0 or ix >= w - 1 or iy >= h - 1:
+            continue
+        fx, fy = X[a] - ix, Y[a] - iy
+        for dy in (0, 1):
+            for dx in (0, 1):
+                k = (fx if dx else 1 - fx) * (fy if dy else 1 - fy)
+                for c in range(3):
+                    buf[iy + dy, ix + dx, c] += C[a, c] * k
+
+
+_TK = _TS = None
+
+
+def _tlo_jedna(i):
+    """Klatka pętli: ostatnia sekunda przechodzi płynnie w pierwszą."""
+    n = round(_TS * FPS)
+    a = _TK((i + FPS) / FPS, i)
+    j = i - (n - FPS)
+    if j < 0:
+        return a
+    q = (j + .5) / FPS
+    q = q * q * (3 - 2 * q)
+    return np.clip(a * (1 - q) + _TK(j / FPS, i) * q + .5, 0, 255).astype('uint8')
+
+
+def tlo_film(slug, klatka, sek=6.):
+    """Samo tło bez logo jako zapętlony film: tla-i-tekstury/ruchome/tlo_<slug>_9x16.mp4 + okładka + podgląd."""
+    global _TK, _TS
+    import imageio_ffmpeg
+    _TK, _TS = klatka, sek
+    kat = TLA / 'ruchome'
+    (kat / 'podglad').mkdir(parents=True, exist_ok=True)
+    plik = kat / f'tlo_{slug}_9x16.mp4'
+    ff = imageio_ffmpeg.get_ffmpeg_exe()
+    kol = ['-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an']
+    x = subprocess.Popen([ff, '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv',
+                          '-c:v', 'libx264', '-preset', 'slow', '-crf', '21', '-maxrate', '6M', '-bufsize', '9M', '-profile:v', 'high', '-level', '4.2', '-g', str(FPS), *kol, str(plik)], stdin=subprocess.PIPE)
+    with mp.get_context('fork').Pool(2) as p:
+        for i, f in enumerate(p.imap(_tlo_jedna, range(round(sek * FPS)), chunksize=1)):
+            x.stdin.write(f.tobytes())
+            if i == round(sek * FPS / 3):
+                Image.fromarray(f).save(kat / f'tlo_{slug}_9x16.jpg', quality=90, optimize=True)
+    x.stdin.close()
+    assert x.wait() == 0
+    subprocess.run([ff, '-y', '-loglevel', 'error', '-i', str(plik), '-vf', 'scale=540:960:flags=lanczos', '-c:v', 'libx264', '-preset', 'slow', '-crf', '26', '-profile:v', 'main', *kol,
+                    str(kat / 'podglad' / plik.name)], check=True)
+    print('tło', slug, round(plik.stat().st_size / 1e6, 1), 'MB')
+
+
+def start(nazwa, klatka, sek, okladka, tlo_=None, slug=None):
+    """Bez argumentów: rolka i ruchome tło. „tlo”: samo tło. Liczby: arkusz próbny; „t” przed liczbami: arkusz tła."""
+    a = sys.argv[1:]
+    if a and a[0] == 't':
+        sys.argv = sys.argv[:1] + a[1:]
+        return film(nazwa + '-tlo', tlo_, sek, okladka)
+    if not a or a[0] != 'tlo':
+        film(nazwa, klatka, sek, okladka)
+    if tlo_ is not None and (not a or a[0] == 'tlo'):
+        tlo_film(slug, tlo_)
