@@ -36,7 +36,7 @@ MX, MY = 630 - 300, 720                              # (x', y') = (630 - y, x)
 DLX = 300 * SKP * 1.12                               # od środka do dziobu ciągnika
 
 L = Logo(860, 540, 860)
-Z = Znak(L, .0)
+CIEN = podklad(L, .40, 80)
 C = L.cz('wszystko')
 r = np.random.default_rng(85)
 # logo ułożone z trawy: włókna wzdłuż jazdy modulują krycie i jasność
@@ -96,6 +96,7 @@ def widok(t, i, znak=True, masz=True, prz_=0.):
     K = np.vstack([M, [0, 0, 1]]) @ np.vstack([q, [0, 0, 1]])
     ob = cv2.warpAffine(POLE.p[poz], K[:2].astype('float32'), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)[..., :3]
     if znak:
+        ob = ob * (1 - CIEN * plynnie(t, 3.4, 5.0))
         gr = np.clip((xm(t) - 60 - XX) / 130 + .25 * wl, 0, 1)
         d = plynnie(t, 4.2, 5.3)                      # trawa przechodzi w czyste białe logo
         cz_ = np.dstack([(TRAWA * (1 - d) + C * d) * gr[..., None], SWR * gr * .62])
