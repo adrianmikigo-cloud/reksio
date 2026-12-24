@@ -1,0 +1,106 @@
+{
+ "A": [
+  {
+   "num": "01",
+   "name": "Arena Night",
+   "desc": "ring, snopy światła, liny — klasyczne „fight night”"
+  },
+  {
+   "num": "02",
+   "name": "Red Smoke",
+   "desc": "czerwony dym, znak w chmurze światła"
+  },
+  {
+   "num": "03",
+   "name": "Brick",
+   "desc": "ceglana ściana, duża typografia"
+  },
+  {
+   "num": "04",
+   "name": "Steel",
+   "desc": "stal i iskry — siła, technika, determinacja"
+  },
+  {
+   "num": "05",
+   "name": "Concrete Light",
+   "desc": "jasna, minimalna — wersja „do druku”"
+  },
+  {
+   "num": "06",
+   "name": "Flag",
+   "desc": "biało-czerwona tkanina — lokalny, polski charakter"
+  },
+  {
+   "num": "07",
+   "name": "Rays",
+   "desc": "czerwone promienie — mocny, plakatowy rytm"
+  },
+  {
+   "num": "08",
+   "name": "Halftone",
+   "desc": "jasna, graficzna — raster i duża typografia"
+  },
+  {
+   "num": "09",
+   "name": "Camo",
+   "desc": "moro + monochromatyczne logo — twardy, klubowy klimat"
+  },
+  {
+   "num": "10",
+   "name": "Neon",
+   "desc": "neonowa ramka i poświata — eventy, gale"
+  }
+ ],
+ "B": [
+  {
+   "num": "11",
+   "name": "Big Type",
+   "desc": "typografia jako bohater — hasło na cały kadr"
+  },
+  {
+   "num": "12",
+   "name": "Diagonal Split",
+   "desc": "ukośny podział czerwieni i czerni"
+  },
+  {
+   "num": "13",
+   "name": "Mark Repeat",
+   "desc": "wzór z tarczy + centralna plakietka"
+  },
+  {
+   "num": "14",
+   "name": "Spotlight",
+   "desc": "snop światła i cisza wokół — dramatyzm"
+  },
+  {
+   "num": "15",
+   "name": "Stencil",
+   "desc": "szablon i spray — surowy, uliczny charakter"
+  },
+  {
+   "num": "16",
+   "name": "Grid Poster",
+   "desc": "siatka, światło, porządek — wersja „drukarska”"
+  },
+  {
+   "num": "17",
+   "name": "Ropes Wide",
+   "desc": "liny ringu przez cały kadr"
+  },
+  {
+   "num": "18",
+   "name": "Two Blocks",
+   "desc": "dwa bloki: czerwień i grafit — czysto i mocno"
+  },
+  {
+   "num": "19",
+   "name": "Sparks Night",
+   "desc": "iskry i poświata — energia treningu"
+  },
+  {
+   "num": "20",
+   "name": "Red Frame",
+   "desc": "gruba czerwona rama — mocna, prosta oprawa"
+  }
+ ]
+}
