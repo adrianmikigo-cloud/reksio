@@ -4,7 +4,7 @@ from foto import *
 
 SEK = 7.5
 Y0 = 1010                                            # wysokość cięcia
-A = Scena('forwarder', 2.02, 440, 520, 540, 1420, 190, 60, 150, 640, lambda a: kolorki(a, 1.15, 1., .03, .86), plan=False)
+A = Scena('forwarder', 2.02, 440, 520, 540, 1420, 190, 60, 150, 640, lambda a: kolorki(a, 1.12, 1., .03, .76), plan=False)
 B = Scena('noc', 2.0, 445, 590, 540, 1605, 225, 0, 190, 740, lambda a: kolorki(a, 1.12, 1.02, -.02, .92))
 KA = A.rys(1.0)
 ZA = A.rys(1.12)
@@ -36,7 +36,7 @@ def polowa(kl, gora):
 TA, TB = .35, 1.75                                   # piła w kadrze
 GD, DD = polowa(KA, True), polowa(KA, False)
 
-n = 1500
+n = 1300
 tw = r.uniform(TA, TB, n)
 WI = Wiory(tw, -260 + (tw - TA) / (TB - TA) * 1500 - r.uniform(60, 330, n), Y0 + r.normal(0, 6, n), -r.uniform(100, 1500, n), -r.uniform(200, 1900, n) + (r.random(n) < .35) * 1700, 84,
            rozm=(5, 27), zycie=1.8)
@@ -66,7 +66,7 @@ K_K = 900 * 2.2 + 900 * (1 - math.exp(-(T_K - 2.2)))
 
 
 def klatka(t, i):
-    o = plynnie(t, 1.5, 2.75)                        # rozchodzenie się połówek
+    o = plynnie(t, 1.5, 3.0)                        # rozchodzenie się połówek
     zb = 1.10 - .10 * wyjscie(t, 1.5, 3.4) + .02 * plynnie(t, 3, SEK + 2)
     if t < 1.45:
         ob = KA.copy()
@@ -79,8 +79,10 @@ def klatka(t, i):
         ob = B.rys(zb, 20 * math.sin(t * .4), 0, .03 * (1 - wyjscie(t, 1.5, 4.5)))
         if o < .999:
             u = o ** 1.6 * 1250
+            pr = (plynnie(t + .017, 1.5, 3.0) ** 1.6 - plynnie(t - .017, 1.5, 3.0) ** 1.6) * 1250
             for q, dy, kt in ((DD, u, 7 * o), (GD, -u, -5 * o)):
                 w = przy(q, 1 + .05 * o, 0, dy + (0 if q is GD else 10), 540, Y0, kt)
+                w = smuga(w, 0, pr * .9)              # rozmycie ruchu rozjeżdżających się połówek
                 c = cv2.resize(cv2.blur(cv2.resize(w[..., 3], None, fx=.25, fy=.25), (41, 41)), (W, H))
                 ob = ob * (1 - .62 * c[..., None])
                 ob = naloz(ob, w)
