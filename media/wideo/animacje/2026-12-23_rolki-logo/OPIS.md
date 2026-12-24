@@ -2,7 +2,8 @@
 
 - Data: 2026-12-23
 - Status: **do akceptacji klubu**, tak jak samo logo wektorowe.
-- Format: 40 filmów MP4, 1080×1920 (9:16), 30 kl./s, H.264, yuv420p, bez dźwięku.
+- Format: 50 filmów MP4, 1080×1920 (9:16), 30 kl./s, H.264, yuv420p, bez dźwięku.
+  Wyjątek: rolka 50 (sting/pętla) ma tylko 3,0 s.
 - Kanały: Facebook Reels, Instagram Reels, Stories, YouTube Shorts.
 - Podgląd: `index.html`. W `podglad/` są lekkie wersje 540×960 tylko na stronę,
   a w `okladki/` okładki 1080×1920.
@@ -49,8 +50,18 @@
 | `reksio_rolka-38-magnes_v1.mp4` | Czarna ciecz jeży się kolcami i zmienia w logo. | 7,8 s | rysowane w kodzie |
 | `reksio_rolka-39-zebatki_v1.mp4` | Pierścienie jak w sejfie obracają się i składają logo. | 7,8 s | `tlo_mechanizm_9x16.jpg` |
 | `reksio_rolka-40-kulki_v1.mp4` | Tysiące kulek wirują i osiadają w logo. | 8,0 s | rysowane w kodzie |
+| `reksio_rolka-41-combo_v1.mp4` | Cztery ciosy dokładają warstwy logo (białą, czerwoną, czarną), licznik x1–x4, iskry po serii. (2026-12-24) | 7,0 s | `tlo_sala-ciemna_9x16.jpg` |
+| `reksio_rolka-42-pryzmat_v1.mp4` | Biały promień rozszczepia się w pasma tęczy na logo, sweep na końcu wraca do kolorów klubu. | 7,0 s | rysowane w kodzie (czarne tło) |
+| `reksio_rolka-43-termowizja_v1.mp4` | Fala ciepła przechodzi przez znak od środka: błękit → magenta → żar, potem stygnie do kolorów klubu. | 7,0 s | `tlo_sala-ciemna_9x16.jpg` (ciemne, niebieskie) |
+| `reksio_rolka-44-sito-druk_v1.mp4` | Rakla przejeżdża po szarej tkaninie i nakłada logo jak farbę sitową, na końcu połysk. | 7,5 s | tkanina rysowana w kodzie |
+| `reksio_rolka-45-mapa-pin_v1.mp4` | Schemat mapy, pinezka z mini-logo spada z falami i etykietą SKARSZEWY. | 7,5 s | rysowane w kodzie |
+| `reksio_rolka-46-wireframe_v1.mp4` | Węzły konturu łączą się siatką falą od góry, potem wypełnia go kolor klubu. | 7,5 s | rysowane w kodzie (siatka) |
+| `reksio_rolka-47-snieg_v1.mp4` | Płatki sypią się nocą, zaspa rośnie od dołu wyżej w kształcie znaku, na końcu kolor logo. | 7,5 s | `tlo_miasto-noca_9x16.jpg` (rozmyte) |
+| `reksio_rolka-48-aurora_v1.mp4` | Fale zorzy polarnej falują nad nocnym niebem, logo zapala się w ich świetle. | 7,5 s | rysowane w kodzie |
+| `reksio_rolka-49-broadcast_v1.mp4` | Czerwony pasek transmisji sportowej wjeżdża od lewej, logo przecina sweep, na dole ticker dyscyplin. | 7,0 s | `tlo_sala-ciemna_9x16.jpg` |
+| `reksio_rolka-50-sting-loop_v1.mp4` | Logo pulsuje na beat co sekundę z pierścieniem — zaplanowana pętla 1 s ×3, sting intro/outro. | 3,0 s | `tlo_ring-ciemny_9x16.jpg` |
 
-Tła z 21–40 są też osobno, bez logo i w ruchu: `media/grafika/tla-i-tekstury/ruchome/`.
+Tła z 21–40 i 41–49 są też osobno, bez logo i w ruchu (rolka 50 nie ma osobnego tła): `media/grafika/tla-i-tekstury/ruchome/`.
 
 ## Jak użyć
 
@@ -58,13 +69,15 @@ Tła z 21–40 są też osobno, bez logo i w ruchu: `media/grafika/tla-i-tekstur
 - 11 jest na święta, a 12 na sylwestra i Nowy Rok 2027. W kolejnych latach trzeba zmienić rok w 12.
 - Muzykę dodaj z biblioteki w aplikacji FB/IG. Nie zgrywaj utworów z YouTube ani Spotify.
 - Rolki nadają się też na początek lub koniec innego filmu (wejście albo zakończenie z logo).
+- Rolka 50 (3,0 s) to najkrótszy sting: zapętla się co sekundę (beat), więc nadaje się
+  na intro/outro serii albo zapętlone tło pod napisami w aplikacji.
 - Logo mieści się w środku kadru: nad opisem rolki, z dala od przycisków po prawej
   i w wycinku 3:4 widocznym na profilu.
 
 ## Logo i tła
 
 - Kształt logo pochodzi z `media/grafika/logo/eksporty/wektor/svg/`. AI nie rysowało logo.
-- 04–07, 10–12, 14, 16–22, 24, 25, 27–32, 34, 36, 38 i 39 kończą się logo w kolorach klubu.
+- 04–07, 10–12, 14, 16–22, 24, 25, 27–32, 34, 36, 38 i 39 oraz 41–50 kończą się logo w kolorach klubu (w 42 i 44 logo najpierw przybiera formę widma/farby, a na końcu wraca kolor).
   W 01, 02, 03, 08, 09, 13, 15, 23, 26, 33, 35, 37 i 40 logo jest z materiału sceny (rurki, cień, metal, nici, światła, chrom, odbicie,
   hologram, ryby, klapki, tusz, szkło, kulki); to kreacje, a nie nowe wersje znaku.
 - W 35 napis FIGHT TEAM jest czarny, bo biały zginąłby na skórze. To animacja, a nie projekt tatuażu.
@@ -78,17 +91,34 @@ Tła z 21–40 są też osobno, bez logo i w ruchu: `media/grafika/tla-i-tekstur
 - Plecy w 35 i kości w 32 to obrazy z AI, nie zdjęcia konkretnej osoby.
 - Zawodnicy w 19 to narysowane postacie, nie podobizny osób z klubu.
 - 08 pokazuje efekt haftu, a nie projekt dla hafciarni. Do haftu trzeba osobnego pliku.
+- 41–49 kończą się pełnym logo w kolorach klubu; w trakcie animacji znak jest z materiału
+  sceny (warstwy ciosów, widmo, ciepło, farba sitowa, siatka, śnieg, zorza, sweep) — to
+  kreacje, nie nowe wersje znaku. W 50 logo jest obecne od pierwszej klatki (pętla/beat).
+- 42, 44, 45, 46 i 48 mają tła rysowane w kodzie. Mapa w 45 jest schematyczna: ulice nie istnieją
+  naprawdę, a etykieta SKARSZEWY to tylko nazwa siedziby klubu (bez adresu).
+- Napisy w 41, 45 i 49: Oswald Bold (SIL OFL 1.1) z `site/assets/fonts/`, rysowane w kodzie.
+  Ticker w 49 wymienia dyscypliny klubowe z `FAKTY.md` (kickboxing, boks, fitness, grupy dziecięce).
+- 50 jest świadomą pętlą: scena jest okresowa co 1 s (puls + pierścień), więc granica pętli
+  wygląda jak każdy wewnętrzny beat; plik ma 3,0 s (3 okresy).
+
+## Kolejne efekty
+
+Rolki 41–50 wyrenderowano 2026-12-24 (`src/r41_*.py` … `r50_*.py`, ruchome tła jak w 21–40,
+arkusz kontaktowy: `arkusz-41-50.jpg`). Pozostałe pomysły 51–60 i formaty treści T1–T5:
+[`POMYSLY-NA-KOLEJNE-EFEKTY.md`](POMYSLY-NA-KOLEJNE-EFEKTY.md) (nadal niewyrenderowane).
 
 ## Zmiany
 
 `src/silnik.py` to wspólna część, a każda rolka ma swój plik `src/rNN_*.py`.
 `python rNN_nazwa.py 0.5 2 4` robi szybki arkusz kadrów, a bez liczb pełny film z okładką i podglądem.
-Od 21 w górę powstaje też ruchome tło bez logo; `python rNN_nazwa.py tlo` robi samo tło.
+Od 21 w górę (poza 50) powstaje też ruchome tło bez logo; `python rNN_nazwa.py tlo` robi samo tło.
 
 ## QA
 
 - [x] 1080×1920, 30 kl./s, plik otwiera się i zapętla
 - [x] Logo czytelne na końcu każdej rolki
 - [x] Migotanie: na żadnej rolce ćwierć kadru nie błyska 3 razy w ciągu sekundy
+- [x] 41–50 wyrenderowane 2026-12-24; parametry zweryfikowane (1080×1920, 30 kl./s,
+      czasy z tabeli powyżej), logo czytelne na końcu każdej rolki, 50 zapętla się co 1 s
 - [ ] Podgląd na telefonie w aplikacji FB i IG
 - [ ] Akceptacja klubu
