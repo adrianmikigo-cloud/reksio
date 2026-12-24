@@ -14,8 +14,9 @@ i nazw wyjść (`wuebbe_rolka-…`), nie edycja oryginału.
                   kolory marki Z PLIKU SVG: zieleń #94C11F, ciemna szarość
                   #575656, jasna szarość #9D9D9C
                   teksty TYLKO ze słów logo: FORST / UND / LANDSCHAFTSPFLEGE,
-                  stamp WÜBBE. Zero wymyślonych danych (adres/siedziba: brak
-                  źródła → etykiety mapy puste, element znika z kadru)
+                  stamp WÜBBE. Zero wymyślonych danych; siedziba z oficjalnej strony firmy
+                  (wuebbe-forst.de/kontakt: Winsen (Luhe)) → etykieta mapy 59;
+                  druga lokalizacja bez źródła → pusta (element znika)
 2. LOGO           normalizacja do płótna silnika 1180×1046:
                   python src/normalizuj_logo.py
                   (bbox alfy → skala tak, by znak miał max. 1020 px szerokości,
@@ -25,7 +26,8 @@ i nazw wyjść (`wuebbe_rolka-…`), nie edycja oryginału.
                   światła po linearyzacji ((sRGB/255)^2.2 per kanał):
                   K_CZERWONY = zieleń marki, K_BIALY/K_CZARNY = szarości,
                   KOLORY_WIDMA zielono-szara, TEKST_HASLO, TEKST_STAMP,
-                  ETYKIETA_MAPA/2 = '' (puste = brak napisu)
+                  ETYKIETA_MAPA = 'WINSEN (LUHE)' (strona firmy),
+                  ETYKIETA_MAPA2 = '' (puste = brak napisu)
 4. SZABLON        wybór mechaniki 51–60 (tabela niżej). Patche kontekstowe
                   Wuebbe vs demo REKSIO: r52 panele w kolorach marki zamiast
                   bordowo-granatowych, r54 tło sali zamiast ringu bokserskiego
@@ -53,6 +55,21 @@ i nazw wyjść (`wuebbe_rolka-…`), nie edycja oryginału.
 | 58 | Minimal reveal | powolny fade+zoom, jeden sweep światła | logo | spokojna wersja premium |
 | 59 | Map pin ×2 | dwie pinezki z logo, trasa rysuje się falą | etykiety map (puste) | bez etykiet do czasu danych o siedzibie |
 | 60 | Sting-loop v2 | puls logo na beat + kwadratowe pierścienie, okres 1 s ×3 | logo, kolor beatu | pętla 3 s do intro/outro serii |
+
+## Animacje branżowe WUEBBE 61–66 (efekty pisane pod branżę)
+
+Sceny spoza uniwersalnej biblioteki 51–60: ten sam silnik i `konfig.py`, ale mechaniki
+i tła dopasowane do leśnictwa/pielęgnacji krajobrazu (oferta ze strony firmy).
+Tła generuje `src/generuj_tla_lesne.py` (proceduralne, w palecie marki).
+
+| Nr | Scena | Mechanika | Tło |
+| --- | --- | --- | --- |
+| 61 | Piła | tarcza piły przecina kadr po skosie, logo odsłania się za linią cięcia, iskry; tarcza parkuje w rogu | słoje drewna |
+| 62 | Las o świcie | dryfujące pasma mgły, poświata słońca i promienie, logo wyłania się z mgły | las we mgle |
+| 63 | Słoje | animowane pierścienie przyrostu + impulsy, logo wypalone → wypełnienie kolorem od środka | słoje drewna |
+| 64 | Liście | sprite'y liści zlatują i osiadają w kształcie logo, finał: czysty znak | korona (bokeh) |
+| 65 | Wzrost | logo wyrasta z linii gruntu (kotwica dół), korzenie rysują się pod ziemią, pył światła, kołysanie | las we mgle + gleba |
+| 66 | Korony | pasy koron sosen z góry/dół kadru kołyszą się i rozsuwają; logo w prześwicie | korona (bokeh) |
 
 ## Checklist QA (krok 7)
 

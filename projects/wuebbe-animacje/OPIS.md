@@ -18,8 +18,13 @@ kopię silnika (`src/silnik.py`, lokalne patche ścieżek i prefiksu wyjść
   jasna szarość `#9D9D9C` — po linearyzacji w `src/konfig.py`.
 - **Teksty (tylko słowa z logo):** `TEKST_HASLO = [FORST, UND, LANDSCHAFTSPFLEGE]`,
   `TEKST_STAMP = WÜBBE`.
-- **Etykiety mapy (szablon 59): puste.** Brak zweryfikowanego źródła o siedzibie
-  firmy — uzupełnić wyłącznie danymi od właściciela marki, nie zgadywać.
+- **Siedziba (szablon 59): Winsen (Luhe)** — ze strony firmy `wuebbe-forst.de/kontakt`
+  (Standort). Druga lokalizacja bez etykiety (brak danych o kolejnych).
+- **Motywy branżowe 61–66** z oferty firmy (Gehölzpflege & Rodungsarbeiten,
+  Forstwirtschaft & Energieholz, Biomasseaufbereitung & Logistik): piła, las o świcie,
+  słoje drewna, liście, wzrost drzewa, korony. Tła proceduralne generuje
+  `src/generuj_tla_lesne.py` → `tla/tlo_las-mgla_9x16.jpg`, `tlo_sloje_9x16.jpg`,
+  `tlo_korona_9x16.jpg`.
 
 ## Filmy (1080×1920, 30 kl./s, bez dźwięku)
 
@@ -33,12 +38,18 @@ kopię silnika (`src/silnik.py`, lokalne patche ścieżek i prefiksu wyjść
 | 56 | `wuebbe_rolka-56-particle-assemble_v1.mp4` | 7,5 s | 4,6 MB | Tysiące punktów wiruje i osiada w znaku | tak |
 | 57 | `wuebbe_rolka-57-gradient-wave_v1.mp4` | 7,5 s | 2,2 MB | Zielono-szara fala jako żywe tło, logo na wierzchu | tak |
 | 58 | `wuebbe_rolka-58-minimal_v1.mp4` | 7,0 s | 1,2 MB | Minimal: powolny fade+zoom znaku, jeden sweep światła | tak |
-| 59 | `wuebbe_rolka-59-mapa-pin2_v1.mp4` | 7,5 s | 2,8 MB | Dwie pinezki z logo + trasa; etykiety puste (brak danych o siedzibie) | tak |
+| 59 | `wuebbe_rolka-59-mapa-pin2_v1.mp4` | 7,5 s | 2,9 MB | Dwie pinezki z logo + trasa; etykieta WINSEN (LUHE) ze strony firmy | tak |
 | 60 | `wuebbe_rolka-60-sting-loop2_v1.mp4` | 3,0 s | 1,7 MB | Sting-loop: puls na beat + kwadratowe pierścienie, okres 1 s | — |
+| 61 | `wuebbe_rolka-61-pila_v1.mp4` | 7,0 s | 4,4 MB | Piła: tarcza tnie kadr po skosie i wycina logo, iskry spod tarczy (tło: słoje) | tak |
+| 62 | `wuebbe_rolka-62-las-mgla_v1.mp4` | 7,5 s | 2,8 MB | Las o świcie: mgła między sosnami, wschodzące słońce, logo wyłania się z mgły | tak |
+| 63 | `wuebbe_rolka-63-sloje_v1.mp4` | 7,5 s | 3,2 MB | Słoje: pierścienie przyrostu rosną spod środka; logo najpierw wypalone, potem kolor marki | tak |
+| 64 | `wuebbe_rolka-64-liscie_v1.mp4` | 7,5 s | 5,9 MB | Liście: wir liści osiada w kształcie logo, na finale czysty znak (tło: korona) | tak |
+| 65 | `wuebbe_rolka-65-wzrost_v1.mp4` | 7,5 s | 2,9 MB | Wzrost: logo wyrasta z ziemi jak drzewo, korzenie pod ziemią, unoszący się pył światła | tak |
+| 66 | `wuebbe_rolka-66-korony_v1.mp4` | 7,5 s | 3,0 MB | Korony: czarne korony z góry i dołu kadru rozsuwają się, logo w prześwicie światła | tak |
 
 Każdy film ma okładkę 1080×1920 w `okladki/` i podgląd 540×960 w `podgląd/`;
-ruchome tła bez logo (MP4 + JPG) w `tla/ruchome/`. Arkusz kontaktowy:
-`arkusz-wuebbe-51-60.jpg`. Galeria do przeglądania i pobierania: `index.html`.
+ruchome tła bez logo (MP4 + JPG) w `tla/ruchome/`. Arkusze kontaktowe:
+`arkusz-wuebbe-51-60.jpg`, `arkusz-wuebbe-61-66.jpg`. Galeria do przeglądania i pobierania: `index.html`.
 
 ## Renderowanie (jak REKSIO, w tym katalogu)
 
@@ -55,5 +66,5 @@ numba, resvg-py, imageio-ffmpeg.
 ## Uwagi
 
 - Filmy nie mają dźwięku — muzykę dodaje się w aplikacji FB/IG.
-- Status: wersja do akceptacji właściciela marki (szablon 59 czeka na dane o siedzibie).
+- Status: wersja do akceptacji właściciela marki. Szablon 59: etykieta siedziby (Winsen (Luhe)) uzupełniona ze strony firmy; druga lokalizacja bez danych (pusta).
 - Szablon 60 zapętla się co 1 s (film 3 s = 3 powtórzenia) — intro/outro serii.
