@@ -62,10 +62,44 @@ kopię silnika (`src/silnik.py`, lokalne patche ścieżek i prefiksu wyjść
 | 80 | `wuebbe_rolka-80-izolnie_v1.mp4` | 7,5 s | 5,6 MB | Izolinie: mapa warstwicowa z pola znaku — linie topograficzne rysują się do środka, logo wyłania się z mapy | tak |
 | 81 | `wuebbe_rolka-81-odbicie_v1.mp4` | 7,5 s | 3,1 MB | Odbicie: logo nad taflą wody o zmierzchu; odbicie faluje od fal po kroplach deszczu, na finale tafla się uspokaja | tak |
 | 82 | `wuebbe_rolka-82-wycinanka_v1.mp4` | 7,5 s | 1,6 MB | Wycinanka: pięć warstw płaskiej sylwetki lasu (papier) rozsuwa się w przeciwnych kierunkach i odsłania logo | tak |
+| 83 | `wuebbe_rolka-83-przeciecie_v1.mp4` | 7,5 s | 7,0 MB | Przecięcie: Piła z logo rozcina zdjęcie jak deskę. Lecą wióry, a pod spodem jest nocna praca z ładowarką. Zdjęcia: forwarder, noc | `tlo_ladowarka-noc_9x16` |
+| 84 | `wuebbe_rolka-84-dzien-noc_v1.mp4` | 8,5 s | 7,0 MB | Tag und Nacht: Zębatka przesuwa granicę między dniem a nocą, potem odlatuje do logo. Zdjęcia: jcb-pole, noc | `tlo_dzien-i-noc_9x16` |
+| 85 | `wuebbe_rolka-85-pokos_v1.mp4` | 8,0 s | 8,6 MB | Pokos: Zgrabiarka z lotu ptaka przejeżdża przez łąkę i zostawia za sobą logo z trawy. Zdjęcia: grabie | `tlo_laka-z-drona_9x16` |
+| 86 | `wuebbe_rolka-86-horyzont_v1.mp4` | 8,0 s | 5,4 MB | Za horyzontem: Litery WÜBBE wstają zza ciągnika o zachodzie, zapalają się reflektory. Zdjęcia: deere | `tlo_traktor-zachod_9x16` |
+| 87 | `wuebbe_rolka-87-park-maszyn_v1.mp4` | 9,0 s | 5,2 MB | Park maszyn: Pięć prawdziwych maszyn wjeżdża po kolei do zielonego studia. Zdjęcia: jcb-pole, sennebogen, albach, noc, deere | `tlo_studio-zielone_9x16` |
+| 88 | `wuebbe_rolka-88-okna_v1.mp4` | 9,0 s | 7,1 MB | Okna: Każda litera jest oknem na inne zdjęcie, kamera przejeżdża od W do E. Zdjęcia: jcb-pnie, sennebogen, zniwa, pnie, forwarder | `tlo_jesien-forwarder_9x16` |
+| 89 | `wuebbe_rolka-89-zrebki_v1.mp4` | 8,5 s | 7,6 MB | Zrębki: Rębak wyrzuca 15 tysięcy zrębków, które w powietrzu układają się w logo. Zdjęcia: albach | `tlo_rebak-niebo_9x16` |
+| 90 | `wuebbe_rolka-90-zmiana-biegu_v1.mp4` | 8,5 s | 7,2 MB | Zmiana biegu: Zębatka przeskakuje o ząb, a z jej środka wychodzi kolejne zdjęcie. Zdjęcia: drzewo, grabie, sennebogen, zniwa-dron, pnie, jcb-pnie | `tlo_traktor-pyl_9x16` |
+| 91 | `wuebbe_rolka-91-sloje_v1.mp4` | 8,5 s | 8,7 MB | Słoje: Przekrój pnia obraca się pierścień po pierścieniu i zamienia w zdjęcia z pracy. Zdjęcia: sennebogen, zniwa | `tlo_zniwa-chmury_9x16` |
+| 92 | `wuebbe_rolka-92-kolo-energii_v1.mp4` | 10,4 s | 9,8 MB | Od drzewa do energii: Drzewo, drewno, zrębki, transport: cztery zdjęcia na kole, które staje się logo. Zdjęcia: drzewo, pnie, rebak, ciezarowka | `tlo_ciezarowka-energia_9x16` |
 
 Każdy film ma okładkę 1080×1920 w `okladki/` i podgląd 540×960 w `podgląd/`;
 ruchome tła bez logo (MP4 + JPG) w `tla/ruchome/`. Arkusze kontaktowe:
-`arkusz-wuebbe-51-60.jpg`, `arkusz-wuebbe-61-66.jpg`, `arkusz-wuebbe-67-72.jpg`, `arkusz-wuebbe-73-82.jpg`. Galeria do przeglądania i pobierania: `index.html`.
+`arkusz-wuebbe-51-60.jpg`, `arkusz-wuebbe-61-66.jpg`, `arkusz-wuebbe-67-72.jpg`, `arkusz-wuebbe-73-82.jpg`, `arkusz-wuebbe-83-92.jpg`. Galeria do przeglądania i pobierania: `index.html`.
+
+## Rolki 83–92: prawdziwe zdjęcia firmy
+
+- **Zdjęcia** (`zdjecia/`): ze strony `wuebbe-forst.de`, skopiowane z repo
+  `adrianmikigo-cloud/LL` (`wuebbe/img/`). Użytkownik potwierdził zgodę na ich
+  użycie (24.12.2026). Według impressum firmy zdjęcia wymagają pisemnej zgody
+  Wübbe GmbH, więc przed publikacją warto mieć ją na piśmie.
+- **Przygotowanie** (`src/przygotuj_zdjecia.py`): oryginały mają 960–1500 px szerokości,
+  dlatego są powiększone 2,5×. Obszar maszyny: Real-ESRGAN x4plus (BSD-3) zmieszany
+  z Lanczos, reszta samo Lanczos. Napisy na maszynach porównane z oryginałami; napis na `deere`
+  sieć przekręcała, więc został z samego Lanczosa. Wycięcia maszyn (`zdjecia/maski/`): ISNet, z ręczną poprawką
+  dla `albach` i `sennebogen`.
+- **Co jest dołożone:** niebo lub ziemia poza kadrem zdjęcia (rozciągnięte skrajne rzędy),
+  mgła nad ciągnikiem `jcb-pnie`, wióry, kurz, blask lamp, zielone studio w 87 i przekrój
+  pnia w 91. Zdjęcie `grabie` jest obrócone o 90°. Wszystko inne to treść zdjęć.
+- **84 „Tag und Nacht”** to dwa różne miejsca i maszyny, a nie para „przed i po”.
+- **Logo:** `logo/Logo_Wuebbe_weiss.svg` (biała wersja właściciela, bez zmian kształtu i kolorów).
+- **Krój** w `src/`: Montserrat ExtraBold (SIL OFL 1.1).
+- **Pomiar migotania** (udział kadru z co najmniej trzema błyskami na sekundę, próg 0,25,
+  obraz zmniejszony do 54 px szerokości jak w poprzednich seriach): 83 0,18; 84 0,03; 85 0,23; 86 0,01;
+  87 0,06; 88 0,06; 89 0,08; 90 0,11; 91 0,16; 92 0,16. Na drobniejszej skali (90 px) 83, 85 i 91
+  mają 0,27, 0,32 i 0,36: to ruch wiórów, źdźbeł i słojów, a nie błyski dużych pól.
+- Większe oryginały z aparatu dałyby jeszcze ostrzejszy obraz. Wystarczy podmienić pliki
+  w `zdjecia/` i uruchomić skrypt ponownie.
 
 ## Renderowanie (jak REKSIO, w tym katalogu)
 
