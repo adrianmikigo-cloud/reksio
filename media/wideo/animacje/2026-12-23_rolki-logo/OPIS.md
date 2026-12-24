@@ -2,8 +2,8 @@
 
 - Data: 2026-12-23
 - Status: **do akceptacji klubu**, tak jak samo logo wektorowe.
-- Format: 50 filmów MP4, 1080×1920 (9:16), 30 kl./s, H.264, yuv420p, bez dźwięku.
-  Wyjątek: rolka 50 (sting/pętla) ma tylko 3,0 s.
+- Format: 60 filmów MP4, 1080×1920 (9:16), 30 kl./s, H.264, yuv420p, bez dźwięku.
+  Wyjątki: rolki 50 i 60 (sting/pętla) mają tylko 3,0 s.
 - Kanały: Facebook Reels, Instagram Reels, Stories, YouTube Shorts.
 - Podgląd: `index.html`. W `podglad/` są lekkie wersje 540×960 tylko na stronę,
   a w `okladki/` okładki 1080×1920.
@@ -60,8 +60,18 @@
 | `reksio_rolka-48-aurora_v1.mp4` | Fale zorzy polarnej falują nad nocnym niebem, logo zapala się w ich świetle. | 7,5 s | rysowane w kodzie |
 | `reksio_rolka-49-broadcast_v1.mp4` | Czerwony pasek transmisji sportowej wjeżdża od lewej, logo przecina sweep, na dole ticker dyscyplin. | 7,0 s | `tlo_sala-ciemna_9x16.jpg` |
 | `reksio_rolka-50-sting-loop_v1.mp4` | Logo pulsuje na beat co sekundę z pierścieniem — zaplanowana pętla 1 s ×3, sting intro/outro. | 3,0 s | `tlo_ring-ciemny_9x16.jpg` |
+| `reksio_rolka-51-countdown_v1.mp4` | Liczby 3-2-1, potem punkty zlatują się w logo. Szablon uniwersalny (konfig). (2026-12-24) | 7,0 s | `tlo_sala-ciemna_9x16.jpg` |
+| `reksio_rolka-52-vs_v1.mp4` | Panele wjeżdżają z boków: logo w kolorze kontra logo w szarości (placeholder strony B), stamp VS. | 7,0 s | rysowane w kodzie |
+| `reksio_rolka-53-stamp_v1.mp4` | Pieczęć „WYNIK” wbija się w logo z falą uderzeniową i wstrząsem kadru. | 7,0 s | `tlo_sala-ciemna_9x16.jpg` |
+| `reksio_rolka-54-kinetic_v1.mp4` | Hasła SIŁA / SZYBKOŚĆ / CHARAKTER wchodzą kolejno, finał: logo + stos haseł. | 7,5 s | `tlo_ring-ciemny_9x16.jpg` |
+| `reksio_rolka-55-neon-outline_v1.mp4` | Kontur znaku zapala się sektorami jak rurki na ceglanej ścianie, potem ciało znaku. | 7,0 s | `tlo_cegla-neon_9x16.jpg` |
+| `reksio_rolka-56-particle-assemble_v1.mp4` | Tysiące punktów wiruje z pierścienia i osiada w znaku w jego kolorach. | 7,5 s | rysowane w kodzie (siatka) |
+| `reksio_rolka-57-gradient-wave_v1.mp4` | Fala w kolorach klubu (konfig: ciemny→czerwony→jasny) przez cały film, logo na wierzchu. | 7,5 s | rysowane w kodzie |
+| `reksio_rolka-58-minimal_v1.mp4` | Powolny fade+zoom znaku na niemal czarnej scenie, jeden ciepły sweep. | 7,0 s | rysowane w kodzie |
+| `reksio_rolka-59-mapa-pin2_v1.mp4` | Dwie pinezki (SKARSZEWY + STAROGARD GDAŃSKI), trasa rysuje się między czubkami. | 7,5 s | rysowane w kodzie |
+| `reksio_rolka-60-sting-loop2_v1.mp4` | Puls logo co 1 s z kwadratowymi pierścieniami i narożnikami ramki — pętla 1 s ×3. | 3,0 s | `tlo_sala-ciemna_9x16.jpg` |
 
-Tła z 21–40 i 41–49 są też osobno, bez logo i w ruchu (rolka 50 nie ma osobnego tła): `media/grafika/tla-i-tekstury/ruchome/`.
+Tła z 21–40, 41–49 i 51–59 są też osobno, bez logo i w ruchu (rolki 50 i 60 nie mają osobnego tła): `media/grafika/tla-i-tekstury/ruchome/`.
 
 ## Jak użyć
 
@@ -69,15 +79,15 @@ Tła z 21–40 i 41–49 są też osobno, bez logo i w ruchu (rolka 50 nie ma os
 - 11 jest na święta, a 12 na sylwestra i Nowy Rok 2027. W kolejnych latach trzeba zmienić rok w 12.
 - Muzykę dodaj z biblioteki w aplikacji FB/IG. Nie zgrywaj utworów z YouTube ani Spotify.
 - Rolki nadają się też na początek lub koniec innego filmu (wejście albo zakończenie z logo).
-- Rolka 50 (3,0 s) to najkrótszy sting: zapętla się co sekundę (beat), więc nadaje się
-  na intro/outro serii albo zapętlone tło pod napisami w aplikacji.
+- Rolki 50 i 60 (po 3,0 s) to najkrótsze stingi: zapętlają się co sekundę (beat), więc
+  nadają się na intro/outro serii albo zapętlone tło pod napisami w aplikacji.
 - Logo mieści się w środku kadru: nad opisem rolki, z dala od przycisków po prawej
   i w wycinku 3:4 widocznym na profilu.
 
 ## Logo i tła
 
 - Kształt logo pochodzi z `media/grafika/logo/eksporty/wektor/svg/`. AI nie rysowało logo.
-- 04–07, 10–12, 14, 16–22, 24, 25, 27–32, 34, 36, 38 i 39 oraz 41–50 kończą się logo w kolorach klubu (w 42 i 44 logo najpierw przybiera formę widma/farby, a na końcu wraca kolor).
+- 04–07, 10–12, 14, 16–22, 24, 25, 27–32, 34, 36, 38 i 39 oraz 41–60 kończą się logo w kolorach klubu (w 42 i 44 logo najpierw przybiera formę widma/farby, a na końcu wraca kolor; w 52 strona prawa celowo szara jako placeholder strony B).
   W 01, 02, 03, 08, 09, 13, 15, 23, 26, 33, 35, 37 i 40 logo jest z materiału sceny (rurki, cień, metal, nici, światła, chrom, odbicie,
   hologram, ryby, klapki, tusz, szkło, kulki); to kreacje, a nie nowe wersje znaku.
 - W 35 napis FIGHT TEAM jest czarny, bo biały zginąłby na skórze. To animacja, a nie projekt tatuażu.
@@ -98,20 +108,27 @@ Tła z 21–40 i 41–49 są też osobno, bez logo i w ruchu (rolka 50 nie ma os
   naprawdę, a etykieta SKARSZEWY to tylko nazwa siedziby klubu (bez adresu).
 - Napisy w 41, 45 i 49: Oswald Bold (SIL OFL 1.1) z `site/assets/fonts/`, rysowane w kodzie.
   Ticker w 49 wymienia dyscypliny klubowe z `FAKTY.md` (kickboxing, boks, fitness, grupy dziecięce).
-- 50 jest świadomą pętlą: scena jest okresowa co 1 s (puls + pierścień), więc granica pętli
-  wygląda jak każdy wewnętrzny beat; plik ma 3,0 s (3 okresy).
+- 50 i 60 są świadomymi pętlami: scena jest okresowa co 1 s (puls + pierścień — w 50 okrągły,
+  w 60 kwadratowy z narożnikami ramki), więc granica pętli wygląda jak każdy wewnętrzny beat;
+  pliki mają 3,0 s (3 okresy).
+- 51–60 to szablony uniwersalne sparametryzowane w `src/konfig.py` (logo, kolory światła,
+  teksty) — demo wyrenderowane znakiem REKSIO. Schemat użycia w innych projektach:
+  `projects/szablony-animacji/SCHEMAT-ANIMACJI.md`. W 52 strona B to szary placeholder
+  (ten sam znak) do podmiany na logo przeciwnika; w 53 słowo WYNIK to placeholder pola wyniku.
 
 ## Kolejne efekty
 
-Rolki 41–50 wyrenderowano 2026-12-24 (`src/r41_*.py` … `r50_*.py`, ruchome tła jak w 21–40,
-arkusz kontaktowy: `arkusz-41-50.jpg`). Pozostałe pomysły 51–60 i formaty treści T1–T5:
-[`POMYSLY-NA-KOLEJNE-EFEKTY.md`](POMYSLY-NA-KOLEJNE-EFEKTY.md) (nadal niewyrenderowane).
+Rolki 41–50 wyrenderowano 2026-12-24 (`src/r41_*.py` … `r50_*.py`, arkusz: `arkusz-41-50.jpg`).
+Rolki 51–60 wyrenderowano 2026-12-24 jako szablony uniwersalne (`src/r51_*.py` … `r60_*.py`
++ `src/konfig.py`, arkusz: `arkusz-51-60.jpg`); schemat użycia w innych projektach:
+[`projects/szablony-animacji/SCHEMAT-ANIMACJI.md`](../../../../projects/szablony-animacji/SCHEMAT-ANIMACJI.md).
+Formaty treści T1–T5: [`POMYSLY-NA-KOLEJNE-EFEKTY.md`](POMYSLY-NA-KOLEJNE-EFEKTY.md) (propozycje).
 
 ## Zmiany
 
 `src/silnik.py` to wspólna część, a każda rolka ma swój plik `src/rNN_*.py`.
 `python rNN_nazwa.py 0.5 2 4` robi szybki arkusz kadrów, a bez liczb pełny film z okładką i podglądem.
-Od 21 w górę (poza 50) powstaje też ruchome tło bez logo; `python rNN_nazwa.py tlo` robi samo tło.
+Od 21 w górę (poza 50 i 60) powstaje też ruchome tło bez logo; `python rNN_nazwa.py tlo` robi samo tło.
 
 ## QA
 
@@ -120,5 +137,7 @@ Od 21 w górę (poza 50) powstaje też ruchome tło bez logo; `python rNN_nazwa.
 - [x] Migotanie: na żadnej rolce ćwierć kadru nie błyska 3 razy w ciągu sekundy
 - [x] 41–50 wyrenderowane 2026-12-24; parametry zweryfikowane (1080×1920, 30 kl./s,
       czasy z tabeli powyżej), logo czytelne na końcu każdej rolki, 50 zapętla się co 1 s
+- [x] 51–60 wyrenderowane 2026-12-24 (szablony uniwersalne, konfig w src/konfig.py);
+      parametry jak wyżej, glify PL w napisach (SIŁA, SZYBKOŚĆ, GDAŃSKI) sprawdzone na arkuszach
 - [ ] Podgląd na telefonie w aplikacji FB i IG
 - [ ] Akceptacja klubu
