@@ -52,10 +52,20 @@ kopię silnika (`src/silnik.py`, lokalne patche ścieżek i prefiksu wyjść
 | 70 | `wuebbe_rolka-70-promienie_v1.mp4` | 7,5 s | 3,9 MB | Promienie leśne: wolumetryczne smugi światła, pył w 3 głębiach, logo zapala smuga światła | tak |
 | 71 | `wuebbe_rolka-71-atrament_v1.mp4` | 7,5 s | 2,4 MB | Atrament: ciemny zielony tusz rozkwita mackami (pole szumu kątowego) i odsłania logo | tak |
 | 72 | `wuebbe_rolka-72-zebnica_v1.mp4` | 7,5 s | 4,0 MB | Zębnica: przesłona z 18 zębami otwiera się na logo; stalowy pierścień zębaty w finale | tak |
+| 73 | `wuebbe_rolka-73-strumien_v1.mp4` | 7,5 s | 5,4 MB | Strumień: smugi cząstek płyną spiralami pola przepływu i lądują w punktach znaku; logo z impulsem światła | tak |
+| 74 | `wuebbe_rolka-74-wypalanie_v1.mp4` | 7,5 s | 4,3 MB | Wypalanie: gorące żelazo wypala logo w pniu (żar pomarańcz → ciemna czerwień), dym się unosi; finał w kolorach marki | tak |
+| 75 | `wuebbe_rolka-75-orbita_v1.mp4` | 7,5 s | 5,1 MB | Orbita: pierścień drewnianych wiórów krąży po pochyłej orbicie wokół logo (przód/tył); wióry gasną w finale | tak |
+| 76 | `wuebbe_rolka-76-szron_v1.mp4` | 7,5 s | 3,7 MB | Szron: dendryty kryształów narastają od krawędzi kadru do środka; logo w wolnym oknie, szron topnieje w finale | tak |
+| 77 | `wuebbe_rolka-77-kalejdoskop_v1.mp4` | 7,5 s | 5,3 MB | Kalejdoskop: tekstura korony zwija się w symetryczną mandalę (remap polarny, 6 klinów); logo w przygaszonym środku | tak |
+| 78 | `wuebbe_rolka-78-kropka_v1.mp4` | 7,5 s | 3,8 MB | Halftone: siatka kropek narasta falą po skosie i układa się w logo; na finale czysty znak | tak |
+| 79 | `wuebbe_rolka-79-zorza_v1.mp4` | 7,5 s | 3,2 MB | Zorza: falujące wstęgi zorzy polarnej (zieleń → fiolet) nad grzbietami lasu, migoczące gwiazdy; logo w prześwicie | tak |
+| 80 | `wuebbe_rolka-80-izolnie_v1.mp4` | 7,5 s | 5,6 MB | Izolinie: mapa warstwicowa z pola znaku — linie topograficzne rysują się do środka, logo wyłania się z mapy | tak |
+| 81 | `wuebbe_rolka-81-odbicie_v1.mp4` | 7,5 s | 3,1 MB | Odbicie: logo nad taflą wody o zmierzchu; odbicie faluje od fal po kroplach deszczu, na finale tafla się uspokaja | tak |
+| 82 | `wuebbe_rolka-82-wycinanka_v1.mp4` | 7,5 s | 1,6 MB | Wycinanka: pięć warstw płaskiej sylwetki lasu (papier) rozsuwa się w przeciwnych kierunkach i odsłania logo | tak |
 
 Każdy film ma okładkę 1080×1920 w `okladki/` i podgląd 540×960 w `podgląd/`;
 ruchome tła bez logo (MP4 + JPG) w `tla/ruchome/`. Arkusze kontaktowe:
-`arkusz-wuebbe-51-60.jpg`, `arkusz-wuebbe-61-66.jpg`, `arkusz-wuebbe-67-72.jpg`. Galeria do przeglądania i pobierania: `index.html`.
+`arkusz-wuebbe-51-60.jpg`, `arkusz-wuebbe-61-66.jpg`, `arkusz-wuebbe-67-72.jpg`, `arkusz-wuebbe-73-82.jpg`. Galeria do przeglądania i pobierania: `index.html`.
 
 ## Renderowanie (jak REKSIO, w tym katalogu)
 
