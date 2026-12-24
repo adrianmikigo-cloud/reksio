@@ -1,7 +1,9 @@
 ---
 name: podcast-audio-master
 description: >-
-  【被动触发·播客与口播音频母带精修】提及“播客”、“口播”、“演讲录音”、“人声降噪”、“剪掉停顿”、“剪口癖”时激活。含按声源自适应 EQ、DeepFilterNet3 降噪、160ms 换气保留停顿压缩、80–120ms 弱尾音保护垫、切点串联听检与双遍 `-16 LUFS`。
+  Mastering i czyszczenie audio mowy: podcasty, wywiady, lektor, usuwanie szumu i trzasków, przycinanie długich pauz i jąkania, wyrównanie głośności do publikacji. Używaj przy obróbce nagrań głosowych, podcastu, lektora do rolek i czyszczeniu dźwięku. Also matches: podcast mastering, voice cleanup, dialogue editing, noise reduction, LUFS loudness.
+  Oryginalny opis źródłowy: 【被动触发·播客与口播音频母带精修】提及“播客”、“口播”、“演讲录音”、“人声降噪”、“剪掉停顿”、“剪口癖”时激活。含按声源自适应 EQ、DeepFilterNet3 降噪、160ms 换气保留停顿压缩、80–120ms 弱尾音保护垫、切点串联听检与双遍 `-16 LUFS`。
+
 ---
 
 # Podcast Audio Master — 播客、访谈与口播音频精修（被动触发）

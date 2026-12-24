@@ -158,6 +158,45 @@
   window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 12), { passive: true });
   header.classList.toggle('scrolled', window.scrollY > 12);
 
+  // --- Ruch: wejście strony i odsłanianie sekcji -------------------------
+  // Klasa .motion-on włącza animacje w CSS. Dokładamy ją tylko wtedy, gdy
+  // system nie prosi o ograniczony ruch i gdy jest IntersectionObserver —
+  // inaczej treść zostaje widoczna od razu, bez żadnego ukrywania.
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canAnimate = !prefersReduced && 'IntersectionObserver' in window;
+  if (canAnimate) {
+    document.documentElement.classList.add('motion-on');
+    const revealer = new IntersectionObserver((entries, self) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-revealed');
+        self.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.15 });
+    document.querySelectorAll('[data-reveal]').forEach((element) => revealer.observe(element));
+  }
+
+  // --- Pasek przewijany: pauza na żądanie, poza ekranem i przy ograniczeniu ruchu
+  const ticker = document.querySelector('.ticker');
+  const tickerToggle = document.getElementById('tickerToggle');
+  if (ticker && tickerToggle) {
+    if (prefersReduced) {
+      tickerToggle.hidden = true; // przy wyłączonym ruchu nie ma czego zatrzymywać
+    } else {
+      tickerToggle.addEventListener('click', () => {
+        const paused = ticker.classList.toggle('is-paused');
+        tickerToggle.setAttribute('aria-pressed', String(paused));
+        tickerToggle.setAttribute('aria-label', paused ? 'Wznów przewijany pasek' : 'Zatrzymaj przewijany pasek');
+        tickerToggle.innerHTML = icon(paused ? 'play' : 'pause');
+      });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => {
+          ticker.classList.toggle('is-offscreen', !entry.isIntersecting);
+        }, { threshold: 0 }).observe(ticker);
+      }
+    }
+  }
+
   if ('IntersectionObserver' in window) {
     const navLinks = [...menu.querySelectorAll('a[href^="#"]')];
     const observer = new IntersectionObserver((entries) => {

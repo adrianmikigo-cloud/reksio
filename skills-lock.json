@@ -146,7 +146,7 @@
     },
     "kinetic-typography": {
       "commit": "d87bc83a5f143e6277738d6745b238aae408751d",
-      "computedHash": "700a13702481f1345e29c2c4a918f52826032774aa2036711d4c0ee0fa9a5f2e",
+      "computedHash": "c24cf62739234541823cf126af5a41850c45cf00a75dd67e95330ec614b6850b",
       "installMode": "copy",
       "skillPath": "skills/kinetic-typography/SKILL.md",
       "source": "iart-ai/kinetic-typography-skills",
@@ -210,7 +210,7 @@
     },
     "photo-retouch-master": {
       "commit": "d12eaa46c2628b5bcdd02230a67dcb6f8af20fc1",
-      "computedHash": "fa998b13d0104f6f3a1ed0fea8c3bf826e4a3a94fc09fba4b8fc11fd04b90150",
+      "computedHash": "027a8c2b86e4abe3d2925ced649e94e2a33cdecbae0cc7ecf48222097d3a5c0a",
       "installMode": "copy",
       "skillPath": "skills/photo-retouch-master/SKILL.md",
       "source": "twbst/agent-media-craft",
@@ -226,7 +226,7 @@
     },
     "podcast-audio-master": {
       "commit": "d12eaa46c2628b5bcdd02230a67dcb6f8af20fc1",
-      "computedHash": "2d0e3d75ba9ce6765d00867336da3ca6d83d8b6e4eb7cee8d3e2bcca67e49062",
+      "computedHash": "36518072235645e3e0ca30e64b8bc780b9faa80450b365a43a2b17766ca858cd",
       "installMode": "copy",
       "skillPath": "skills/podcast-audio-master/SKILL.md",
       "source": "twbst/agent-media-craft",
@@ -418,7 +418,7 @@
     },
     "video-edit-master": {
       "commit": "d12eaa46c2628b5bcdd02230a67dcb6f8af20fc1",
-      "computedHash": "90c3d1e1599097a3b144ed4f249ffce0a803106474c78323806f81ad24cc8df0",
+      "computedHash": "105ba67249ad32b05dc1aa343bd8e55868625c5d59546522ce2ae62437ca0b61",
       "installMode": "copy",
       "skillPath": "skills/video-edit-master/SKILL.md",
       "source": "twbst/agent-media-craft",
