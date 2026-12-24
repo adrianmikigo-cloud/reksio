@@ -18,7 +18,7 @@ Pełny pakiet dla wszystkich projektów www jest w repo `adrianmikigo-cloud/01`
 | [`reksio-video-animacja`](reksio-video-animacja/SKILL.md) | Animowane wideo/rolki end-to-end: storyboard, techniki, voiceover/SFX, napisy auto, QA (patrz `references/TECHNIKI-I-SHOTLISTA.md`) |
 | [`reksio-fight-team`](reksio-fight-team/SKILL.md) | ⭐ Projektowy: fakty REKSIO Fight Team (trenerzy, dyscypliny, grafik Skarszewy/Starogard, media FB/IG), struktura strony www31, czerwone linie. Detale: [`references/FAKTY.md`](reksio-fight-team/references/FAKTY.md) |
 | [`strony-www`](strony-www/SKILL.md) | Budowa stron www od zera: stack, sekcje one-page, design system, animacje, RWD, formularze |
-| [`motion-design`](motion-design/SKILL.md) | Celowe animacje, choreografia, springs, reduced motion, dostępność i wydajność ruchu |
+| [`motion-design`](motion-design/SKILL.md) | ⭐ Router ruchu na stronach: który skill włączyć (animate / choreograph / gsap-scrolltrigger / …), wspólne tokeny ruchu w `site/css/reels.css`, reduced motion i czerwone linie (patrz `references/TOKENY-RUCHU.md`) |
 | [`browser-visual-testing`](browser-visual-testing/SKILL.md) | Testy przeglądarkowe: screenshoty, interakcje, viewporty, regresja wizualna |
 | [`web-deploy`](web-deploy/SKILL.md) | Wdrażanie na GitHub Pages i Vercel, diagnoza błędów, weryfikacja po publikacji |
 | [`web-quality`](web-quality/SKILL.md) | Audyt przed publikacją: HTML/CSS/JS, a11y, wydajność, SEO, RWD |
