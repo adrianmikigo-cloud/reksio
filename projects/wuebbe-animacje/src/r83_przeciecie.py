@@ -36,7 +36,7 @@ def polowa(kl, gora):
 TA, TB = .35, 1.75                                   # piła w kadrze
 GD, DD = polowa(KA, True), polowa(KA, False)
 
-n = 3400
+n = 1500
 tw = r.uniform(TA, TB, n)
 WI = Wiory(tw, -260 + (tw - TA) / (TB - TA) * 1500 - r.uniform(60, 330, n), Y0 + r.normal(0, 6, n), -r.uniform(100, 1500, n), -r.uniform(200, 1900, n) + (r.random(n) < .35) * 1700, 84,
            rozm=(5, 27), zycie=1.8)
@@ -95,11 +95,11 @@ def klatka(t, i):
         ob = Z.przyciemnij(ob, plynnie(t, 2.4, 3.6))
     if t < 3.4:
         kat2 = kat - K_K
-        dr = 17 * (1 - plynnie(t, 1.9, 3.3))
+        dr = 30 * (1 - plynnie(t, 1.9, 3.3))
         sm, cn = 0, 0
-        for j in range(9):
-            q = PI.rys(s, x, y, OS_X, OS_Y, kat2 + dr * ((j + .5) / 9 - .5))
-            sm = sm + q / 9
+        for j in range(14):
+            q = PI.rys(s, x, y, OS_X, OS_Y, kat2 + dr * ((j + .5) / 14 - .5))
+            sm = sm + q / 14
         ko = KO.rys(s, x, y, OS_X, OS_Y)
         c = rozmyj(np.maximum(sm[..., 3], ko[..., 3]), 26)
         ob = ob * (1 - .5 * cv2.warpAffine(c, np.float32([[1, 0, 10], [0, 1, 26]]), (W, H))[..., None])
