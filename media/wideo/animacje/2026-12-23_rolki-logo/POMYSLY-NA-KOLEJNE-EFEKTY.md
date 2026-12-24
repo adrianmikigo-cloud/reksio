@@ -1,7 +1,7 @@
 # Reksio — jakie jeszcze efekty? (pomysły 41–60, niewyrenderowane)
 
 - Data: 2026-12-24 · Status: **41–50 wyrenderowane 2026-12-24** (tabela: `OPIS.md`,
-  arkusz kontaktowy: `arkusz-41-50.jpg`); 51–60 i formaty T1–T5 nadal jako propozycje.
+  arkusz kontaktowy: `arkusz-41-50.jpg`); 51–60 wyrenderowane 2026-12-24 jako szablony uniwersalne (schemat: `projects/szablony-animacji/SCHEMAT-ANIMACJI.md`); formaty T1–T5 nadal propozycje.
 - Format docelowy bez zmian: 1080×1920 (9:16), 30 kl./s, logo czytelne na końcu,
   środek kadru wolny od przycisków FB/IG, bez dźwięku (muzykę dokłada aplikacja).
 
