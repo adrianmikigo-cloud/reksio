@@ -30,5 +30,5 @@ FONT_BOLD = str(Path(__file__).resolve().parents[3] / 'site/assets/fonts/Oswald-
 TEKST_HASLO = ['FORST', 'UND', 'LANDSCHAFTSPFLEGE']  # 54: słowa z logo (tagline)
 TEKST_STAMP = 'WÜBBE'                                # 53: placeholder pola pieczęci (np. wynik/wydarzenie)
 TEKST_VS = 'VS'                                      # 52
-ETYKIETA_MAPA = ''                                   # 59: uzupełnić siedzibą (z FAKTY właściciela)
-ETYKIETA_MAPA2 = ''                                  # 59: druga lokalizacja / wyłączone
+ETYKIETA_MAPA = 'WINSEN (LUHE)'                      # 59: siedziba — wuebbe-forst.de/kontakt (Standort: 21423 Winsen (Luhe))
+ETYKIETA_MAPA2 = ''                                  # 59: druga lokalizacja / wyłączone (brak danych o kolejnych)
