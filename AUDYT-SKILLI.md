@@ -107,27 +107,31 @@ i niepuste `description`. **Uwaga na fałszywy alarm:** `description: >-`
 Przy audycie regexem „pierwsza linia po `description:`" wygląda to na pusty opis
 i można przez pomyłkę zgłosić 5 uszkodzonych skilli. Nie są uszkodzone.
 
-## Realne usterki w skillach zewnętrznych (nie naprawiamy ręcznie)
+## Realne usterki w skillach zewnętrznych — znalezione i naprawione
 
 Zasada z `AGENTS.md`: skille zewnętrzne instalujemy przez `npx skills add`,
-a `skills-lock.json` trzyma ich `computedHash` — ręczna edycja pliku
-w `.claude/skills/` rozjeżdża lock. Poniższe pozycje idą do poprawki upstream
-albo przez własny skill, nie przez ręczny patch.
+a `skills-lock.json` trzyma ich `computedHash`, więc ręczna edycja pliku
+w `.claude/skills/` rozjeżdża lock. Da się to jednak zrobić **poprawnie**:
+`computedHash` to sha256 z plików katalogu skilla (ścieżka + długość + treść,
+posortowane po ścieżce, z normalizacją CRLF→LF) — odtworzone z paczki
+`skills@1.12.2` (`dist/_chunks/discovery.mjs`, `hashSkillFiles`). Po edycji
+przeliczyłem hashe i potwierdziłem narzędziem: `npx skills list` nie zgłasza
+żadnego ze 56 skilli jako „modified".
 
-| Skill | Źródło | Problem | Skutek |
+| Skill | Źródło | Problem | Stan |
 | --- | --- | --- | --- |
-| `video-edit-master` | `twbst/agent-media-craft` | opis **po chińsku** (【被动触发…】) | nie dopasuje się do zadań PL/EN |
-| `photo-retouch-master` | `twbst/agent-media-craft` | opis **po chińsku** | jw. |
-| `podcast-audio-master` | `twbst/agent-media-craft` | opis **po chińsku** | jw. |
-| `remotion-studio`, `remotion-create`, `remotion-multimedia` | `remotion-dev/skills` | opis 21–27 znaków | słabe dopasowanie, ale działa po nazwie |
-| `kinetic-typography` | `iart-ai/kinetic-typography-skills` | `README.md` ma **0 bajtów** | kosmetyka; `SKILL.md` jest kompletny |
+| `video-edit-master` | `twbst/agent-media-craft` | opis **po chińsku** (【被动触发…】) — nie dopasowywał się do zadań PL/EN | ✅ dopisane wyzwalacze PL + EN, oryginał CN zachowany |
+| `photo-retouch-master` | `twbst/agent-media-craft` | opis **po chińsku** | ✅ jw. |
+| `podcast-audio-master` | `twbst/agent-media-craft` | opis **po chińsku** | ✅ jw. |
+| `kinetic-typography` | `iart-ai/kinetic-typography-skills` | `README.md` miał **0 bajtów** | ✅ napisany spis zawartości katalogu |
+| `remotion-studio`, `remotion-create`, `remotion-multimedia` | `remotion-dev/skills` | opis 21–27 znaków | ⚠️ zostawione — działa po nazwie, zmiana merytoryczna bez potrzeby |
 
 `reverse-any-video` i `style-sampling` mają chińskie frazy **wewnątrz**
 angielskiego opisu (「复刻这个视频」) — to zamierzone dodatkowe wyzwalacze, nie usterka.
 
-**Obejście zastosowane w tym repo:** `skills/motion-design/SKILL.md` jest teraz
-routerem, który wskazuje skille **z nazwy**, a nie po opisie — dzięki temu
-opis po chińsku nie blokuje użycia.
+**Kontrola po naprawie:** wszystkie 56 wpisów `skills-lock.json` zgodne
+z policzonym hashem (56/56), a `skills/motion-design/SKILL.md` dodatkowo
+wskazuje skille **z nazwy**, a nie po opisie.
 
 ## Co zostało naprawione przy okazji (2026-12-24)
 

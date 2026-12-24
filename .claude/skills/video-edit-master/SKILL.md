@@ -1,7 +1,9 @@
 ---
 name: video-edit-master
 description: >-
-  【被动触发·视频剪辑与声音处理】提及“剪辑”、“短视频”、“Reel”、“Vlog”、“视频处理”、“拟音”时激活。按平台适配画幅与原生帧率、硬件编码、HDR→Rec.709 映射、防切头裁切、4x 矢量角标与 `-14 LUFS` 响度标准。
+  Montaż i obróbka wideo z dźwiękiem: przycinanie klipów, rolki/Reels/Shorts/Vlog, dobór kadru pod format 9:16 i 16:9, płynne cięcia, przejścia, wyrównanie głośności i eksport. Używaj przy montażu filmów, rolek, przycinaniu wideo, poprawie koloru i dźwięku w klipach. Also matches: video editing, cut a clip, reels editing, vlog, montage, colour grade, loudness.
+  Oryginalny opis źródłowy: 【被动触发·视频剪辑与声音处理】提及“剪辑”、“短视频”、“Reel”、“Vlog”、“视频处理”、“拟音”时激活。按平台适配画幅与原生帧率、硬件编码、HDR→Rec.709 映射、防切头裁切、4x 矢量角标与 `-14 LUFS` 响度标准。
+
 ---
 
 # Video Edit Master — 视频剪辑、色彩映射与声音处理（被动触发）

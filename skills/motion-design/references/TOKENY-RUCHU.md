@@ -17,6 +17,8 @@ duplikuj tu wartości, zmianę rób w CSS i zaktualizuj opis poniżej.
 | `--dur-image` | `350ms` | powiększenie zdjęć w kartach |
 | `--dur-enter` | `300ms` | wejście nowych kart do siatki (`card-in`) |
 | `--dur-marquee` | `38s` | pętla dekoracyjna — pasek przewijany |
+| `--dur-reveal` | `420ms` | wejście większych bloków: hero, nagłówki sekcji, odsłanianie przy scrollu |
+| `--stagger` | `70ms` | odstęp między kolejnymi elementami grupy (kaskada wejścia) |
 
 Wartości krzywych pochodzą ze skilla `animate` (Emil Kowalski) i nie są
 przybliżone — nie zamieniaj ich na „podobne".
@@ -49,6 +51,39 @@ do `transition: all`:
    z nazwą mówiącą, **do czego** służy (`--dur-drawer`, nie `--dur-7`).
 3. Dopisz wiersz w tabeli powyżej.
 4. Użyj w regule. Zero wartości wpisanych na sztywno.
+
+## Wzorce użycia (sprawdzone na stronie głównej)
+
+### Wejście strony — kaskada bez konfliktu z RWD
+
+Animujemy dzieci `.hero-copy` (`transform` + `opacity`), ale **nie** `.hero-art`
+— ten element ma własne `transform` w breakpointach (`translate(5px,0) scale(.92)`),
+więc klatki kluczowe z `transform: none` skasowałyby układ na telefonie. Dla
+takich elementów używaj samego `opacity`.
+
+ Przy okazji: opóźnienia kaskady muszą pokryć **wszystkie** dzieci. `.hero-copy`
+ma ich 5, więc reguły `:nth-child(1..5)` + `:nth-child(n+6)` — inaczej ostatni
+element wjeżdża pierwszy.
+
+### Odsłanianie sekcji — bez ryzyka ukrycia treści
+
+```css
+.motion-on [data-reveal]{opacity:0;transform:translate3d(0,16px,0)}
+.motion-on [data-reveal].is-revealed{opacity:1;transform:none}
+.motion-on [data-reveal]:focus-within{opacity:1;transform:none;transition:none}
+```
+
+Klasę `.motion-on` dokłada JS **dopiero** po sprawdzeniu
+`prefers-reduced-motion` i obecności `IntersectionObserver`. Bez JS albo przy
+ograniczonym ruchu nic nie jest ukryte. `:focus-within` pilnuje, żeby element
+odsłaniany nie był niewidoczny dla klawiatury.
+
+### Pętla dekoracyjna musi dać się zatrzymać (WCAG 2.2.2)
+
+Pasek przewijany chodzi w nieskończoność, więc ma przycisk pauzy
+(`#tickerToggle`, `aria-pressed`) i zatrzymuje się sam: na `:hover`, przy
+`:focus-within` i gdy zjedzie poza ekran (IntersectionObserver → `.is-offscreen`).
+Przy `prefers-reduced-motion` przycisk jest ukrywany, bo animacji wtedy nie ma.
 
 ## Ograniczony ruch (reduced-motion)
 

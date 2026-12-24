@@ -1,7 +1,9 @@
 ---
 name: photo-retouch-master
 description: >-
-  【被动触发·哈苏徕卡色彩科学修图】提及“修图”、“调色”、“精修照片”、“选片”、“照片后期”时激活。含几何地平线调平、线性光 HNCS 高光软肩、徕卡 3D Pop 微反差、YIQ 肤色校准、进阶 RAW/人像遮罩与 1:1 对比图验收。
+  Retusz i wykańczanie zdjęć: korekcja koloru, jasności i kontrastu, wyrównanie horyzontu, usuwanie drobnych niedoskonałości, maski do portretów i zdjęć RAW, wersje przed/po. Używaj przy retuszu zdjęć klubowych, obróbce fotografii, korekcji koloru, selekcji i wykańczaniu materiału do publikacji. Also matches: photo retouch, colour correction, photo editing, RAW development, portrait retouching, before/after.
+  Oryginalny opis źródłowy: 【被动触发·哈苏徕卡色彩科学修图】提及“修图”、“调色”、“精修照片”、“选片”、“照片后期”时激活。含几何地平线调平、线性光 HNCS 高光软肩、徕卡 3D Pop 微反差、YIQ 肤色校准、进阶 RAW/人像遮罩与 1:1 对比图验收。
+
 ---
 
 # Photo Retouch Master — 色彩科学修图、几何调平与批量精修（被动触发）
