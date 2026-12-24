@@ -125,7 +125,7 @@ def rekawica(a, t, C, K):
     if p < -250 and p <= K[0][1]:
         return a
     v = (p - droga(K, t - 1 / 30))
-    ex = cx + zn * (p - 8)
+    ex = cx + zn * (p + 16)
     o = RK
     if abs(v) > 12:
         o = cv2.blur(o, (int(abs(v) * .55) | 1, 1), borderType=cv2.BORDER_CONSTANT)
@@ -191,8 +191,6 @@ def klatka(t, i):
         o = o * (1 + .35 * b * np.exp(-(((xx + yy * .4) - 200 - 1500 * (t - 5.0) / 1.8) / 90) ** 2))[..., None]
     pod = pod[..., None]
     a = a * (1 - pod) + o * pod
-    a = rekawica(a, t, LEWY, KL1)
-    a = rekawica(a, t, PRAWY, KL2)
     # krople z rękawic i pył
     for t0, (cx, cy, zn) in ((.70, LEWY), (2.28, PRAWY)):
         s = sum(tempo(t0 + j / 60) for j in range(int(max(t - t0, 0) * 60))) / 60
@@ -206,6 +204,8 @@ def klatka(t, i):
             bb = np.zeros((H, W, 3), 'float32')
             punkty(bb, X, Y, (z[:, None] * np.float32([.95, .82, .80])).astype('float32'), 1.4 + 3.2 * r0[:m, 4])
             a = a + bb * .8
+    a = rekawica(a, t, LEWY, KL1)
+    a = rekawica(a, t, PRAWY, KL2)
     ud = gasnie(t, .72, .10, .02) + gasnie(t, 2.30, .10, .02)
     z = 1.02 + .035 * float(prog(.6, 1.3, t) - prog(1.4, 2.2, t) + prog(2.2, 2.9, t) - prog(3.0, 4.2, t))
     a = kamera(a, z, 7 * ud * math.sin(t * 60), 5 * ud * math.cos(t * 53), 0)
