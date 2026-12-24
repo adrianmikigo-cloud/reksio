@@ -1,0 +1,54 @@
+{
+ "E": [
+  {
+   "num": "51",
+   "name": "Glitch",
+   "desc": "cyfrowy rozjazd kolorów na logo — mocny, nowoczesny"
+  },
+  {
+   "num": "52",
+   "name": "Celownik",
+   "desc": "HUD, celownik i „JEDEN CEL.” — techniczna precyzja"
+  },
+  {
+   "num": "53",
+   "name": "Plakat walki",
+   "desc": "klasyczny plakat bokserski: rama, dwie linie, wielka typografia"
+  },
+  {
+   "num": "54",
+   "name": "Perspektywa",
+   "desc": "retro siatka w perspektywie, logo na horyzoncie"
+  },
+  {
+   "num": "55",
+   "name": "Asfalt",
+   "desc": "ulica: asfalt, pasy jezdni, graffiti-typografia"
+  },
+  {
+   "num": "56",
+   "name": "Medal",
+   "desc": "medal z wstęgą — wyróżnienie, „za charakter”"
+  },
+  {
+   "num": "57",
+   "name": "Statystyki",
+   "desc": "słupki 100% — siła, technika, determinacja jako dane"
+  },
+  {
+   "num": "58",
+   "name": "Equalizer",
+   "desc": "słupki jak korektor — energia i głośna energia sali"
+  },
+  {
+   "num": "59",
+   "name": "Etykieta",
+   "desc": "układ etykiety produktu: kolumny, linie, specyfikacja"
+  },
+  {
+   "num": "60",
+   "name": "Tunel",
+   "desc": "koncentryczne kręgi — głębia i skupienie"
+  }
+ ]
+}
