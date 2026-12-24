@@ -5,7 +5,6 @@ from foto import *
 SEK = 9.5
 PX, PY_ = 540., 2560.                                # oś koła w kadrze przy pełnym zbliżeniu
 RK, RH = 2590., 760.                                 # promień koła i piasty
-G_ = 1.0                                             # piksele kafla na piksel kadru
 NA = [('drzewo', 3.05, 845, 315, 540, 960, 100, 260), ('pnie', 3.05, 1185, 315, 540, 960, 100, 260),
       ('rebak', 2.45, 640, 500, 540, 1080, 150, 300), ('ciezarowka', 2.5, 722, 400, 540, 1010, 150, 340)]
 KF = []
@@ -37,7 +36,7 @@ def kat_(t):
     k = 0.
     for x in TK:
         k += 90 * wych(t, x - .05, x + .62, .9)
-    k += 90 * plynnie(t, 5.35, 8.0) * 4 / 1
+    k += 90 * plynnie(t, 5.2, 8.3)
     return k
 
 
@@ -45,7 +44,7 @@ def klatka(t, i):
     kt = kat_(t)
     o1 = plynnie(t, 5.35, 6.55)                       # odjazd do całego koła
     o2 = plynnie(t, 6.95, 7.95)                       # koło wchodzi do logo
-    s1 = 372 / RK
+    s1 = 264 / RK
     s2 = RL * L.s / RK
     s = math.exp(math.log(1.) * (1 - o1) + math.log(s1) * o1)
     s = s * (s2 / s1) ** o2
@@ -63,7 +62,6 @@ def klatka(t, i):
     sek_ = np.floor((th + 45) / 90).astype('int32')
     v = abs(kat_(t + .012) - kat_(t - .012)) / .024 / FPS
     zd = np.zeros((H, W, 3), 'float32')
-    spr = cv2.warpAffine if False else None
     for n in np.unique(sek_):
         m = sek_ == n
         if m.sum() < 30:
@@ -80,6 +78,8 @@ def klatka(t, i):
             px, py = cx + (rx * c - ry * sn) * s, cy + (rx * sn + ry * c) * s
             w_ = F_.rys(sk * zz, px, py, sx, sy, b, odbij=True)[..., :3]
             zd[m] += w_[m] / nn
+    if v > .7 and s > .5:
+        zd = smuga(zd, math.radians(v / min(int(v * 1.6) + 1, 11)) * 1500)      # wypełnia odstępy między próbkami
     # szprychy koła i piasta
     fr = np.abs(((th + 45 + 45) % 90) - 45) * math.pi / 180 * R
     gr = 9 + 26 * o1
