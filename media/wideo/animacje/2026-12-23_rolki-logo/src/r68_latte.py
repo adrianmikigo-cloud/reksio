@@ -66,9 +66,9 @@ def scena(RY, t, n, obrot, skret, sila=1.):
 
 
 def klatka(t, i):
-    s = min(t / 5.0, 1)
-    u = (1 - s) ** 2.1
-    a = scena(RYS, t, (KROKI - 2) * (1 - s) ** 1.5, -5.2 * u, -11.5 * u)
+    s = min(t / 5.2, 1)
+    u = (1 - s) ** 1.75
+    a = scena(RYS, t, (KROKI - 2) * (1 - s) ** 1.5, -2.6 * u, -8.6 * u)
     b = float(prog(5.1, 5.6, t) * (1 - prog(5.8, 6.9, t)))
     if b > 0:
         pas = np.exp(-(((xx + yy * .4) - 330 - 1100 * (t - 5.1) / 1.7) / 90) ** 2) * KAWA
