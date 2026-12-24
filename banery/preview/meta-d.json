@@ -1,0 +1,54 @@
+{
+ "D": [
+  {
+   "num": "41",
+   "name": "Tablica trenera",
+   "desc": "kreda, strzałki, plan na trening — wersja „na tablicy”"
+  },
+  {
+   "num": "42",
+   "name": "Blacha",
+   "desc": "nitowana blacha, logo w kolorze, typografia jak wygrawerowana"
+  },
+  {
+   "num": "43",
+   "name": "Taśma",
+   "desc": "czerwona taśma przez kadr, hasło „wydrukowane” na taśmie"
+  },
+  {
+   "num": "44",
+   "name": "Noir",
+   "desc": "klimat filmowy: letterbox, ziarno, mocny tytuł"
+  },
+  {
+   "num": "45",
+   "name": "Naszywka",
+   "desc": "haftowana naszywka na tkaninie — wersja „merch”"
+  },
+  {
+   "num": "46",
+   "name": "Scoreboard",
+   "desc": "tablica LED — hasło jak na wynikach"
+  },
+  {
+   "num": "47",
+   "name": "Kartka + stempel",
+   "desc": "papier, ręcznie wydarty brzeg i czerwony stempel"
+  },
+  {
+   "num": "48",
+   "name": "Overprint",
+   "desc": "wielkie SIŁA kadrowane na krawędzi + dublowanie koloru"
+  },
+  {
+   "num": "49",
+   "name": "Kraft",
+   "desc": "tektura, stemple i kawałek czerwonej taśmy"
+  },
+  {
+   "num": "50",
+   "name": "Naklejki",
+   "desc": "ściana naklejek z Waszą tarczą — mocny, uliczny motyw"
+  }
+ ]
+}
