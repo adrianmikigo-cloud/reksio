@@ -5,6 +5,7 @@ z sandboksa — grafiki generowane proceduralnie w palecie marki):
   tlo_las-mgla_9x16.jpg  — sosnowy las o świcie, warstwy + mgła (62, 65)
   tlo_sloje_9x16.jpg     — przekrój pnia, słoje drewna (61, 63)
   tlo_korona_9x16.jpg    — ciemna korona/liście z prześwitami światła (64)
+  tlo_deski_9x16.jpg     — poziome deski z słojami i sękami (69 frez CNC)
 
 Uruchomienie: python3 generuj_tla_lesne.py   (nadpisuje pliki w ../tla/)
 """
@@ -171,8 +172,49 @@ def korona():
     zapisz(grain(a, 4), 'tlo_korona_9x16.jpg')
 
 
+def deski():
+    """Poziome deski: pasma słojów wzdłuż włókien, sęki, ciemne styki między deskami."""
+    a = np.zeros((H, W, 3), 'float32')
+    tonacje = [(74, 70, 56), (64, 62, 50), (80, 76, 60), (58, 56, 47), (70, 66, 54), (62, 59, 48)]
+    # wydłużony szum wzdłuż włókien (niska rozdzielczość w pionie)
+    zi = R.normal(0, 1, (H // 7, W // 90)).astype('float32')
+    zi = cv2.resize(zi, (W, H), interpolation=cv2.INTER_CUBIC)
+    zi = cv2.GaussianBlur(zi, (0, 0), 3)
+    zi = (zi - zi.min()) / (np.ptp(zi) + 1e-6)
+    yy = np.arange(H)[:, None]
+    for j, ton in enumerate(tonacje):
+        y0, y1 = j * (H // 6), (j + 1) * (H // 6)
+        pasmo = np.array(ton, 'float32')[None, None, :] * (.72 + .55 * zi[y0:y1])[..., None]
+        a[y0:y1] = pasmo
+        # smugi słojów: cienkie ciemne linie wzdłuż deski
+        for _ in range(9):
+            yc = y0 + R.uniform(14, H // 6 - 14)
+            skl = np.exp(-((yy[y0:y1] - yc) ** 2) / (2 * R.uniform(1.5, 4) ** 2))
+            a[y0:y1] *= (1 - .22 * skl)[..., None]
+    # sęki: koncentryczne elipsy
+    pil = Image.fromarray(np.clip(a, 0, 255).astype('uint8')).convert('RGBA')
+    d = ImageDraw.Draw(pil)
+    for _ in range(7):
+        cx_, cy_ = R.uniform(80, W - 80), R.uniform(90, H - 90)
+        for rr_ in range(26, 4, -5):
+            d.ellipse([cx_ - rr_ * 1.5, cy_ - rr_, cx_ + rr_ * 1.5, cy_ + rr_],
+                      outline=(34, 32, 24, 130), width=2)
+    a = np.asarray(pil.convert('RGB')).astype('float32')
+    # styki desek: ciemna linia + jasny rant poniżej
+    styk = np.zeros((H, W, 1), 'float32')
+    for j in range(1, 6):
+        yc = j * (H // 6)
+        styk[max(yc - 3, 0):yc + 3] = 1.
+        a[yc + 3:yc + 6] *= 1.12
+    a *= (1 - .62 * styk)
+    a = cv2.GaussianBlur(a, (0, 0), .9)
+    a = a * (.62 + .38 * winieta_bazowa(.5))
+    zapisz(grain(a, 4.5), 'tlo_deski_9x16.jpg')
+
+
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
     las_mgla()
     sloje()
     korona()
+    deski()
