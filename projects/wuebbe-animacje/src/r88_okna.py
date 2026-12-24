@@ -7,8 +7,9 @@ yy, xx = np.mgrid[0:H, 0:W].astype('float32')
 NA = ['jcb-pnie', 'sennebogen', 'zniwa', 'pnie', 'forwarder']
 KF = [plakat(n, lambda a: kolorki(a, 1.14, 1.04, .02, .98)) for n in NA]
 KD = [cv2.resize(zmiekcz(k, 26, .20, (.8, 1., .72)), None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA) for k in KF]
-L = Logo(800, 540, 640)
-Z = Znak(L, .5)
+L = Logo(800, 540, 560)
+Z = Znak(L, .55, 95)
+JAS = (.40 + .42 * prog(700, 1300, yy))[..., None].astype('float32')
 SL = [3.6, 2.6, 2.8, 2.8, 2.8]
 LI = [L.duze(n, sl, (x - 330, 1160, x + 330, 1720)) for n, sl, (x, _) in zip(('W', 'U', 'B1', 'B2', 'E'), SL, [(300, 0), (790, 0), (1232, 0), (1622, 0), (1990, 0)])]
 SR = [(300, 1510), (790, 1455), (1232, 1510), (1622, 1510), (1990, 1510)]   # środki liter w pliku
@@ -51,6 +52,9 @@ def klatka(t, i):
     d = ruch(KD[k], zo / 1, 0, 0, W / 8, H / 8, zap=ZAP / 4)[:H // 4, :W // 4] * (1 - f) + ruch(KD[k + 1], zo, 0, 0, W / 8, H / 8, zap=ZAP / 4)[:H // 4, :W // 4] * f
     ob = cv2.resize(d, (W, H), interpolation=cv2.INTER_LINEAR)
     b = plynnie(t, 6.3, 7.1)
+    e = plynnie(t, 6.5, 8.0)                          # na koniec tło wraca do ostrości
+    if e > 0:
+        ob = ob * (1 - e) + Z.przyciemnij(ruch(KF[4], 1.05 + .010 * (t - 6.5)) * JAS, 1) * e
     al = 0
     for n in range(5):
         gx, gy = 540 + (SR[n][0] - X) * s, 960 + (SR[n][1] - Y) * s
