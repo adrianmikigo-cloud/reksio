@@ -2,7 +2,7 @@
 okazuje się środkiem piły z logo. Zdjęcia: drzewo, pnie, rebak, ciezarowka (../zdjecia, strona firmy)."""
 from foto import *
 
-SEK = 9.5
+SEK = 10.4
 PX, PY_ = 540., 2560.                                # oś koła w kadrze przy pełnym zbliżeniu
 RK, RH = 2590., 760.                                 # promień koła i piasty
 NA = [('drzewo', 3.05, 845, 315, 540, 960, 100, 260), ('pnie', 3.05, 1185, 315, 540, 960, 100, 260),
@@ -22,7 +22,7 @@ Z = Znak(L, .4, 90)
 RI, KO = L.duze('ring', .6), L.duze('kolo', .6)
 yy, xx = np.mgrid[0:H, 0:W].astype('float32')
 WIN = winietaf(.34)
-TK = [1.35, 2.75, 4.15]                              # chwile obrotu
+TK = [1.3, 2.7, 4.1]                              # chwile obrotu
 # kadr finałowy: cała ciężarówka z napisem firmy, nad nią ciemniejsze niebo na logo
 TL = plakat('ciezarowka', lambda a: kolorki(a, 1.2, 1.05, .015, .85), sk=1.62, sx=608, sy=400, X=540, Y=1395, gora=500, dol=120, y_a=100, y_b=560)
 _y = np.arange(TL.shape[0], dtype='float32')[:, None, None] - ZAP
@@ -38,15 +38,16 @@ RL = 270.                                            # promień koła z drzewem 
 def kat_(t):
     k = 0.
     for x in TK:
-        k += 90 * wych(t, x - .05, x + .62, .9)
-    k += 90 * plynnie(t, 5.2, 8.3)
+        k += 90 * wych(t, x - .05, x + .62, .5)
+    k += 90 * plynnie(t, 6.5, 9.2)
     return k
 
 
 def klatka(t, i):
     kt = kat_(t)
-    o1 = plynnie(t, 5.35, 6.55)                       # odjazd do całego koła
-    o2 = plynnie(t, 6.95, 7.95)                       # koło wchodzi do logo
+    o1 = float(np.clip((t - 4.8) / 2.6, 0, 1))
+    o1 = o1 * o1 * (3 - 2 * o1)                       # odjazd do całego koła
+    o2 = plynnie(t, 7.7, 8.7)                       # koło wchodzi do logo
     s1 = 264 / RK
     s2 = RL * L.s / RK
     s = math.exp(math.log(1.) * (1 - o1) + math.log(s1) * o1)
@@ -64,6 +65,7 @@ def klatka(t, i):
     th = np.degrees(np.arctan2(dx, -dy)) + kt          # 0 to góra; rośnie w prawo
     sek_ = np.floor((th + 45) / 90).astype('int32')
     v = abs(kat_(t + .012) - kat_(t - .012)) / .024 / FPS
+    v *= 1 + 1.2 * min(v / 5, 1)                       # długie rozmycie przy pełnej prędkości: płynnie i bez migotania
     zd = np.zeros((H, W, 3), 'float32')
     for n in np.unique(sek_):
         m = sek_ == n
@@ -71,7 +73,7 @@ def klatka(t, i):
             continue
         nm, sk, sx, sy, X, Y, go, do = NA[n % 4]
         F_ = KF[n % 4]
-        nn = min(int(v * 1.6) + 1, 11) if v > .7 and s > .5 else 1             # rozmycie ruchu przy obrocie
+        nn = min(int(v * 1.2) + 1, 16) if v > .7 and s > .5 else 1             # rozmycie ruchu przy obrocie
         for q in range(nn):
             b = (n * 90 - kt + (v * ((q + .5) / nn - .5))) if nn > 1 else n * 90 - kt
             zz = s * (1.05 + .010 * t * (1 - o1))
@@ -82,28 +84,31 @@ def klatka(t, i):
             w_ = F_.rys(sk * zz, px, py, sx, sy, b, odbij=True)[..., :3]
             zd[m] += w_[m] / nn
     if v > .7 and s > .5:
-        zd = smuga(zd, math.radians(v / min(int(v * 1.6) + 1, 11)) * 1500)      # wypełnia odstępy między próbkami
+        zd = smuga(zd, math.radians(v / min(int(v * 1.2) + 1, 16)) * 1500)      # wypełnia odstępy między próbkami
+        zd = zd + (zd.mean((0, 1)) * .8 - zd) * .35 * min(v / 8, 1)      # w pędzie mniejszy kontrast
+    zd = zd * (1 - .30 * plynnie(t, 4.8, 5.5) * (1 - plynnie(t, 6.9, 7.5)))      # przygaszenie na czas odjazdu
     # szprychy koła i piasta
     fr = np.abs(((th + 45 + 45) % 90) - 45) * math.pi / 180 * R
     gr = 9 + 26 * o1
     k = np.clip((gr - fr) * s / 1.3 + .5, 0, 1)[..., None]
     zd = zd * (1 - .35 * np.exp(-np.clip(fr - gr, 0, None) * s / 16))[..., None]
-    zd = zd * (1 - k) + k
+    zd = zd * (1 - k) + k * (.55 + .45 * (1 if o1 == 0 else plynnie(t, 6.9, 7.5)))
     kol = np.clip((RK - R) * s / 1.3 + .5, 0, 1)[..., None]
-    zg = plynnie(t, 7.1, 7.8)
+    zg = plynnie(t, 7.85, 8.55)
     zd = zd * (1 - zg)
     if o1 > 0:
-        rg = RI.rys(s * RK / RL * .985, cx, cy, OS_X, OS_Y, -kt * .5 + .5 * kat_(99) if t < 8.6 else 0)
+        rg = RI.rys(s * RK / RL * .985, cx, cy, OS_X, OS_Y, -kt * .5 + .5 * kat_(99) if t < 9.4 else 0)
+        rg = rg * plynnie(t, 6.65, 7.5)                # wieniec piły dopiero, gdy koło jest w kadrze (bez migotania)
         c = rozmyj(rg[..., 3], 22)
         ob = ob * (1 - .5 * c[..., None])
         ob = ob * (1 - kol * (1 - zg)) + zd * kol * (1 - zg)
         ob = naloz(ob, rg)
     else:
         ob = zd
-    pi = wych(t, 7.1, 7.75, 1.4)
+    pi = wych(t, 7.85, 8.5, 1.4)
     if pi > 0:
         ob = naloz(ob, KO.rys(L.s * max(pi, .02) if o2 >= 1 else s * RK / RL * max(pi, .02), cx, cy, OS_X, OS_Y), min(pi * 1.6, 1))
-    ob = Z.rys(ob, t, 6.95, ring=False, kolo=False, cien=False)
+    ob = Z.rys(ob, t, 7.7, ring=False, kolo=False, cien=False)
     return wyj(PYL.rys((ob * WIN).astype('float32').copy(), t, .8), i)
 
 
@@ -112,4 +117,4 @@ def tlo_(t, i):
     return wyj(PYL.rys((ob * WIN).astype('float32').copy(), t), i)
 
 
-start('92-kolo-energii', klatka, SEK, 8.7, tlo_, 'ciezarowka-energia')
+start('92-kolo-energii', klatka, SEK, 9.6, tlo_, 'ciezarowka-energia')
