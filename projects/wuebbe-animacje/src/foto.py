@@ -469,3 +469,19 @@ def zmiekcz(a, s=22, moc=.3, kol=None):
     """Rozmyta i przyciemniona wersja kadru jako tło dla ostrego środka."""
     b = rozmyj(a, s) * moc
     return b * (np.asarray(kol, 'float32') if kol is not None else 1)
+
+# ----93-102 (dopisane) ----
+KADRY.update({
+    # sk, sx, sy, X, Y, gora, dol, y_a, y_b   (sx,sy -> centroid maski maszyny)
+    'transport': (1.6, 700, 350, 540, 1120, 260, 190, 240, 560),
+    'naczepa':   (2.9, 460, 310, 540, 1150, 120, 90, 120, 470),
+    'volvo':     (2.4, 285, 490, 540, 1180, 0, 0, 120, 870),
+    'droga':     (2.5, 680, 400, 540, 1150, 70, 40, 200, 600),
+    'galezie':   (2.6, 400, 420, 540, 1200, 65, 50, 150, 620),
+    'lot':       (2.2, 1180, 450, 560, 1130, 200, 140, 140, 500),
+    'plac':      (2.0, 800, 450, 540, 1240, 70, 40, 150, 560),
+    'truk':      (2.5, 415, 460, 540, 1200, 70, 40, 140, 560),
+    'pole':      (2.5, 537, 490, 540, 1150, 80, 50, 130, 560),
+    'tory':      (2.5, 515, 390, 540, 1240, 70, 40, 150, 530),
+    'crambo':    (2.6, 430, 400, 540, 1250, 60, 50, 150, 620),
+})
