@@ -76,6 +76,16 @@ Tła generuje `src/generuj_tla_lesne.py` (proceduralne, w palecie marki).
 | 70 | Promienie leśne | statyczne maski smug światła + przejeżdżająca smuga, pył w 3 głębiach | las we mgle |
 | 71 | Atrament | pole promień+szum kątowy (macki), jasny rant krawędzi, przygasanie pod logo | korona (ciemna) |
 | 72 | Zębnica | przesłona: promień × funkcja zęba (18 zębów, faza zwalniająca) + pierścień zębaty w finale | korona (bokeh) |
+| 73 | Strumień | cząstki po spiralach pola przepływu lądują w punktach znaku (punkty_w), logo fade-in + impuls | korona (bokeh) |
+| 74 | Wypalanie | pień z lewej + gorące żelazo (żar→czerwień), sprite'y dymu, przejście do czystych kolorów | słoje drewna |
+| 75 | Orbita | ~130 wiórów (bank sprite'ów 4 odcienie × 8 obrotów × 3 skale) po orbicie eliptycznej, sortowanie przód/tył, fade w finale | korona (bokeh) |
+| 76 | Szron | dendryty rekurencyjne od krawędzi (stop przy oknie logo 605 px) + miękki nalot, topnienie (thaw) w finale | korona (bokeh) |
+| 77 | Kalejdoskop | remap polarny: kąt modulo klin π/3 odwracany co drugi, kołyszący obrót, przygaszenie środka | korona (kalejdoskop) |
+| 78 | Halftone | komórki siatki 27 px w masce logo, promień ∝ alfa^(0,65), fala narastania po przekątnej, blend do znaku | deski |
+| 79 | Zorza | proceduralne wstęgi zorzy (funkcja wysokości + sinusy, streaki pionowe), gwiazdy migocące | las we mgle (ciemne) |
+| 80 | Izolinie | pole = rozmyta maska znaku; linie sin(π·16·H), front na progu, wypełnienie wnętrza, fade do znaku | korona (bokeh) |
+| 81 | Odbicie | logo + odbicie lustrzane pod horyzontem; fale deszczu remapem (pierścienie w (x,y,t)), fade odbicia | gradient zmierzch + korona |
+| 82 | Wycinanka | 5 kafelkowanych pasów sylwetki (PIL polygon) o różnych odcieniach, przesunięcia X/Y przy otwarciu; logo między warstwami | proceduralne niebo |
 
 ## Checklist QA (krok 7)
 
