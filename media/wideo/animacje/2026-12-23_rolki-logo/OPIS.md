@@ -2,7 +2,7 @@
 
 - Data: 2026-12-23
 - Status: **do akceptacji klubu**, tak jak samo logo wektorowe.
-- Format: 60 filmów MP4, 1080×1920 (9:16), 30 kl./s, H.264, yuv420p, bez dźwięku.
+- Format: 70 filmów MP4, 1080×1920 (9:16), 30 kl./s, H.264, yuv420p, bez dźwięku.
   Wyjątki: rolki 50 i 60 (sting/pętla) mają tylko 3,0 s.
 - Kanały: Facebook Reels, Instagram Reels, Stories, YouTube Shorts.
 - Podgląd: `index.html`. W `podglad/` są lekkie wersje 540×960 tylko na stronę,
@@ -70,8 +70,18 @@
 | `reksio_rolka-58-minimal_v1.mp4` | Powolny fade+zoom znaku na niemal czarnej scenie, jeden ciepły sweep. | 7,0 s | rysowane w kodzie |
 | `reksio_rolka-59-mapa-pin2_v1.mp4` | Dwie pinezki (SKARSZEWY + STAROGARD GDAŃSKI), trasa rysuje się między czubkami. | 7,5 s | rysowane w kodzie |
 | `reksio_rolka-60-sting-loop2_v1.mp4` | Puls logo co 1 s z kwadratowymi pierścieniami i narożnikami ramki — pętla 1 s ×3. | 3,0 s | `tlo_sala-ciemna_9x16.jpg` |
+| `reksio_rolka-61-guma_v1.mp4` | Znak z miękkiej gumy dostaje lewy i prawy w zwolnionym tempie, faluje i wraca do formy. | 7,6 s | rysowane w kodzie |
+| `reksio_rolka-62-tusz_v1.mp4` | Smugi czarnego i czerwonego tuszu wirują w wodzie i cofają się w ostre logo. | 8,0 s | rysowane w kodzie |
+| `reksio_rolka-63-moneta_v1.mp4` | Moneta z emaliowanym logo leci nad salą, obraca się coraz wolniej i staje przodem. | 7,6 s | `tlo_sala-bokserska_9x16.jpg` |
+| `reksio_rolka-64-zboze_v1.mp4` | Spodek oświetla pole i kładzie łany w kształt logo, na końcu znak zapala się w kolorach klubu. | 8,0 s | `tlo_pole-zboza_9x16.jpg` |
+| `reksio_rolka-65-nici_v1.mp4` | Nić między 220 gwoździami rysuje geometryczny wzór, potem ok. 9 tys. nici wypełnia logo. | 8,0 s | `tlo_deska-czarna_9x16.jpg` |
+| `reksio_rolka-66-disco_v1.mp4` | Światełka z lustrzanej kuli krążą po klubie i zlatują się w logo. | 8,0 s | `tlo_klub-nocny_9x16.jpg` |
+| `reksio_rolka-67-puzzle_v1.mp4` | 72 kawałki spadają na stół i wskakują na miejsca, ostatni domyka skrzyżowane ręce. | 7,6 s | `tlo_blat-debowy_9x16.jpg` |
+| `reksio_rolka-68-latte_v1.mp4` | Mleko, czekolada i syrop wirują w filiżance i rozkręcają się w logo na piance. | 8,0 s | `tlo_kawa_9x16.jpg` |
+| `reksio_rolka-69-drift_v1.mp4` | Auto z góry kręci kółka, zostawia ślady gumy i dym, spod którego wychodzi logo na asfalcie. | 8,4 s | `tlo_asfalt-suchy_9x16.jpg` |
+| `reksio_rolka-70-eskadra_v1.mp4` | Siedem odrzutowców przelatuje w kluczu, dym zwija się w logo, trzy kolejne je podkreślają. | 8,0 s | `tlo_niebo-dzien_9x16.jpg` |
 
-Tła z 21–40, 41–49 i 51–59 są też osobno, bez logo i w ruchu (rolki 50 i 60 nie mają osobnego tła): `media/grafika/tla-i-tekstury/ruchome/`.
+Tła z 21–49, 51–59 i 61–70 są też osobno, bez logo i w ruchu (rolki 50 i 60 nie mają osobnego tła): `media/grafika/tla-i-tekstury/ruchome/`.
 
 ## Jak użyć
 
@@ -115,6 +125,11 @@ Tła z 21–40, 41–49 i 51–59 są też osobno, bez logo i w ruchu (rolki 50 
   teksty) — demo wyrenderowane znakiem REKSIO. Schemat użycia w innych projektach:
   `projects/szablony-animacji/SCHEMAT-ANIMACJI.md`. W 52 strona B to szary placeholder
   (ten sam znak) do podmiany na logo przeciwnika; w 53 słowo WYNIK to placeholder pola wyniku.
+- 61, 64, 66, 67, 69 i 70 kończą się logo w kolorach klubu. W 62 biel ramki to kolor wody, a FIGHT TEAM jest czarny.
+  W 63, 65 i 68 logo jest z materiału sceny (emalia, nici, pianka i czekolada); to kreacje, nie nowe wersje znaku.
+- 61–70: rękawica w 61 i auto w 69 to wycięte obrazy z AI (`src/rekawica.png`, `src/auto.png`), bez marek i napisów.
+  Samoloty w 70 i spodek w 64 są narysowane w kodzie; to nie Biało-Czerwone Iskry ani inny prawdziwy zespół.
+  Auto, samoloty, sala, klub i pole nie należą do klubu i nie pokazują Skarszew.
 
 ## Kolejne efekty
 
@@ -139,5 +154,7 @@ Od 21 w górę (poza 50 i 60) powstaje też ruchome tło bez logo; `python rNN_n
       czasy z tabeli powyżej), logo czytelne na końcu każdej rolki, 50 zapętla się co 1 s
 - [x] 51–60 wyrenderowane 2026-12-24 (szablony uniwersalne, konfig w src/konfig.py);
       parametry jak wyżej, glify PL w napisach (SIŁA, SZYBKOŚĆ, GDAŃSKI) sprawdzone na arkuszach
+- [x] 61–70 wyrenderowane 2026-12-24; arkusze kadrów obejrzane, logo czytelne na końcu,
+      migotanie każdej rolki poniżej progu
 - [ ] Podgląd na telefonie w aplikacji FB i IG
 - [ ] Akceptacja klubu
