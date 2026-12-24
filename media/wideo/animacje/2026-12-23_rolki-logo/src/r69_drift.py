@@ -148,7 +148,7 @@ def dym(t, jazda=auto, moc=slizg, t0=0., okres=None, zycie=3.1):
 # --- farba na asfalcie
 otok = cv2.dilate(M['ALL'], cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (23, 23)))
 otok = cv2.GaussianBlur(np.maximum(otok, M['tarcza']), (0, 0), 1.2)
-STARTA = np.clip(1.10 - .40 * prog(.62, .95, 1 - GRAN) - .30 * prog(.66, .80, szum(730, W, H, 90, 5)), 0, 1)
+STARTA = np.clip(1.10 - .40 * prog(.62, .95, 1 - GRAN) - .16 * prog(.66, .80, szum(730, W, H, 90, 5)), 0, 1)
 FAKT = .72 + .56 * GRAN
 FA = np.zeros((H, W, 3), 'float32') + np.float32([.012, .012, .014])
 FA = FA * (1 - M['BIA'][..., None]) + np.float32([.88, .87, .84]) * M['BIA'][..., None]
