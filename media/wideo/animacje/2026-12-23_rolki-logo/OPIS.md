@@ -2,7 +2,7 @@
 
 - Data: 2026-12-23
 - Status: **do akceptacji klubu**, tak jak samo logo wektorowe.
-- Format: 30 filmów MP4, 1080×1920 (9:16), 30 kl./s, H.264, yuv420p, bez dźwięku.
+- Format: 40 filmów MP4, 1080×1920 (9:16), 30 kl./s, H.264, yuv420p, bez dźwięku.
 - Kanały: Facebook Reels, Instagram Reels, Stories, YouTube Shorts.
 - Podgląd: `index.html`. W `podglad/` są lekkie wersje 540×960 tylko na stronę,
   a w `okladki/` okładki 1080×1920.
@@ -39,8 +39,18 @@
 | `reksio_rolka-28-flaga_v1.mp4` | Flaga z logo wjeżdża na maszt o zachodzie słońca. | 7,5 s | `tlo_niebo-wieczor_9x16.jpg` |
 | `reksio_rolka-29-komiks_v1.mp4` | BACH! ŁUP! TRZASK! i logo jak na okładce zeszytu. | 7,0 s | rysowane w kodzie |
 | `reksio_rolka-30-domino_v1.mp4` | Tysiące kostek padają falą, a z góry widać logo. | 7,0 s | rysowane w kodzie |
+| `reksio_rolka-31-owijki_v1.mp4` | Taśmy bokserskie rozwijają się pasmo po paśmie. | 7,6 s | `tlo_szatnia_9x16.jpg` |
+| `reksio_rolka-32-rentgen_v1.mp4` | Skaner pokazuje kości pięści, a potem całe logo. | 7,5 s | `tlo_rentgen_9x16.jpg` |
+| `reksio_rolka-33-tablica_v1.mp4` | Klapki pokazują ciosy, a potem układają znak. | 7,5 s | rysowane w kodzie |
+| `reksio_rolka-34-piasek_v1.mp4` | Wiatr zdmuchuje wydmę i odsłania logo. | 8,0 s | `tlo_piasek_9x16.jpg` |
+| `reksio_rolka-35-tatuaz_v1.mp4` | Maszynka prowadzi kontur, cieniuje i nabija czerwień. | 8,5 s | `tlo_skora-ludzka_9x16.jpg` |
+| `reksio_rolka-36-stary-film_v1.mp4` | 3, 2, 1, czarno-biała kronika i nagle wchodzi kolor. | 8,0 s | `tlo_ring-retro_9x16.jpg` |
+| `reksio_rolka-37-witraz_v1.mp4` | Słońce zapala szybkę po szybce, logo pada na podłogę. | 8,0 s | `tlo_kamienna-sala_9x16.jpg` |
+| `reksio_rolka-38-magnes_v1.mp4` | Czarna ciecz jeży się kolcami i zmienia w logo. | 7,8 s | rysowane w kodzie |
+| `reksio_rolka-39-zebatki_v1.mp4` | Pierścienie jak w sejfie obracają się i składają logo. | 7,8 s | `tlo_mechanizm_9x16.jpg` |
+| `reksio_rolka-40-kulki_v1.mp4` | Tysiące kulek wirują i osiadają w logo. | 8,0 s | rysowane w kodzie |
 
-Tła z 21–30 są też osobno, bez logo i w ruchu: `media/grafika/tla-i-tekstury/ruchome/`.
+Tła z 21–40 są też osobno, bez logo i w ruchu: `media/grafika/tla-i-tekstury/ruchome/`.
 
 ## Jak użyć
 
@@ -54,14 +64,18 @@ Tła z 21–30 są też osobno, bez logo i w ruchu: `media/grafika/tla-i-tekstur
 ## Logo i tła
 
 - Kształt logo pochodzi z `media/grafika/logo/eksporty/wektor/svg/`. AI nie rysowało logo.
-- 04–07, 10–12, 14, 16–22, 24, 25 i 27–30 kończą się logo w kolorach klubu. W 01, 02, 03, 08, 09, 13, 15, 23 i 26
-  logo jest z materiału sceny (rurki, cień, metal, nici, światła, chrom, odbicie, hologram, ryby); to kreacje, a nie nowe wersje znaku.
+- 04–07, 10–12, 14, 16–22, 24, 25, 27–32, 34, 36, 38 i 39 kończą się logo w kolorach klubu.
+  W 01, 02, 03, 08, 09, 13, 15, 23, 26, 33, 35, 37 i 40 logo jest z materiału sceny (rurki, cień, metal, nici, światła, chrom, odbicie,
+  hologram, ryby, klapki, tusz, szkło, kulki); to kreacje, a nie nowe wersje znaku.
+- W 35 napis FIGHT TEAM jest czarny, bo biały zginąłby na skórze. To animacja, a nie projekt tatuażu.
 - W neonie narożniki ringu są uproszczone do pojedynczych rurek.
 - Tła z tabeli wygenerowało AI, 2026-12-23. Nie pokazują prawdziwej sali, gali ani ludzi,
   a miasto w 02, 12 i 20 i pole w 28 to nie Skarszewy. Ruch, światło, iskry, dym, deszcz, ogień, mróz, haft,
   trybuny, worek i cała gra są policzone w kodzie.
 - Napisy w 11 i 12: Kaushan Script i Anton, oba na licencji SIL OFL 1.1, zapisane jako krzywe w `src/napisy.json`.
 - Napisy w 29: Bangers (SIL OFL 1.1), krzywe w `src/komiks.json`. Pięści w kadrach to powiększenia z logo.
+- Litery w 33 i cyfry w 36: Oswald (SIL OFL 1.1) z `site/assets/fonts/`.
+- Plecy w 35 i kości w 32 to obrazy z AI, nie zdjęcia konkretnej osoby.
 - Zawodnicy w 19 to narysowane postacie, nie podobizny osób z klubu.
 - 08 pokazuje efekt haftu, a nie projekt dla hafciarni. Do haftu trzeba osobnego pliku.
 
