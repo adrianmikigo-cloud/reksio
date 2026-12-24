@@ -47,6 +47,8 @@ CIEN = podklad(L, .42, 74)
 C = L.cz('wszystko')
 GLOW = cv2.GaussianBlur(C[..., 3], (0, 0), 42)
 WIN = winietaf(.42)
+YYb, XXb = np.mgrid[0:H, 0:W]
+BACK = np.clip(1 - .34 * np.exp(-(((XXb - 540) / 500) ** 2 + ((YYb - 900) / 310) ** 2)), 0, 1)[..., None].astype('float32')
 
 
 def czysto(t, przes=0.):
@@ -62,7 +64,7 @@ def czysto(t, przes=0.):
 
 def kam(t):
     u = plynnie(t, 0., SEK)
-    return 1.02 + .06 * u, -18 + 36 * u, 4 - 10 * u
+    return 1.44 - .03 * u, -18 + 36 * u, 6 - 16 * u
 
 
 def widok(t, i, znak=True, przes=0.):
@@ -79,6 +81,7 @@ def widok(t, i, znak=True, przes=0.):
     if znak:
         q = wych(t, 4.2, 5.6)
         if q > .002:
+            ob = ob * (1 - (1 - BACK) * min(q, 1))
             ob = ob * (1 - CIEN * min(q, 1) * .9)
             ob = ob + GLOW[..., None] * (.28 * min(q, 1)) * np.array([1., .92, .68], 'float32')
             ob = naloz(ob, C, min(q, 1.04))

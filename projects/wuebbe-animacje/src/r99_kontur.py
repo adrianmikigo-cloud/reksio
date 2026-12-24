@@ -19,8 +19,8 @@ MP = cv2.dilate((MP > .35).astype('float32'), np.ones((61, 61)))
 KRAW = cv2.GaussianBlur(KRAW * MP, (0, 0), 1.1)
 GL = cv2.GaussianBlur(KRAW, (0, 0), 9)
 
-L = Logo(720, 540, 1050)
-CIENL = podklad(L, .50, 72)
+L = Logo(700, 540, 1070)
+CIENL = podklad(L, .66, 84)
 C = L.cz('wszystko')
 GLOW = cv2.GaussianBlur(C[..., 3], (0, 0), 40)
 WIN = winietaf(.54)
@@ -44,6 +44,9 @@ def widok(t, i, znak=True, przes=0.):
     w = np.clip((t - 1.5 - 2.6 * (1 - gr)) / .9, 0, 1)
     w = w * w * (3 - 2 * w)
     ob = ciem * (1 - w[..., None]) + jas * w[..., None]
+    # góra kadru przygaszona: białe litery muszą być czytelne na jasnym niebie
+    prz = (1 - .44 * np.exp(-((np.linspace(0, 1, H, dtype='float32') - .05) ** 2) / .06))[:, None]
+    ob = ob * prz[..., None]
     # krawędzie: świecą najmocniej, zanim zdjęcie nabierze koloru
     e = (1 - .75 * w[..., None])
     ob = ob + (kr * (.55 + .45 * math.sin(t * 2.2)))[..., None] * np.array([.42, 1.0, .30], 'float32') * e * 1.2

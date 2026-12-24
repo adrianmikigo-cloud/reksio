@@ -26,8 +26,8 @@ def pierscien(R, n, dl, gr):
     return np.clip(linia + kres, 0, 1)
 
 
-ROZA = (pierscien(452, 72, 26, 2.0) * 1.00 + pierscien(392, 24, 13, 1.8) * .62
-        + pierscien(300, 12, 36, 1.8) * .80)
+ROZA = (pierscien(428, 72, 24, 2.0) * 1.00 + pierscien(372, 24, 13, 1.8) * .62
+        + pierscien(292, 12, 34, 1.8) * .80)
 ROZA = cv2.GaussianBlur(ROZA.astype('float32'), (0, 0), .6)
 # igła kompasu: wąski romb w pionie
 IG = np.zeros((H, W), 'float32')
@@ -41,7 +41,7 @@ IGO = cv2.GaussianBlur(IGO, (0, 0), 2.5)
 # litery kierunków
 LIT = {}
 for z, (dx, dy) in (('N', (0, -1)), ('O', (1, 0)), ('S', (0, 1)), ('W', (-1, 0))):
-    LIT[z] = (wstaw(litery(z, 46, 0)[..., None].repeat(3, 2)[..., 0], CX + dx * 496, CY + dy * 496, (1, 1, 1)), dx, dy)
+    LIT[z] = (wstaw(litery(z, 46, 0)[..., None].repeat(3, 2)[..., 0], CX + dx * 466, CY + dy * 466, (1, 1, 1)), dx, dy)
 
 L = Logo(700, 540, 960)
 CIEN = podklad(L, .40, 70)

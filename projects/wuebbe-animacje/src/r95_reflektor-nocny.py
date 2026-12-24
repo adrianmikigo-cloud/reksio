@@ -42,7 +42,7 @@ WIN = winietaf(.66)
 
 def kam(t):
     u = plynnie(t, 0., SEK)
-    return 1.02 + .05 * u, 16 - 34 * u, -6 - 12 * u
+    return 1.12 + .05 * u, 16 - 34 * u, -46 - 12 * u
 
 
 def widok(t, i, znak=True, przes=0.):
@@ -56,20 +56,20 @@ def widok(t, i, znak=True, przes=0.):
     m = m * SM
     m = np.clip(m * 2.6, 0, 1)
     ob = obn * (1 - m[..., None]) + ob * m[..., None]
-    ob = ob + (m ** 2)[..., None] * np.array([.30, .24, .13], 'float32')      # mgiełka w snopie
+    ob = ob + (m ** 2)[..., None] * np.array([.24, .19, .10], 'float32')      # mgiełka w snopie
     # plama światła na ziemi pod maszyną
     pl = np.exp(-(((XX - 640) / 300) ** 2 + ((YY - 1560) / 120) ** 2)) * sw
     ob = ob + pl[..., None] * .16 * np.array([.85, .78, .58], 'float32')
     if znak:
-        q = wych(t, 3.3, 4.4)
+        q = wych(t, 2.9, 3.8)
         if q > .002:
-            sweep = 120 + 1400 * plynnie(t, 4.3, 5.6)                    # światło przechodzi po logo
+            sweep = 120 + 1400 * plynnie(t, 3.5, 4.7)                    # światło przechodzi po logo
             k = np.clip((sweep - XX) / 130, 0, 1)
             k = k * k * (3 - 2 * k)
             ost = np.exp(-((XX - sweep) / 90) ** 2)
             ob = ob * (1 - CIEN * min(q, 1))
-            ob = ob + GLOW[..., None] * (.30 * min(q, 1)) * np.array([1., .92, .72], 'float32')
-            ob = ob + (k * ost * cv2.dilate(AL, np.ones((41, 41))))[..., None] * .26 * np.array([1., .95, .82], 'float32')
+            ob = ob + GLOW[..., None] * (.14 * min(q, 1) * k[..., None]) * np.array([1., .92, .72], 'float32')
+            ob = ob + (k * np.exp(-((XX - sweep) / 34) ** 2) * cv2.dilate(AL, np.ones((31, 31))))[..., None] * .16 * np.array([1., .95, .82], 'float32')
             q4 = C * np.array([1., .98, .92, 1.], 'float32') * k[..., None]
             ob = naloz(ob, q4, min(q, 1.03))
     return ob * WIN

@@ -15,6 +15,8 @@ CIEN = podklad(L, .54, 80)
 C = L.cz('wszystko')
 GLOW = cv2.GaussianBlur(C[..., 3], (0, 0), 44)
 WIN = winietaf(.50)
+YYb, XXb = np.mgrid[0:H, 0:W]
+BACK = np.clip(1 - .34 * np.exp(-(((XXb - 540) / 480) ** 2 + ((YYb - 1010) / 300) ** 2)), 0, 1)[..., None].astype('float32')
 PY = Pyl(120, 97, (1., .90, .68), .12, 16, -8)
 r = np.random.default_rng(97)
 # liście i igliwie w pierwszym planie: duże, rozmyte, płyną wolniej niż kamera
@@ -56,6 +58,7 @@ def widok(t, i, znak=True, przes=0.):
     if znak:
         q = wych(t, 3.0, 4.6)
         if q > .002:
+            bg = bg * (1 - (1 - BACK) * min(q, 1))
             bg = bg * (1 - CIEN * min(q, 1) * .9)
             bg = bg + GLOW[..., None] * (.26 * min(q, 1)) * np.array([1., .88, .60], 'float32')
             bg = naloz(bg, C, min(q, 1.04))
