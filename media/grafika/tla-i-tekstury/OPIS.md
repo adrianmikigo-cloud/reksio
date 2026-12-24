@@ -4,9 +4,9 @@ Podgląd i pobieranie: `index.html`. Wszystkie tła są bez logo i bez napisów.
 
 | Gdzie | Co | Rozmiar |
 | --- | --- | --- |
-| `ruchome/tlo_*_9x16.mp4` | 10 filmów w pętli, bez dźwięku, 30 kl./s, 6 s | 1080×1920 |
+| `ruchome/tlo_*_9x16.mp4` | 20 filmów w pętli, bez dźwięku, 30 kl./s, 6 s | 1080×1920 |
 | `ruchome/tlo_*_9x16.jpg` | klatka z każdego filmu | 1080×1920 |
-| `tlo_*_9x16.jpg` | 21 pionowych teł do rolek i relacji | 941×1672 albo 1080×1920; `beton-pekniety` 768×1365 |
+| `tlo_*_9x16.jpg` | 28 pionowych teł do rolek i relacji | 941×1672 albo 1080×1920; `beton-pekniety` 768×1365 |
 | `tlo_*.jpg` | 15 kwadratowych teł do postów | 1254×1254 |
 
 Katalogi `podglad/` zawierają lekkie wersje tylko na stronę. Do publikacji bierz pełne pliki.
@@ -14,8 +14,8 @@ Katalogi `podglad/` zawierają lekkie wersje tylko na stronę. Do publikacji bie
 ## Skąd są
 
 - Nieruchome tła wygenerowało AI, 2026-12-23.
-- Ruchome tła policzył kod z `media/wideo/animacje/2026-12-23_rolki-logo/src/` (`r21`–`r30`).
-  Komiks, domino i wycinanka są narysowane w całości w kodzie, pozostałe powstały z nieruchomych teł.
+- Ruchome tła policzył kod z `media/wideo/animacje/2026-12-23_rolki-logo/src/` (`r21`–`r40`).
+  Komiks, domino, wycinanka, tablica, ciecz magnetyczna i kulki są narysowane w całości w kodzie, pozostałe powstały z nieruchomych teł.
 - Tła nie pokazują prawdziwej sali, gali ani Skarszew. Nie podpisuj ich jako zdjęć klubu.
 
 ## Jak użyć
