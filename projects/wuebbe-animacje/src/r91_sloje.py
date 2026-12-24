@@ -4,7 +4,7 @@ from foto import *
 
 SEK = 8.5
 yy, xx = np.mgrid[0:H, 0:W].astype('float32')
-KA = [plakat('sennebogen', lambda a: kolorki(a, 1.15, 1.02, .015, .95)), plakat('zniwa', lambda a: kolorki(a, 1.2, 1.08, .0, .86))]
+KA = [plakat('sennebogen', lambda a: kolorki(a, 1.10, 1.02, .015, .80)), plakat('zniwa', lambda a: kolorki(a, 1.2, 1.08, .0, .86))]
 KA[1] *= (.34 + .66 * prog(420, 1180, np.arange(KA[1].shape[0], dtype='float32') - ZAP))[:, None, None].astype('float32')   # niebo ciemniejsze pod logo
 L = Logo(800, 540, 500)
 Z = Znak(L, .5, 95)
@@ -55,9 +55,9 @@ def katy(t):
         a[k] = KA0[k] * (u if u < .5 else u - 1)      # rozpędza się jako drewno, dojeżdża jako zdjęcie
         p1[k] = plynnie(t, .75 + z, 1.15 + z)
         z2 = .055 * (NR - 1 - k)
-        v = plynnie(t, 2.75 + z2, 4.35 + z2)
-        a[k] += -KA0[k] * .8 * (v if v < .5 else v - 1)
-        p2[k] = plynnie(t, 3.35 + z2, 3.75 + z2)
+        v = plynnie(t, 2.65 + z2, 4.5 + z2)
+        a[k] += -KA0[k] * .52 * (v if v < .5 else v - 1)
+        p2[k] = plynnie(t, 3.35 + z2, 3.85 + z2)
     return a.astype('float32'), p1.astype('float32'), p2.astype('float32')
 
 
