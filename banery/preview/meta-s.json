@@ -1,0 +1,54 @@
+{
+ "S": [
+  {
+   "num": "31",
+   "name": "Wesołych Świąt",
+   "desc": "bombki, śnieg, wielkie WESOŁYCH ŚWIĄT — Mikołaj w innym kadrze"
+  },
+  {
+   "num": "32",
+   "name": "Sylwester",
+   "desc": "fajerwerki i konfetti, duża typografia, mały podpis klubu"
+  },
+  {
+   "num": "33",
+   "name": "Choinka z tarcz",
+   "desc": "choinka z Waszych tarcz + mały podpis klubu w rogu"
+  },
+  {
+   "num": "34",
+   "name": "Choinka — jasna",
+   "desc": "kremowe tło, czerwona choinka, tekst świąteczny"
+  },
+  {
+   "num": "35",
+   "name": "Czapka Mikołaja",
+   "desc": "czapka z pomponem na Waszej tarczy"
+  },
+  {
+   "num": "36",
+   "name": "Pas Mikołaja",
+   "desc": "pas z klamrą, Mikołaj bez postaci, duże życzenia"
+  },
+  {
+   "num": "37",
+   "name": "Mikołaj",
+   "desc": "dopracowany portret Mikołaja — cienie, policzki, refleks na czapce"
+  },
+  {
+   "num": "38",
+   "name": "Lampki",
+   "desc": "girlanda żarówek, życzenia na dole, mały podpis klubu"
+  },
+  {
+   "num": "39",
+   "name": "Prezent",
+   "desc": "prezent ze wstążką i kokardą, życzenia świąteczne"
+  },
+  {
+   "num": "40",
+   "name": "Śnieżynka",
+   "desc": "geometryczna śnieżynka, życzenia bez pośpiechu"
+  }
+ ]
+}

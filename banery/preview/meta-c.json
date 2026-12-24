@@ -1,0 +1,66 @@
+{
+ "C": [
+  {
+   "num": "21",
+   "name": "Red Field",
+   "desc": "pełna czerwień + skośna czarna płyta z logo"
+  },
+  {
+   "num": "22",
+   "name": "Giant Mark",
+   "desc": "wielka tarcza w tle, logo na pierwszym planie"
+  },
+  {
+   "num": "23",
+   "name": "Ticket",
+   "desc": "bilet wstępu — mocny, „wydarzeniowy” motyw"
+  },
+  {
+   "num": "24",
+   "name": "Marble",
+   "desc": "jasny marmur — wersja premium, spokojna"
+  },
+  {
+   "num": "25",
+   "name": "Neon Outline",
+   "desc": "neonowa tuba wokół logo + konturowe hasło"
+  },
+  {
+   "num": "26",
+   "name": "Blueprint",
+   "desc": "techniczny rysunek — siatka, znaczniki, spec"
+  },
+  {
+   "num": "27",
+   "name": "Diagonal Band",
+   "desc": "ukośna wstęga z hasłem przez cały kadr"
+  },
+  {
+   "num": "28",
+   "name": "Cropped Shield",
+   "desc": "tarcza kadrowana na krawędzi — odważnie"
+  },
+  {
+   "num": "29",
+   "name": "Speed",
+   "desc": "smugi ruchu — dynamika, tempo, energia"
+  },
+  {
+   "num": "30",
+   "name": "Stack Type",
+   "desc": "trzy linie wielkiej typografii + pionowy blok z logo"
+  }
+ ],
+ "S": [
+  {
+   "num": "31",
+   "name": "Święta",
+   "desc": "Boże Narodzenie: śnieg, światełka, bombki — bez kiczu"
+  },
+  {
+   "num": "32",
+   "name": "Sylwester",
+   "desc": "fajerwerki i konfetti — energia na nowy rok"
+  }
+ ]
+}
