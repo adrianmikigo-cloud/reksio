@@ -7,7 +7,7 @@ yy, xx = np.mgrid[0:H, 0:W].astype('float32')
 NA = ['jcb-pnie', 'sennebogen', 'zniwa', 'pnie', 'forwarder']
 KF = [plakat(n, lambda a: kolorki(a, 1.14, 1.04, .02, .98)) for n in NA]
 KD = [cv2.resize(zmiekcz(k, 26, .20, (.8, 1., .72)), None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA) for k in KF]
-L = Logo(800, 540, 560)
+L = Logo(800, 540, 500)
 Z = Znak(L, .55, 95)
 JAS = (.40 + .42 * prog(700, 1300, yy))[..., None].astype('float32')
 SL = [3.6, 2.6, 2.8, 2.8, 2.8]

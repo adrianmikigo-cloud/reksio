@@ -11,6 +11,9 @@ KF = []
 for n, sk, sx, sy, X, Y, go, do in NA:
     from foto import _cache
     a = rozszerz(kolorki(foto(n), 1.15, 1.04, .015, .94), go, do)
+    if n == 'ciezarowka':                            # za prawym brzegiem same bele i drzewa, bez drugiej ciężarówki w odbiciu
+        p = a[:, round(925 * FZ):]
+        a = np.concatenate([a, p[:, ::-1], p, p[:, ::-1], p, p[:, ::-1]], 1)
     a = cv2.resize(a, None, fx=.6, fy=.6, interpolation=cv2.INTER_AREA)      # 1,5 piksela na piksel oryginału
     KF.append(Warstwa(a, np.ones(a.shape[:2], 'float32'), FZ * .6, 0, -go, brzeg=False))
     _cache.clear()
