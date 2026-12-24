@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Galeria 12 plakatów REKSIO Fight Team z turnieju — każdy efekt osobno, w podglądzie i do pobrania w pełnym rozmiarze.">
+<meta name="theme-color" content="#0d0d12">
 <title>Reksio — 12 efektów plakatów</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -10,7 +12,8 @@
   h1 { font-size: 20px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
   p.sub { color: #a1a1aa; font-size: 13px; margin-bottom: 20px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
-  .card { background: #18181f; border-radius: 10px; overflow: hidden; cursor: pointer; border: 1px solid #27272f; transition: transform .15s, border-color .15s; }
+  .card { background: #18181f; color: inherit; font: inherit; text-align: left; padding: 0; border-radius: 10px; overflow: hidden; cursor: pointer; border: 1px solid #27272f; transition: transform .15s, border-color .15s; }
+  .card:focus-visible, .btn:focus-visible, .close:focus-visible { outline: 2px solid #e11d48; outline-offset: 2px; }
   .card:hover { transform: translateY(-2px); border-color: #e11d48; }
   .card img { width: 100%; display: block; aspect-ratio: 4/5; object-fit: cover; }
   .meta { padding: 10px 12px; font-size: 12px; letter-spacing: 0.04em; color: #e4e4e7; }
@@ -22,7 +25,8 @@
   .lb-bar { margin-top: 12px; display: flex; align-items: center; gap: 14px; font-size: 14px; }
   .btn { background: #27272f; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 13px; text-decoration: none; }
   .btn:hover { background: #e11d48; }
-  .close { position: fixed; top: 16px; right: 20px; font-size: 28px; cursor: pointer; color: #fff; }
+  .close { position: fixed; top: 16px; right: 20px; font-size: 28px; cursor: pointer; color: #fff; background: none; border: 0; line-height: 1; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
@@ -30,8 +34,8 @@
   <p class="sub">Kliknij dowolny plakat, aby zobaczyć go w pełnym rozmiarze (strzałki ← → lub klawisz Esc).</p>
   <div class="grid" id="grid"></div>
 
-  <div class="lb" id="lb">
-    <div class="close" id="close">&times;</div>
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Podgląd plakatu" aria-hidden="true">
+    <button class="close" id="close" type="button" aria-label="Zamknij podgląd">&times;</button>
     <img id="lb-img" src="" alt="">
     <div class="lb-bar">
       <button class="btn" id="prev">← Poprzedni</button>
@@ -59,21 +63,32 @@ const items = [
 let cur = 0;
 const grid = document.getElementById("grid");
 items.forEach(([num, label, file], i) => {
-  const d = document.createElement("div");
+  const d = document.createElement("button");
   d.className = "card";
-  d.innerHTML = `<img src="${file}" loading="lazy"><div class="meta"><span>${num}</span>${label}</div>`;
+  d.type = "button";
+  d.setAttribute("aria-label", `Powiększ plakat ${num} — ${label}`);
+  d.innerHTML = `<img src="${file}" alt="Plakat REKSIO Fight Team: ${label}" loading="lazy" width="1080" height="1350"><div class="meta"><span>${num}</span>${label}</div>`;
   d.onclick = () => openLB(i);
   grid.appendChild(d);
 });
 function openLB(i) {
   cur = (i + items.length) % items.length;
   const [num, label, file] = items[cur];
-  document.getElementById("lb-img").src = file;
+  const podglad = document.getElementById("lb-img");
+  podglad.src = file;
+  podglad.alt = `Plakat REKSIO Fight Team: ${label}`;
   document.getElementById("lb-title").textContent = `${num} · ${label}`;
   document.getElementById("dl").href = file;
-  document.getElementById("lb").classList.add("open");
+  const lb = document.getElementById("lb");
+  lb.classList.add("open");
+  lb.setAttribute("aria-hidden", "false");
+  document.getElementById("close").focus();
 }
-const closeLB = () => document.getElementById("lb").classList.remove("open");
+const closeLB = () => {
+  const lb = document.getElementById("lb");
+  lb.classList.remove("open");
+  lb.setAttribute("aria-hidden", "true");
+};
 document.getElementById("close").onclick = closeLB;
 document.getElementById("prev").onclick = () => openLB(cur - 1);
 document.getElementById("next").onclick = () => openLB(cur + 1);

@@ -88,3 +88,62 @@ FB/IG, `firecrawl-*`/`scrapling-official` do zbierania materiałów — reszta
 (gamedev, K-12, voiceover ElevenLabs/Miragea, manga) jest Reksiowi zbędna.
 `03N` warto kiedyś naprawić: rozjazd locka z dyskiem to proszenie się o kłopoty
 przy `npx skills update`/`install`.
+
+
+---
+
+# Audyt repo `reksio` — stan na 2026-12-24
+
+Sprawdzone na gałęzi `arena/6c82bf17-reksio` (punkt startowy: `main` = `5c375ff`):
+`skills/` (12 własnych), `.claude/skills/` (68 pozycji, w tym 12 symlinków do
+własnych), `.agents/skills/`, `skills-lock.json` (56 wpisów) oraz **80 plików
+`SKILL.md`** zwalidowanych parserem YAML.
+
+## Wynik walidacji frontmatterów: 0 błędów
+
+Wszystkie 80 plików `SKILL.md` ma poprawny YAML, `name` zgodny z nazwą katalogu
+i niepuste `description`. **Uwaga na fałszywy alarm:** `description: >-`
+(z tekstem w kolejnej wciętej linii) to poprawny YAML — złożony skalar blokowy.
+Przy audycie regexem „pierwsza linia po `description:`" wygląda to na pusty opis
+i można przez pomyłkę zgłosić 5 uszkodzonych skilli. Nie są uszkodzone.
+
+## Realne usterki w skillach zewnętrznych (nie naprawiamy ręcznie)
+
+Zasada z `AGENTS.md`: skille zewnętrzne instalujemy przez `npx skills add`,
+a `skills-lock.json` trzyma ich `computedHash` — ręczna edycja pliku
+w `.claude/skills/` rozjeżdża lock. Poniższe pozycje idą do poprawki upstream
+albo przez własny skill, nie przez ręczny patch.
+
+| Skill | Źródło | Problem | Skutek |
+| --- | --- | --- | --- |
+| `video-edit-master` | `twbst/agent-media-craft` | opis **po chińsku** (【被动触发…】) | nie dopasuje się do zadań PL/EN |
+| `photo-retouch-master` | `twbst/agent-media-craft` | opis **po chińsku** | jw. |
+| `podcast-audio-master` | `twbst/agent-media-craft` | opis **po chińsku** | jw. |
+| `remotion-studio`, `remotion-create`, `remotion-multimedia` | `remotion-dev/skills` | opis 21–27 znaków | słabe dopasowanie, ale działa po nazwie |
+| `kinetic-typography` | `iart-ai/kinetic-typography-skills` | `README.md` ma **0 bajtów** | kosmetyka; `SKILL.md` jest kompletny |
+
+`reverse-any-video` i `style-sampling` mają chińskie frazy **wewnątrz**
+angielskiego opisu (「复刻这个视频」) — to zamierzone dodatkowe wyzwalacze, nie usterka.
+
+**Obejście zastosowane w tym repo:** `skills/motion-design/SKILL.md` jest teraz
+routerem, który wskazuje skille **z nazwy**, a nie po opisie — dzięki temu
+opis po chińsku nie blokuje użycia.
+
+## Co zostało naprawione przy okazji (2026-12-24)
+
+| Błąd | Gdzie | Naprawa |
+| --- | --- | --- |
+| 7 martwych linków `logo-z-repo/` | `banery/index.html`, `pakiet-a`…`pakiet-e`, `sezonowe.html` | nowa strona `banery/logo-z-repo/index.html` (8 wariantów SVG) |
+| Martwy link `tla/ruchome/` | `projects/wuebbe-animacje/index.html` | nowa strona `projects/wuebbe-animacje/tla/ruchome/index.html` (31 teł) |
+| Brak tokenów ruchu, 32 czasy wpisane na sztywno | `site/css/reels.css` | blok `/* TOKENY RUCHU */` + 19 deklaracji na tokenach |
+| `reduced-motion: animation:none` na wszystkim | `site/css/reels.css` | wzorzec `.01ms` (stany zmieniają się natychmiast, nic nie znika) |
+| `<img>` bez `alt`, kafel-klikacz bez klawiatury, brak `role="dialog"` | 2 galerie w `media/zdjecia/relacje/2026-12-19_turniej-01/04_eksport/` | przyciski, `alt`, `role="dialog"`, focus, `aria-hidden` |
+| Brak `meta description` / `theme-color` | `plakaty.html`, `kreator.html`, `czcionki-podglad.html`, `banery/index.html` | dodane |
+| `motion-design` ogólnikowy, dublował Emila | `skills/motion-design/` | przerobiony na router + `references/TOKENY-RUCHU.md` |
+
+## Czego nadal nie ma (świadomie)
+
+- Strona główna nie ma animacji wejścia sekcji ani efektów scroll (jest ticker,
+  `card-in` i hovery) — to świadomy wybór „najtańsze narzędzie, które działa";
+  router `motion-design` mówi, po co sięgnąć, jeśli ma się to zmienić.
+- `site/` nie ma jeszcze kodu `www31` — patrz `site/README.md`.
