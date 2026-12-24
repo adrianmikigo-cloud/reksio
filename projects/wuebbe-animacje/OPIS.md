@@ -75,7 +75,7 @@ kopię silnika (`src/silnik.py`, lokalne patche ścieżek i prefiksu wyjść
 
 Każdy film ma okładkę 1080×1920 w `okladki/` i podgląd 540×960 w `podgląd/`;
 ruchome tła bez logo (MP4 + JPG) w `tla/ruchome/`. Arkusze kontaktowe:
-`arkusz-wuebbe-51-60.jpg`, `arkusz-wuebbe-61-66.jpg`, `arkusz-wuebbe-67-72.jpg`, `arkusz-wuebbe-73-82.jpg`, `arkusz-wuebbe-83-92.jpg`. Galeria do przeglądania i pobierania: `index.html`.
+`arkusz-wuebbe-51-60.jpg`, `arkusz-wuebbe-61-66.jpg`, `arkusz-wuebbe-67-72.jpg`, `arkusz-wuebbe-73-82.jpg`, `arkusz-wuebbe-83-92.jpg`, `arkusz-wuebbe-93-102.jpg`. Galeria do przeglądania i pobierania: `index.html`.
 
 ## Rolki 83–92: prawdziwe zdjęcia firmy
 
@@ -100,6 +100,32 @@ ruchome tła bez logo (MP4 + JPG) w `tla/ruchome/`. Arkusze kontaktowe:
   mają 0,27, 0,32 i 0,36: to ruch wiórów, źdźbeł i słojów, a nie błyski dużych pól.
 - Większe oryginały z aparatu dałyby jeszcze ostrzejszy obraz. Wystarczy podmienić pliki
   w `zdjecia/` i uruchomić skrypt ponownie.
+
+## Rolki 93–102: kolejne zdjęcia firmy
+
+- **Zdjęcia** (`zdjecia/`, 11 nowych): `transport`, `naczepa`, `volvo`, `droga`,
+  `galezie`, `lot`, `plac`, `truk`, `pole`, `tory`, `crambo` — ze strony firmy
+  (`wuebbe-forst.de`), kopie z repo `adrianmikigo-cloud/LL` (`wuebbe/img/`).
+  Zgoda użytkownika na użycie: 24.12.2026. Według impressum firmy zdjęcia wymagają
+  pisemnej zgody Wübbe GmbH, więc przed publikacją na Facebooku warto ją mieć.
+- **Powiększenie:** samo Lanczos 4× (`src/przygotuj_zdjecia.py`, `cv2.INTER_LANCZOS4`).
+  Próby z Real-ESRGAN na CPU w tym środowisku dawały NaN i rozmycie, więc zostały odrzucone.
+- **Maski maszyn:** publiczny model u2netp (ONNX) — próg 0,5, domknięcie 7×7,
+  odrzucenie składników mniejszych niż 0,5%. `tory` ma maskę 0,1%, więc bez wycięcia;
+  `plac` 2,6% i `pole` 3,5% — wycięcia tylko pomocniczo.
+- **Kadry** (`KADRY` w `src/foto.py`) są wyrównane na środek maski, żeby maszyna była
+  duża i w całości. Przegląd wszystkich dziesięciu: `arkusz-wuebbe-93-102.jpg`.
+- **Co jest dołożone:** smugi światła, pył i flara (93); deszcz i krople na szybie (94);
+  snop reflektora i mgła (95); róża wiatrów i igła kompasu (96); dwie warstwy ruchu
+  i pierwszy plan (97); para, krople i przetarty okrąg (98); świecące krawędzie
+  i światło wchodzące od dołu (99); iskry (100); tęcza, mgła i krople (101);
+  smugi ruchu (102). Zdjęcia pokazują różne miejsca i maszyny — to nie pary „przed i po”.
+- **Logo:** `logo/Logo_Wuebbe_weiss.svg`, bez zmian kształtu i kolorów.
+- **Migotanie** (ten sam pomiar co w 83–92: próg 0,25, obraz 54 px szerokości):
+  93 0,00; 94 0,00; 95 0,00; 96 0,00; 97 0,00; 98 0,00; 99 0,00; 100 0,00; 101 0,00;
+  102 0,00. Najwięcej ruchu ma igła kompasu w 96 (14 pikseli na sekundę), ale nie tworzy błysków.
+- Większe oryginały z aparatu albo z drona dałyby ostrzejszy obraz. Wystarczy podmienić
+  pliki w `zdjecia/`, uruchomić `src/przygotuj_zdjecia.py` i skrypt danej rolki.
 
 ## Renderowanie (jak REKSIO, w tym katalogu)
 
