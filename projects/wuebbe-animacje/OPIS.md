@@ -24,7 +24,7 @@ kopię silnika (`src/silnik.py`, lokalne patche ścieżek i prefiksu wyjść
   Forstwirtschaft & Energieholz, Biomasseaufbereitung & Logistik): piła, las o świcie,
   słoje drewna, liście, wzrost drzewa, korony. Tła proceduralne generuje
   `src/generuj_tla_lesne.py` → `tla/tlo_las-mgla_9x16.jpg`, `tlo_sloje_9x16.jpg`,
-  `tlo_korona_9x16.jpg`.
+  `tlo_korona_9x16.jpg`, `tlo_deski_9x16.jpg` (deski pod frez 69).
 
 ## Filmy (1080×1920, 30 kl./s, bez dźwięku)
 
@@ -46,10 +46,16 @@ kopię silnika (`src/silnik.py`, lokalne patche ścieżek i prefiksu wyjść
 | 64 | `wuebbe_rolka-64-liscie_v1.mp4` | 7,5 s | 5,9 MB | Liście: wir liści osiada w kształcie logo, na finale czysty znak (tło: korona) | tak |
 | 65 | `wuebbe_rolka-65-wzrost_v1.mp4` | 7,5 s | 2,9 MB | Wzrost: logo wyrasta z ziemi jak drzewo, korzenie pod ziemią, unoszący się pył światła | tak |
 | 66 | `wuebbe_rolka-66-korony_v1.mp4` | 7,5 s | 3,0 MB | Korony: czarne korony z góry i dołu kadru rozsuwają się, logo w prześwicie światła | tak |
+| 67 | `wuebbe_rolka-67-fraktal_v1.mp4` | 7,5 s | 3,8 MB | Fraktal: rekurencyjne drzewo rośnie gałąź po gałęzi, liście na końcach, logo w koronie | tak |
+| 68 | `wuebbe_rolka-68-dym_v1.mp4` | 7,5 s | 3,7 MB | Dym biomasy: spirale dymu i zarzewia zbiegają się i kondensują w logo | tak |
+| 69 | `wuebbe_rolka-69-frez_v1.mp4` | 7,5 s | 4,1 MB | Frez CNC: głowica rysuje kontur logo w deskach (pył spod frezu), potem inkrustacja kolorem | tak |
+| 70 | `wuebbe_rolka-70-promienie_v1.mp4` | 7,5 s | 3,9 MB | Promienie leśne: wolumetryczne smugi światła, pył w 3 głębiach, logo zapala smuga światła | tak |
+| 71 | `wuebbe_rolka-71-atrament_v1.mp4` | 7,5 s | 2,4 MB | Atrament: ciemny zielony tusz rozkwita mackami (pole szumu kątowego) i odsłania logo | tak |
+| 72 | `wuebbe_rolka-72-zebnica_v1.mp4` | 7,5 s | 4,0 MB | Zębnica: przesłona z 18 zębami otwiera się na logo; stalowy pierścień zębaty w finale | tak |
 
 Każdy film ma okładkę 1080×1920 w `okladki/` i podgląd 540×960 w `podgląd/`;
 ruchome tła bez logo (MP4 + JPG) w `tla/ruchome/`. Arkusze kontaktowe:
-`arkusz-wuebbe-51-60.jpg`, `arkusz-wuebbe-61-66.jpg`. Galeria do przeglądania i pobierania: `index.html`.
+`arkusz-wuebbe-51-60.jpg`, `arkusz-wuebbe-61-66.jpg`, `arkusz-wuebbe-67-72.jpg`. Galeria do przeglądania i pobierania: `index.html`.
 
 ## Renderowanie (jak REKSIO, w tym katalogu)
 

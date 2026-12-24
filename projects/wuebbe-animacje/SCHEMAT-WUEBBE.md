@@ -70,6 +70,12 @@ Tła generuje `src/generuj_tla_lesne.py` (proceduralne, w palecie marki).
 | 64 | Liście | sprite'y liści zlatują i osiadają w kształcie logo, finał: czysty znak | korona (bokeh) |
 | 65 | Wzrost | logo wyrasta z linii gruntu (kotwica dół), korzenie rysują się pod ziemią, pył światła, kołysanie | las we mgle + gleba |
 | 66 | Korony | pasy koron sosen z góry/dół kadru kołyszą się i rozsuwają; logo w prześwicie | korona (bokeh) |
+| 67 | Fraktal | rekurencyjne drzewo (segmenty+liście z czasem narodzin), logo w koronie | korona (bokeh) |
+| 68 | Dym biomasy | sprite'y dymu na spiralach zbiegają się do środka + zarzewie, kondensacja w logo | słoje (przygaszone) |
+| 69 | Frez CNC | kontury maski logo (cv2.findContours) rysowane głowicą po łuku długości, rowek+pył, inkrustacja | deski |
+| 70 | Promienie leśne | statyczne maski smug światła + przejeżdżająca smuga, pył w 3 głębiach | las we mgle |
+| 71 | Atrament | pole promień+szum kątowy (macki), jasny rant krawędzi, przygasanie pod logo | korona (ciemna) |
+| 72 | Zębnica | przesłona: promień × funkcja zęba (18 zębów, faza zwalniająca) + pierścień zębaty w finale | korona (bokeh) |
 
 ## Checklist QA (krok 7)
 
