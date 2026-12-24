@@ -7,7 +7,7 @@
 
 .tlo .kadr video{aspect-ratio:9/16}h2 small{display:block;font-size:.85rem;font-weight:400;color:var(--muted);margin-top:4px}
 </style></head><body><main><header><h1>Ruchome tła bez logo</h1>
-<p class="intro">41 pionowych teł 9:16 (MP4 + klatka JPG) z paczki animacji WUEBBE GmbH. To same tła — bez znaku i bez napisów, więc włożysz pod nie własne logo albo tekst. Podglądy są wyciszone i zapętlone; kliknij kadr, żeby je włączyć albo zatrzymać.</p>
+<p class="intro">41 pionowych teł 9:16 (MP4 + klatka JPG) z paczki animacji WUEBBE GmbH. To same tła — bez znaku i bez napisów, więc włożysz pod nie własne logo albo tekst. Podglądy są wyciszone i zapętlone; grają, gdy są na ekranie; kliknij kadr, żeby zatrzymać albo włączyć.</p>
 <div class="zip"><button type="button" id="ruch">Zatrzymaj podgląd</button><span id="stan" role="status">41 teł · 9:16 · MP4 + JPG</span></div></header>
 <h2>Prawdziwe zdjęcia WÜBBE (83–92)</h2><section class="grid dziesiec tlo" aria-label="Dziesięć teł ze zdjęć firmy">
 <article class="card"><button class="kadr" type="button" aria-label="Ładowarka nocą: odtwórz lub zatrzymaj"><video src="podglad/tlo_ladowarka-noc_9x16.mp4" poster="tlo_ladowarka-noc_9x16.jpg" width="540" height="960" muted loop playsinline preload="none"></video><span class="ik" aria-hidden="true"></span></button><div class="info"><h3>Ładowarka nocą</h3><p>Prawdziwe zdjęcie: JCB pod reflektorami.</p><p class="dane">6,0 s · 2,6 MB</p><div class="actions"><a href="tlo_ladowarka-noc_9x16.mp4" download aria-label="Pobierz tło Ładowarka nocą">Pobierz MP4</a><a href="tlo_ladowarka-noc_9x16.jpg" download aria-label="Pobierz klatkę Ładowarka nocą">Klatka JPG</a></div></div></article>
@@ -57,16 +57,9 @@
 </section>
 <p class="nav"><a class="back" href="../../index.html">← Rolki z logo WUEBBE</a><a class="back" href="../../OPIS.md">Opis paczki</a><a class="back" href="../../SCHEMAT-WUEBBE.md">Schemat produkcji</a></p></main>
 <script>
-const przycisk=document.getElementById('ruch'),stan=document.getElementById('stan');
-const filmy=[...document.querySelectorAll('video')];
-function zagraj(v){const p=v.play();if(p&&p.catch)p.catch(()=>{});document.querySelector('.gra')?.classList.remove('gra');v.closest('.card').classList.add('gra');}
-document.querySelectorAll('.kadr').forEach(b=>{const v=b.querySelector('video');
- b.addEventListener('click',()=>{v.paused?zagraj(v):v.pause();});
- b.addEventListener('pointerenter',()=>{if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;
-   if(window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;zagraj(v);});});
-let gra=false;
-przycisk.addEventListener('click',()=>{gra=!gra;
- if(gra){filmy.forEach(v=>zagraj(v));przycisk.textContent='Zatrzymaj podgląd';stan.textContent='Podgląd włączony';}
- else{filmy.forEach(v=>v.pause());document.querySelectorAll('.gra').forEach(c=>c.classList.remove('gra'));przycisk.textContent='Wznów podgląd';stan.textContent='Podgląd zatrzymany';}});
-if(window.matchMedia('(prefers-reduced-motion:reduce)').matches){stan.textContent='Ograniczony ruch w systemie — podgląd startuje po kliknięciu kadru';}
+const V=[...document.querySelectorAll('.kadr video')],r=document.getElementById('ruch');let auto=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+const stan=v=>v.parentElement.classList.toggle('gra',!v.paused);const graj=v=>v.play().catch(()=>{});
+V.forEach(v=>{v.addEventListener('play',()=>stan(v));v.addEventListener('pause',()=>stan(v));v.parentElement.addEventListener('click',()=>{if(v.paused){v.dataset.stop='';graj(v)}else{v.dataset.stop='1';v.pause()}})});
+const o=new IntersectionObserver(e=>e.forEach(x=>{const v=x.target;v.dataset.wid=x.isIntersecting?'1':'';if(!x.isIntersecting)v.pause();else if(auto&&!v.dataset.stop)graj(v)}),{threshold:.55});V.forEach(v=>o.observe(v));
+const opis=()=>r.textContent=auto?'Zatrzymaj podgląd':'Włącz podgląd';opis();r.addEventListener('click',()=>{auto=!auto;opis();V.forEach(v=>{v.dataset.stop='';auto&&v.dataset.wid?graj(v):v.pause()})});
 </script></body></html>
