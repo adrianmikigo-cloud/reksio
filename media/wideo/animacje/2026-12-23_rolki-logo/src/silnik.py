@@ -399,3 +399,81 @@ def start(nazwa, klatka, sek, okladka, tlo_=None, slug=None):
         film(nazwa, klatka, sek, okladka)
     if tlo_ is not None and (not a or a[0] == 'tlo'):
         tlo_film(slug, tlo_)
+
+
+# ---------------------------------------------------------------- dodatki do rolek 61-70
+def mapy_ruchu(kroki, ziarno, moc=9., rozszerz=.0022, skale=((520, 1.), (230, .55), (110, .22)), siatka=4, brzeg=None, zapas=64):
+    """Pole wirów rozprowadza farbę po kadrze. Zwraca przesunięcia [krok, y, x, 2] w float16: skąd pochodzi dany punkt.
+
+    Krok 0 to brak ruchu, więc puszczone od końca mapy składają rozlany obraz z powrotem w całość.
+    skale: wielkość wirów w pikselach i ich prędkość."""
+    z = zapas if brzeg is None else 0
+    w, h = W // siatka + 2 * z, H // siatka + 2 * z
+    yy, xx = np.mgrid[0:h, 0:w].astype('float32')
+    baza = (np.dstack([xx, yy]) - z) * siatka + siatka / 2
+    Q = baza.copy()
+    out = np.empty((kroki + 1, h - 2 * z, w - 2 * z, 2), 'float16')
+    out[0] = 0
+    tex = [(szum(ziarno * 10 + i, w * 2, h * 2, s / siatka, 1), a * s / siatka) for i, (s, a) in enumerate(skale)]
+    r = np.random.default_rng(ziarno)
+    dr = r.uniform(-1.3, 1.3, (len(tex), 2))
+    for n in range(1, kroki + 1):
+        psi = sum(plyn(q, dr[i, 0] * n * .5, dr[i, 1] * n * .5, w, h) * a for i, (q, a) in enumerate(tex))
+        if brzeg is not None:
+            psi = psi * brzeg
+        u = cv2.Sobel(psi, cv2.CV_32F, 0, 1, ksize=5, scale=1 / 128)
+        v = -cv2.Sobel(psi, cv2.CV_32F, 1, 0, ksize=5, scale=1 / 128)
+        g = moc * min(1, .12 + n / kroki * 1.5) / siatka
+        mx = xx - u * g - (xx - w / 2) * rozszerz
+        my = yy - v * g - (yy - z - CY / siatka) * rozszerz
+        Q = cv2.remap(Q, mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+        out[n] = (Q - baza)[z:h - z, z:w - z]
+    return out
+
+
+def mapa_w(mapy, n):
+    """Mapa dla ułamkowego kroku w pełnej rozdzielczości (x i y osobno, gotowe do cv2.remap)."""
+    n = min(max(n, 0), len(mapy) - 1.001)
+    a = int(n)
+    m = mapy[a].astype('float32') * (1 - n + a) + mapy[a + 1].astype('float32') * (n - a)
+    m = cv2.resize(m, (W, H), interpolation=cv2.INTER_CUBIC)
+    return m[..., 0] + _XX, m[..., 1] + _YY
+
+
+_YY, _XX = np.mgrid[0:H, 0:W].astype('float32')
+
+
+def otoczenie(baza, lampy, w=1024, h=512, ostrosc=3.):
+    """Mapa otoczenia do odbić (długość × szerokość geograficzna). lampy: u, v, szer, wys, kolor."""
+    e = np.zeros((h, w, 3), 'float32') + np.array(baza[0], 'float32')
+    v = np.linspace(0, 1, h, dtype='float32')[:, None, None]
+    e = e * (1 - v) + np.array(baza[1], 'float32') * v
+    for u, vv, sz, wy, kol in lampy:
+        m = np.zeros((h, w), 'float32')
+        a, b = round((u - sz / 2) * w), round((u + sz / 2) * w)
+        m[max(0, round((vv - wy / 2) * h)):round((vv + wy / 2) * h), np.arange(a, b) % w] = 1
+        e += cv2.GaussianBlur(np.pad(m, ((0, 0), (40, 40)), mode='wrap'), (0, 0), ostrosc)[:, 40:-40, None] * np.array(kol, 'float32')
+    return e
+
+
+@njit(fastmath=True, cache=True)
+def odbicia(N, E, kier):
+    """Światło odbite od powierzchni o normalnych N (x w prawo, y w dół, z do widza); kier: pochylenie wzroku na brzegu kadru."""
+    h, w = N.shape[:2]
+    eh, ew = E.shape[:2]
+    out = np.empty((h, w, 3), np.float32)
+    for j in range(h):
+        for i in range(w):
+            nx, ny, nz = N[j, i, 0], N[j, i, 1], N[j, i, 2]
+            vx, vy, vz = (i / w - .5) * kier, (j / h - .5) * kier * h / w, -1.
+            q = 2 * (vx * nx + vy * ny + vz * nz)
+            rx, ry, rz = vx - q * nx, vy - q * ny, vz - q * nz
+            d = math.sqrt(rx * rx + ry * ry + rz * rz)
+            u = (math.atan2(rx, rz) / (2 * math.pi) + .5) * ew
+            v = math.acos(max(-1., min(1., -ry / d))) / math.pi * (eh - 1.001)
+            a, b = int(u), int(v)
+            fu, fv = u - a, v - b
+            a0, a1 = a % ew, (a + 1) % ew
+            for c in range(3):
+                out[j, i, c] = (E[b, a0, c] * (1 - fu) + E[b, a1, c] * fu) * (1 - fv) + (E[b + 1, a0, c] * (1 - fu) + E[b + 1, a1, c] * fu) * fv
+    return out
