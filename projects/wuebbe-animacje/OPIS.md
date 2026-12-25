@@ -127,6 +127,29 @@ ruchome tła bez logo (MP4 + JPG) w `tla/ruchome/`. Arkusze kontaktowe:
 - Większe oryginały z aparatu albo z drona dałyby ostrzejszy obraz. Wystarczy podmienić
   pliki w `zdjecia/`, uruchomić `src/przygotuj_zdjecia.py` i skrypt danej rolki.
 
+## Rolki 103–112: dziesięć nowych efektów na zdjęciach firmy
+
+- **Zdjęcia:** te same pliki co w 93–102 (`zdjecia/`), bez nowych pobrań; kadry
+  w `KADRY` (`src/foto.py`). Przegląd: `arkusz-wuebbe-103-112.jpg`.
+- **Efekty:** świt na nocnym placu (103, `plac`); przeskok ostrości z gałęzi na maszynę
+  (104, `galezie`); malowanie światłem — świetlna spirala po zmierzchu (105, `tory`);
+  cień chmury przechodzący po polu (106, `pole`); kałuża i odbicie po deszczu (107,
+  `transport`); podświetlony pyłek (108, `zniwa-dron`); dolly zoom na brzegach kadru
+  (109, `rebak`); pseudo-3D obchód maszyny z pasem światła (110, `deere`); anamorficzny
+  kadr z pasami i smugami (111, `ciezarowka`); rysunek ołówkiem zamalowany zdjęciem
+  (112, `crambo`). Po dwa efekty na rolkę, bez stroboskopu, logo w środkowych 60%
+  wysokości, koniec jak plakat, pętla bez skoku.
+- **Nowy moduł kropli:** `src/krople.py` — trzy wielkości (mgiełka 1–2 px, średnie
+  2,5–4,5 px, duże 5–8 px), sprite z soczewką i refleksem, cache. Zastąpił stare duże
+  krople w 94, w 101 i w tle `las-w-deszczu`; dzięki temu deszcz jest drobny i naturalny.
+- **Logo:** `logo/Logo_Wuebbe_weiss.svg`, kształt i kolory bez zmian.
+- **Migotanie:** mierzony skok jasności pojedynczej klatki (odchylenie od średniej
+  sąsiadów, obraz 54 px): 103 0,07; 104 0,38; 105 0,67; 106 0,61; 107 0,11; 108 0,33;
+  109 0,12; 110 0,51; 111 0,43; 112 0,13 — w skali 0–100, czyli poniżej 0,7%.
+  Brak stroboskopu i pulsowania jasności.
+- Zdjęcia pochodzą ze strony firmy i wymagają pisemnej zgody Wübbe GmbH przed
+  publikacją na Facebooku; to nie są pary „przed i po”, tylko różne miejsca i maszyny.
+
 ## Renderowanie (jak REKSIO, w tym katalogu)
 
 ```bash
