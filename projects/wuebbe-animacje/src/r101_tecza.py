@@ -3,6 +3,7 @@ krople na obiektywie parują, a na końcu w kadrze staje logo firmy.
 Zdjęcie: ../zdjecia/pole.jpg (strona firmy, powiększone 4x przez Lanczos)."""
 from foto import *  # noqa: F401,F403
 from foto import _cache  # noqa: F401
+from krople import Krople
 
 SEK = 9.0
 P = plakat('pole')
@@ -25,9 +26,7 @@ LB = (LB * (.55 + .45 * np.clip((YY - 200) / 900, 0, 1))).astype('float32')
 # mokre powietrze: mgła i drobne ziarno
 MIG = cv2.GaussianBlur(np.random.default_rng(101).normal(0, 1, (H // 6, W // 6)).astype('float32'), (0, 0), 6)
 MIG = cv2.resize(MIG, (W, H)) * .5 + .72
-r = np.random.default_rng(1011)
-n = 34
-KD = np.c_[r.uniform(0, W, n), r.uniform(0, H, n), r.uniform(5, 15, n), r.uniform(.35, .9, n)]
+KR = Krople(ziarno=1011, mikro=380, male=70, duze=10, od_y=40.)
 
 L = Logo(790, 540, 900)
 CIEN = podklad(L, .44, 76)
@@ -41,23 +40,6 @@ def kam(t):
     return 1.02 + .05 * u, -16 + 32 * u, 8 - 18 * u
 
 
-def krople(ob, t):
-    """Krople na obiektywie: na początku wyraźne, z czasem parują."""
-    ile = 1 - plynnie(t, 1.0, 6.0)
-    if ile <= .01:
-        return ob
-    m = np.zeros((H, W), 'float32')
-    sr = np.zeros((H, W), 'float32')
-    for x, y, rad, a in KD:
-        cv2.circle(m, (int(x), int(y)), int(rad), a, 2)
-        cv2.circle(sr, (int(x), int(y - rad * .25)), int(rad * .55), a * .7, -1)
-    m = cv2.GaussianBlur(m, (0, 0), 1.6) * ile
-    sr = cv2.GaussianBlur(sr, (0, 0), 3.0) * ile
-    ob = ob + m[..., None] * np.array([.85, .90, 1., ], 'float32') * .30
-    ob = ob * (1 - sr[..., None] * .12)
-    return ob
-
-
 def widok(t, i, znak=True, przes=0.):
     z, dx, dy = kam(t)
     ob = ruch(P, z, dx + przes, dy, 540, 960)
@@ -68,7 +50,7 @@ def widok(t, i, znak=True, przes=0.):
     if q > .002:
         ob = ob + (LB * q * MIG)[..., None] * SPEK * 1.15
         ob = ob + (np.exp(-((U / .30) ** 2)) * q * LB)[..., None] * .18 * np.array([.92, .96, 1., ], 'float32')
-    ob = krople(ob.astype('float32'), t)
+    ob = KR.rys(ob.astype('float32'), t, 1 - plynnie(t, 1.0, 6.2))
     if znak:
         w = wych(t, 4.6, 5.9)
         if w > .002:

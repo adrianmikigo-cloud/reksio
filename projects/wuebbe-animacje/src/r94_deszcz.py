@@ -3,6 +3,7 @@ Kamera patrzy przez mokre szkło, w kroplach i strugach powoli pojawia się logo
 Zdjęcie: ../zdjecia/transport.jpg (strona firmy, powiększone 4x przez Lanczos)."""
 from foto import *  # noqa: F401,F403
 from foto import _cache  # noqa: F401
+from krople import Krople
 
 SEK = 9.0
 P = plakat('transport')
@@ -32,22 +33,9 @@ def warstwa_deszczu(n, v, dl, grub, krycie, skos):
 
 D1 = warstwa_deszczu(420, 1600, 46, 1, .26, .13)                 # daleko: krótkie, cienkie
 D2 = warstwa_deszczu(210, 2600, 86, 1, .30, .17)                 # środek
-D3 = warstwa_deszczu(46, 3400, 118, 2, .15, .24)                 # blisko: dłuższe smugi
-# krople na obiektywie (rozmyte plamy, suną w dół)
-KD = np.c_[r.uniform(0, W, 22), r.uniform(200, H, 22), r.uniform(6, 17, 22), r.uniform(3, 10, 22), r.uniform(.05, .13, 22)]
-KD = KD[KD[:, 2].argsort()]
-
-
-def krople(ob, t):
-    """Duże krople na przedniej szybie: jasny obwód, ciemniejszy środek, powolny spływ."""
-    m = np.zeros((H, W), 'float32')
-    for x, y, rad, v, a in KD:
-        cy = (y + v * 46 * t) % (H + 160) - 80
-        cv2.circle(m, (int(x), int(cy)), int(rad), a, -1)
-    m = cv2.GaussianBlur(m, (0, 0), 2.4)
-    ob = ob + m[..., None] * np.array([.20, .24, .30], 'float32')
-    ob = ob * (1 - .10 * m[..., None])
-    return ob
+D3 = warstwa_deszczu(52, 3400, 132, 1, .16, .22)                 # blisko: dłuższe smugi
+# krople na szybie i obiektywie: małe, w trzech wielkościach
+KR = Krople(ziarno=942, mikro=420, male=95, duze=12, od_y=60.)
 
 
 def deszcz(ob, t, war):
@@ -57,9 +45,13 @@ def deszcz(ob, t, war):
         y = (y0[i] + v[i] * t) % (H + 340) - 170
         x = x0[i] + skos * y
         if -60 < x < W + 60:
-            cv2.line(m, (int(x), int(y)), (int(x - dl[i] * skos), int(y - dl[i])), 255, grub, cv2.LINE_AA)
+            xa, ya = int(x), int(y)
+            xb, yb = int(x - dl[i] * skos), int(y - dl[i])
+            cv2.line(m, (xa, ya), (xb, yb), 150, grub, cv2.LINE_AA)          # ogon
+            xc, yc = int(x - dl[i] * .38 * skos), int(y - dl[i] * .38)
+            cv2.line(m, (xa, ya), (xc, yc), 255, grub, cv2.LINE_AA)          # jaśniejsza głowa
     al = cv2.GaussianBlur(m.astype('float32') / 255, (0, 0), 1.1)
-    al = np.clip(al * 1.5, 0, 1)
+    al = np.clip(al * 1.15, 0, 1)
     return ob * (1 - al[..., None] * krycie * .30) + al[..., None] * krycie * np.array([.62, .72, .84], 'float32')
 
 
@@ -79,7 +71,7 @@ def widok(t, i, znak=True, przes=0.):
             ob = naloz(ob, C * np.array([.94, .97, 1.0, 1.0], 'float32'), min(q, 1.04))
     ob = deszcz(ob, t, D1)
     ob = deszcz(ob, t, D2)
-    ob = krople(ob, t)
+    ob = KR.rys(ob, t)
     ob = deszcz(ob, t, D3)
     return ob * WIN
 
