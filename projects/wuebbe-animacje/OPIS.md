@@ -172,6 +172,24 @@ ruchome tła bez logo (MP4 + JPG) w `tla/ruchome/`. Arkusze kontaktowe:
   plakat z logo — pod pętlę i pod wgranie na FB/IG.
 - Zdjęcia ze strony firmy wymagają pisemnej zgody Wübbe GmbH przed publikacją na FB.
 
+## Tapety 4K (3840 × 2160): dwanaście kolaży
+
+Katalog `tapety-4k/` — galeria z podglądem, plikami JPG i ZIP-em składanym w przeglądarce.
+
+- **Cztery rodziny:** wycinanka (maszyna z maski na czystym tle: Sennebogen, harwester Volvo,
+  JCB na polu), przenikanie (dwa zdjęcia w jednym kadrze: las/plac, kłody/droga, noc/dzień),
+  blueprint (rysunek techniczny na zdjęciu: forwarder, JCB przy kłodach, rębak na papierze)
+  i wektor (gwiazdy, słoje, bieżnik rysowane w kodzie pod zdjęciem).
+- **Warsztat:** `src/tapeta.py` (kadry ze zdjęć, wycinanki z masek z odcinaniem tła i brzegu,
+  logo w częściach, siatka/wymiary/okręgi, słoje, bieżnik, gwiazdy, ziarno, winieta)
+  i `src/tapety.py` (dwanaście kompozycji; `python tapety.py 1 5 9` renderuje wybrane).
+- **Rozdzielczość:** 3840 × 2160, JPEG 95 z ditheringiem (bez pasów na niebie), 0,8–3,4 MB.
+  Zdjęcia są powiększane maksymalnie ~1,5× (Lanczos + lekkie wyostrzenie) — przy pionowych
+  kadrach trzeba by 2×, dlatego tapety są poziome.
+- **Kolejność:** 01 Sennebogen, 02 harwester, 03 JCB na polu, 04 las/plac, 05 kłody/droga,
+  06 noc/dzień, 07 forwarder, 08 JCB przy kłodach, 09 rębak na papierze, 10 gwiazdy,
+  11 słoje, 12 bieżnik. Przegląd: `arkusz-tapety-4k.jpg`.
+
 ## Renderowanie (jak REKSIO, w tym katalogu)
 
 ```bash
