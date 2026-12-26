@@ -241,6 +241,28 @@ def drobiny(ob, n=900, seed=3, kolor=(.9, .84, .70), moc=.35, cx=W4 / 2, cy=H4 /
     return ob + b[..., None] * np.asarray(kolor, 'float32') * moc
 
 
+def niebo_las(y0, hmin=90, hmax=250, okres=130, seed=3, w=W4, h=H4, ostrosc=1.2):
+    """Sylwetka lasu na papier: nieregularne czubki drzew od linii y0 w dół."""
+    r = np.random.default_rng(seed)
+    xs = np.arange(w, dtype='float32')
+    px = np.linspace(0, w, max(8, w // 90))
+    ph = r.uniform(hmin, hmax, len(px))
+    hgt = np.interp(xs, px, ph)
+    zab = 1 - np.abs(((xs / okres) % 1.) - .5) * 2.      # 0 na dole, 1 na czubku
+    hgt = hgt * (.35 + .65 * zab ** .8)
+    ytop = y0 - hgt
+    Y = np.arange(h, dtype='float32')[:, None]
+    return np.clip((Y - ytop[None, :]) / ostrosc + .5, 0, 1)
+
+
+def wzgorze(y0, amp=120, okres=1600, faza=0., w=W4, h=H4, ostrosc=1.4):
+    """Maska łagodnego wzgórza od linii y0 w dół."""
+    xs = np.arange(w, dtype='float32')
+    ytop = y0 - amp * (np.sin(xs / okres * math.tau + faza) * .5 + .5)
+    Y = np.arange(h, dtype='float32')[:, None]
+    return np.clip((Y - ytop[None, :]) / ostrosc + .5, 0, 1)
+
+
 def cien_elipsa(ob, cx, cy, rx, ry, moc=.55):
     """Miękki cień kontaktowy pod maszyną (elipsa rozmyta mocniej w pionie)."""
     h, w = ob.shape[:2]
@@ -266,3 +288,139 @@ def zapisz(ob, nazwa, jakosc=95, ziarno=.7):
     cv2.imwrite(str(OUT / nazwa), v[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, jakosc,
                                                  cv2.IMWRITE_JPEG_OPTIMIZE, 1])
     return OUT / nazwa
+
+
+# ------------------------------------------------------------------ efekty v2
+KREM = np.array([.88, .86, .78], 'float32')          # papier / kość
+SAND = np.array([.82, .75, .60], 'float32')          # piaskowy
+GLEB = np.array([.016, .030, .020], 'float32')       # głęboka zieleń
+ATRAM = np.array([.045, .050, .048], 'float32')      # grafit
+TRAN = np.array([.03, .10, .16], 'float32')          # atrament (blueprint)
+
+
+def papier_tlo(kolor, w=W4, h=H4, ziarno=.9, seed=1, plamy=.5):
+    """Papier: jednolity kolor z delikatnym włóknem i nierównym światłem."""
+    r = np.random.default_rng(seed)
+    sz = r.normal(0, 1, (max(2, h // 3), max(2, w // 3))).astype('float32')
+    sz = cv2.resize(sz, (w, h), interpolation=cv2.INTER_CUBIC)
+    sz = cv2.GaussianBlur(sz, (0, 0), 2.2)
+    ob = np.asarray(kolor, 'float32')[None, None, :] * (1 + sz[..., None] * .022 * ziarno)
+    y, x = np.mgrid[0:h, 0:w].astype('float32')
+    d = np.hypot((x - w * .5) / w, (y - h * .42) / h)
+    ob = ob * (1.06 - plamy * .28 * d)[..., None]
+    return np.clip(ob, 0, 1)
+
+
+def alfa_na_kadrze(al, sk, x, y, sx, sy, skala=1., dx=0., dy=0., obr=0., w=W4, h=H4):
+    """Maska źródłowa -> alfa w kadrze (punkt sx,sy zdjęcia w x,y)."""
+    M = cv2.getRotationMatrix2D((float(sx), float(sy)), obr, sk * skala)
+    M[0, 2] += x + dx - sx
+    M[1, 2] += y + dy - sy
+    return cv2.warpAffine(al, M, (w, h), flags=cv2.INTER_LINEAR)
+
+
+def sylwetka(ob, al, kolor, cien=.0, cien_roz=26, cien_przes=(-14, 22), moc=1.):
+    """Wypełnia sylwetkę kolorem i kładzie pod nią miękki cień (jak wycinanka z papieru)."""
+    if cien > 0:
+        M = np.float32([[1, 0, cien_przes[0]], [0, 1, cien_przes[1]]])
+        qs = cv2.warpAffine(al, M, (ob.shape[1], ob.shape[0]), flags=cv2.INTER_LINEAR)
+        qs = cv2.GaussianBlur(qs, (0, 0), cien_roz)
+        ob = ob * (1 - (qs * cien)[..., None] * .9)
+    a = np.clip(al * moc, 0, 1)[..., None]
+    return ob * (1 - a) + np.asarray(kolor, 'float32') * a
+
+
+def wypelnij(al, prog=.5, roz=1.2):
+    """Zamyka kształt po zewnętrznym obrysie: dziury w środku (drzewo w kole) znikają."""
+    m = (al > prog).astype('uint8')
+    cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    out = np.zeros_like(m)
+    if cs:
+        cv2.drawContours(out, cs, -1, 1, -1)
+    return cv2.GaussianBlur(out.astype('float32'), (0, 0), roz)
+
+
+def kolo_alfa(cx, cy, r, w=W4, h=H4, miekkie=1.6):
+    """Maska koła (tarcza, słońce, wnętrze zębatki)."""
+    y, x = np.mgrid[0:h, 0:w].astype('float32')
+    d = np.hypot(x - cx, y - cy)
+    return np.clip((r - d) / miekkie, 0, 1)
+
+
+def okno(ob, foto, grupa, szer, cx, cy, obr=0., cien_wew=.55, roz=26, kolor_ramy=None, pelne=False):
+    """Zdjęcie widoczne tylko w kształcie z logo (zębatka, piła, koło); reszta to tło."""
+    q = logocz(grupa, szer, cx, cy)
+    if abs(obr) > .01:
+        q = cv2.warpAffine(q, cv2.getRotationMatrix2D((cx, cy), obr, 1.), (ob.shape[1], ob.shape[0]),
+                           flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
+    m = np.clip(q[..., 3], 0, 1)
+    if pelne:
+        # pełna plama: wnętrze zębatki (z drzewem) zakryte kołem do nasady zębów
+        rr = Logo(szer, cx, cy).r
+        m = np.maximum(m, kolo_alfa(cx, cy, rr * .94, ob.shape[1], ob.shape[0], miekkie=1.4))
+    if cien_wew > 0:                                   # wewnętrzny cień od krawędzi otworu
+        mw = cv2.GaussianBlur(m, (0, 0), roz)
+        wew = np.clip(mw - m, 0, 1) * 2.2
+        foto = foto * (1 - (wew * cien_wew)[..., None] * .8)
+    if kolor_ramy is not None:                         # cienka obwódka otworu
+        obr_ = np.clip(cv2.dilate(m, np.ones((7, 7), 'uint8')) - m, 0, 1)
+        ob = ob * (1 - obr_[..., None]) + np.asarray(kolor_ramy, 'float32') * obr_[..., None]
+    mm = m[..., None]
+    return ob * (1 - mm) + foto * mm
+
+
+def duotone(a, ciemna, jasna, kontrast=1.15, gamma=1.0):
+    """Zdjęcie w dwóch kolorach (jak druk dwubarwny)."""
+    l = np.clip(a, 0, 1) @ np.array([.2126, .7152, .0722], 'float32')
+    l = np.clip((l - .5) * kontrast + .5, 0, 1) ** gamma
+    l = l[..., None]
+    return np.asarray(ciemna, 'float32') * (1 - l) + np.asarray(jasna, 'float32') * l
+
+
+def rastr(ob, cell=18, moc=.35, kolor=(0, 0, 0), kat=38., krzywa=1.):
+    """Kropki rastra o promieniu z ciemności obrazu — druk offsetowy."""
+    h, w = ob.shape[:2]
+    y, x = np.mgrid[0:h, 0:w].astype('float32')
+    a = math.radians(kat)
+    u = (x * math.cos(a) + y * math.sin(a)) % cell - cell * .5
+    v = (-x * math.sin(a) + y * math.cos(a)) % cell - cell * .5
+    d = np.hypot(u, v)
+    lum = np.clip(ob, 0, 1) @ np.array([.2126, .7152, .0722], 'float32')
+    r = np.clip(1 - lum, 0, 1) ** krzywa * cell * .62
+    q = np.clip((r - d) / 1.4, 0, 1)
+    k = np.asarray(kolor, 'float32')
+    return ob * (1 - (q * moc)[..., None]) + k * (q * moc)[..., None]
+
+
+def krawedzie(a, kolor=(.85, .95, 1.), moc=.55, prog=(38, 110), roz=1.1):
+    """Linie konturu z fotografii (jak rysunek techniczny)."""
+    g = np.clip(a, 0, 1) @ np.array([.2126, .7152, .0722], 'float32')
+    e = cv2.Canny((np.clip(g, 0, 1) * 255).astype('uint8'), prog[0], prog[1]).astype('float32') / 255
+    e = cv2.GaussianBlur(e, (0, 0), roz)
+    return (e * moc)[..., None] * np.asarray(kolor, 'float32')
+
+
+def znaczniki(ob, kolor=(.05, .06, .05), margen=96, dl=110, gruba=4, pasek=True):
+    """Znaczniki cięcia i pasek kolorów — ślad druku."""
+    h, w = ob.shape[:2]
+    b = np.zeros((h, w), 'float32')
+    for x in (margen, w - margen):
+        for y in (margen, h - margen):
+            cv2.line(b, (x, y - dl), (x, y + dl), 1., gruba, cv2.LINE_AA)
+            cv2.line(b, (x - dl, y), (x + dl, y), 1., gruba, cv2.LINE_AA)
+    ob = ob * (1 - (b * .55)[..., None]) + np.asarray(kolor, 'float32') * (b * .55)[..., None]
+    if pasek:
+        x0, y0 = margen + 24, h - margen - 46
+        for i, k in enumerate([(1, 1, 1), ZIEL, (.10, .10, .10), (.55, .62, .40)]):
+            cv2.rectangle(ob, (x0 + i * 62, y0), (x0 + i * 62 + 54, y0 + 22),
+                          tuple(float(v) for v in k), -1, cv2.LINE_AA)
+    return ob
+
+
+def maska_pila(w, h, x0, amp=90, okres=190, kier=1, miekkie=2.5):
+    """Maska 1 po jednej stronie szwu w kształcie zębów piły (do przenikania zdjęć)."""
+    y = np.arange(h, dtype='float32')
+    f = (y / okres) % 1.
+    xs = x0 + kier * (f * 2 - 1) * amp
+    X = np.arange(w, dtype='float32')[None, :]
+    return 1. - prog(xs[:, None] - miekkie, xs[:, None] + miekkie, X)

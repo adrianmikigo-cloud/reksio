@@ -172,23 +172,28 @@ ruchome tła bez logo (MP4 + JPG) w `tla/ruchome/`. Arkusze kontaktowe:
   plakat z logo — pod pętlę i pod wgranie na FB/IG.
 - Zdjęcia ze strony firmy wymagają pisemnej zgody Wübbe GmbH przed publikacją na FB.
 
-## Tapety 4K (3840 × 2160): dwanaście kolaży
+## Tapety 4K (3840 × 2160): seria druga, dwanaście kolaży
 
 Katalog `tapety-4k/` — galeria z podglądem, plikami JPG i ZIP-em składanym w przeglądarce.
+Seria pierwsza (prostsze wycinanki i przenikania) została zastąpiona; jej pliki są w historii
+gita pod commitem `2ca6971`.
 
-- **Cztery rodziny:** wycinanka (maszyna z maski na czystym tle: Sennebogen, harwester Volvo,
-  JCB na polu), przenikanie (dwa zdjęcia w jednym kadrze: las/plac, kłody/droga, noc/dzień),
-  blueprint (rysunek techniczny na zdjęciu: forwarder, JCB przy kłodach, rębak na papierze)
-  i wektor (gwiazdy, słoje, bieżnik rysowane w kodzie pod zdjęciem).
-- **Warsztat:** `src/tapeta.py` (kadry ze zdjęć, wycinanki z masek z odcinaniem tła i brzegu,
-  logo w częściach, siatka/wymiary/okręgi, słoje, bieżnik, gwiazdy, ziarno, winieta)
-  i `src/tapety.py` (dwanaście kompozycji; `python tapety.py 1 5 9` renderuje wybrane).
-- **Rozdzielczość:** 3840 × 2160, JPEG 95 z ditheringiem (bez pasów na niebie), 0,8–3,4 MB.
-  Zdjęcia są powiększane maksymalnie ~1,5× (Lanczos + lekkie wyostrzenie) — przy pionowych
-  kadrach trzeba by 2×, dlatego tapety są poziome.
-- **Kolejność:** 01 Sennebogen, 02 harwester, 03 JCB na polu, 04 las/plac, 05 kłody/droga,
-  06 noc/dzień, 07 forwarder, 08 JCB przy kłodach, 09 rębak na papierze, 10 gwiazdy,
-  11 słoje, 12 bieżnik. Przegląd: `arkusz-tapety-4k.jpg`.
+- **Pięć rodzin:** papier (maszyna jako wycinanka na kilku warstwach papieru, każda z własnym
+  cieniem: Sennebogen, harwester Volvo, JCB na polu), znak-okno (zdjęcie widoczne tylko
+  w kształcie znaku firmy, powiększone do rozmiaru plakatu: plac zrębowy, kłody po zmierzchu,
+  nocna ładowarka), druk (zdjęcie w dwóch kolorach z rastrem, znacznikami cięcia i paskiem
+  kolorów: las z drona, harwester, żniwa), rysunek (kontur z fotografii na niebieskim papierze
+  z kolorowym oknem w znaku: forwarder) i splot (dwa zdjęcia zszyte szwem w zęby piły) —
+  plus naklejka z płaskim kolorem firmy i białą obwódką.
+- **Warsztat:** `src/tapeta.py` (kadry ze zdjęć, wycinanki, maska piły, papierowe warstwy
+  z cieniami, duotone, raster, krawędzie, znaczniki druku) i `src/tapety.py` (dwanaście
+  kompozycji; `python tapety.py 1 5 9` renderuje wybrane).
+- **Rozdzielczość:** 3840 × 2160, JPEG 95 z ditheringiem (bez pasów na niebie), 1,0–2,5 MB.
+  Zdjęcia są powiększane maksymalnie ~1,7× (Lanczos + lekkie wyostrzenie) — przy pionowych
+  kadrach trzeba by 2×, dlatego tapety są poziome. Cienka ramka i ziarno w każdej.
+- **Kolejność:** 01–03 papier (Sennebogen, harwester, JCB), 04–06 znak-okno (plac, kłody, noc),
+  07–09 druk (las, harwester, żniwa), 10 rysunek (forwarder), 11 naklejka (Sennebogen),
+  12 splot (droga + las). Przegląd: `arkusz-tapety-4k.jpg`.
 
 ## Renderowanie (jak REKSIO, w tym katalogu)
 
