@@ -172,27 +172,27 @@ ruchome tła bez logo (MP4 + JPG) w `tla/ruchome/`. Arkusze kontaktowe:
   plakat z logo — pod pętlę i pod wgranie na FB/IG.
 - Zdjęcia ze strony firmy wymagają pisemnej zgody Wübbe GmbH przed publikacją na FB.
 
-## Tapety 4K (3840 × 2160): seria trzecia, dwanaście plakatów
+## Tapety 4K (3840 × 2160): seria czwarta, dwanaście mechanik
 
 Katalog `tapety-4k/` — galeria z podglądem, plikami JPG i ZIP-em składanym w przeglądarce.
-Serie pierwsza i druga są w historii gita (`2ca6971`, `668ffe0`).
+Poprzednie serie są w historii gita (`2ca6971`, `668ffe0`, `4ee0a5b`).
 
-- **Jeden język, dwanaście układów.** Każda tapeta to płaska plama koloru (zieleń firmy,
-  krem, piasek, atrament), jedno wielkie zdjęcie przycięte twardym kształtem i krótki napis.
-  Kształty: łuk, koło z niedopasowaniem, pas skośny, wykrój liter („FORST”, „W”), monogram,
-  cztery kolory, tryptyk, sylwetka z cieniem, okładka, raster, taśma klejąca, podział kadru.
-- **Znaki drukarskie.** Cienka ramka, krzyżyki pasowania w narożnikach, pasek kolorów,
-  ziarno papieru i winieta — to one spinają dwanaście różnych kompozycji w jedną serię.
-- **Warsztat:** `src/tapety3.py` (dwanaście plakatów; `python tapety3.py 1 4 7` renderuje
-  wybrane) korzysta z biblioteki `src/tapeta.py` — kadry ze zdjęć, wycinanki z masek,
-  duotone, raster, siatka, pasek i winieta. Nowe helpery w `tapety3.py`: kształty
-  (`arch`, `kolo`, `pas_skosny`, `prost`), typografia (`maska_na_kadrze`, `tekst` z obrotem),
-  kompozycja (`wpisz`, `plama`), znaki (`stopka`, `linie_techniczne`, `pap` — taśma).
-- **Rozdzielczość:** 3840 × 2160, JPEG 95 z ditheringiem, 0,9–2,5 MB. Zdjęcia powiększane
-  maksymalnie ~1,7×; zdjęcie pionowe (volvo) wymaga `sk ≥ 2`, inaczej kadr odbija brzegi.
-- **Kolejność:** 01 łuk Sennebogen, 02 koło harwester, 03 pas JCB, 04 wykrój FORST,
-  05 monogram W, 06 cztery kolory, 07 tryptyk, 08 sylwetka z cieniem, 09 okładka żniwa,
-  10 noc z rastrem, 11 taśma plac, 12 podział forwarder. Przegląd: `arkusz-tapety-4k.jpg`.
+- **Każda tapeta to inna mechanika obrazu**, nie wariant kolorystyczny: joiner z dziewięciu
+  kadrów jednej maszyny (3 × 3), litery rzucające długi cień na papier, zdjęcie i jego
+  odbitka w kremowej ramce, panorama zszyta z czterech pionowych pasów, kolaż z płaskich plam
+  papieru, kadr podzielony na negatyw i pozytyw po fali, wielki numer serii, maszyna rysowana
+  jedną kreską z konturu sylwetki, fotogram (biała sylwetka na ciemnym papierze), pięć klatek
+  o malejącym naświetleniu, kompozycja z dużym marginesem i paleta pięciu kolorów policzona
+  z samego zdjęcia (k-means).
+- **Warsztat:** `src/tapety4.py` (12 kompozycji; `python tapety4.py 1 4 7` renderuje wybrane)
+  korzysta z biblioteki `src/tapeta.py` i helperów z `src/tapety3.py` (papier, kadry, maski,
+  duotone, stopka z krzyżykami pasowania). Nowe w `tapety4.py`: `odbitka()` (zdjęcie w ramce
+  z obrotem i cieniem), `kadr_t()` (kadr w rozmiarze kafla), `maska_tekstu()` — `foto.litery()`
+  gubi znak spacji, więc napisy składane są słowo po słowie z odstępem 0,3 szerokości znaku.
+- **Rozdzielczość:** 3840 × 2160, JPEG 95 z ditheringiem, 0,6–3,6 MB.
+- **Kolejność:** 01 joiner, 02 cień liter, 03 odbitka, 04 panorama, 05 kolaż, 06 negatyw,
+  07 numer, 08 jedna linia, 09 fotogram, 10 klatki, 11 margines, 12 paleta.
+  Przegląd: `arkusz-tapety-4k.jpg`.
 
 ## Renderowanie (jak REKSIO, w tym katalogu)
 
