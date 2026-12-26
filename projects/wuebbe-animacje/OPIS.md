@@ -150,6 +150,28 @@ ruchome tła bez logo (MP4 + JPG) w `tla/ruchome/`. Arkusze kontaktowe:
 - Zdjęcia pochodzą ze strony firmy i wymagają pisemnej zgody Wübbe GmbH przed
   publikacją na Facebooku; to nie są pary „przed i po”, tylko różne miejsca i maszyny.
 
+## Rolki 113–122: dziesięć dłuższych (12–15 s) w chwycie 83–92
+
+- **Czym się różnią od 93–112:** wracają do chwytu serii 83–92 — jedno urządzenie
+  fizyczne działa na prawdziwym zdjęciu (klucz, miara, kłody, ślad opon, chwytak,
+  kolumny światła, rysunek techniczny, tabliczka, gwiazdy, sito), jedno ujęcie bez cięć,
+  logo jest puentą. Doszedł drugi akt: urządzenie robi swoje, potem to coś zamienia się
+  w logo, a kadr trzyma się 2 s jak plakat.
+- **Zdjęcia:** te same pliki co w 93–112 (`zdjecia/`), bez nowych pobrań.
+  Przegląd: `arkusz-wuebbe-113-122.jpg`, propozycje: `PROPOZYCJE-113-122.md`.
+- **Długości:** 113 14 s · 114 13 s · 115 14 s · 116 13,5 s · 117 14 s · 118 14,5 s ·
+  119 13 s · 120 13,5 s · 121 15 s · 122 14 s (każda z holdem 2 s na logo).
+- **Finał wspólny:** klasa `Znak` z `src/foto.py` — zębatka dokręca się na miejsce,
+  wchodzą litery i podpis; ten sam finał co w 83–92, żeby seria trzymała się razem.
+- **Migotanie:** mierzone jak w 103–112 (skok jasności klatki, obraz 54 px):
+  113 1,03; 114 0,35; 115 0,50; 116 0,72; 117 1,27; 118 0,66; 119 0,89; 120 1,36;
+  121 0,82; 122 0,40 % — największy skok pojedynczej klatki w całym filmie.
+  W 120 tabliczka przejeżdżająca obok obiektywu dawała w pierwszej wersji skok 20,35 %
+  (zniknięcie w jednej klatce) — poprawione: tabliczka zanika z rozmyciem przez 12 klatek.
+- **Czas trwania MP4:** 13,5–15,0 s (405–450 klatek po 30 kl./s), ostatnie 2 s to nieruchomy
+  plakat z logo — pod pętlę i pod wgranie na FB/IG.
+- Zdjęcia ze strony firmy wymagają pisemnej zgody Wübbe GmbH przed publikacją na FB.
+
 ## Renderowanie (jak REKSIO, w tym katalogu)
 
 ```bash
