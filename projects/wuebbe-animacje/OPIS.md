@@ -172,28 +172,27 @@ ruchome tła bez logo (MP4 + JPG) w `tla/ruchome/`. Arkusze kontaktowe:
   plakat z logo — pod pętlę i pod wgranie na FB/IG.
 - Zdjęcia ze strony firmy wymagają pisemnej zgody Wübbe GmbH przed publikacją na FB.
 
-## Tapety 4K (3840 × 2160): seria druga, dwanaście kolaży
+## Tapety 4K (3840 × 2160): seria trzecia, dwanaście plakatów
 
 Katalog `tapety-4k/` — galeria z podglądem, plikami JPG i ZIP-em składanym w przeglądarce.
-Seria pierwsza (prostsze wycinanki i przenikania) została zastąpiona; jej pliki są w historii
-gita pod commitem `2ca6971`.
+Serie pierwsza i druga są w historii gita (`2ca6971`, `668ffe0`).
 
-- **Pięć rodzin:** papier (maszyna jako wycinanka na kilku warstwach papieru, każda z własnym
-  cieniem: Sennebogen, harwester Volvo, JCB na polu), znak-okno (zdjęcie widoczne tylko
-  w kształcie znaku firmy, powiększone do rozmiaru plakatu: plac zrębowy, kłody po zmierzchu,
-  nocna ładowarka), druk (zdjęcie w dwóch kolorach z rastrem, znacznikami cięcia i paskiem
-  kolorów: las z drona, harwester, żniwa), rysunek (kontur z fotografii na niebieskim papierze
-  z kolorowym oknem w znaku: forwarder) i splot (dwa zdjęcia zszyte szwem w zęby piły) —
-  plus naklejka z płaskim kolorem firmy i białą obwódką.
-- **Warsztat:** `src/tapeta.py` (kadry ze zdjęć, wycinanki, maska piły, papierowe warstwy
-  z cieniami, duotone, raster, krawędzie, znaczniki druku) i `src/tapety.py` (dwanaście
-  kompozycji; `python tapety.py 1 5 9` renderuje wybrane).
-- **Rozdzielczość:** 3840 × 2160, JPEG 95 z ditheringiem (bez pasów na niebie), 1,0–2,5 MB.
-  Zdjęcia są powiększane maksymalnie ~1,7× (Lanczos + lekkie wyostrzenie) — przy pionowych
-  kadrach trzeba by 2×, dlatego tapety są poziome. Cienka ramka i ziarno w każdej.
-- **Kolejność:** 01–03 papier (Sennebogen, harwester, JCB), 04–06 znak-okno (plac, kłody, noc),
-  07–09 druk (las, harwester, żniwa), 10 rysunek (forwarder), 11 naklejka (Sennebogen),
-  12 splot (droga + las). Przegląd: `arkusz-tapety-4k.jpg`.
+- **Jeden język, dwanaście układów.** Każda tapeta to płaska plama koloru (zieleń firmy,
+  krem, piasek, atrament), jedno wielkie zdjęcie przycięte twardym kształtem i krótki napis.
+  Kształty: łuk, koło z niedopasowaniem, pas skośny, wykrój liter („FORST”, „W”), monogram,
+  cztery kolory, tryptyk, sylwetka z cieniem, okładka, raster, taśma klejąca, podział kadru.
+- **Znaki drukarskie.** Cienka ramka, krzyżyki pasowania w narożnikach, pasek kolorów,
+  ziarno papieru i winieta — to one spinają dwanaście różnych kompozycji w jedną serię.
+- **Warsztat:** `src/tapety3.py` (dwanaście plakatów; `python tapety3.py 1 4 7` renderuje
+  wybrane) korzysta z biblioteki `src/tapeta.py` — kadry ze zdjęć, wycinanki z masek,
+  duotone, raster, siatka, pasek i winieta. Nowe helpery w `tapety3.py`: kształty
+  (`arch`, `kolo`, `pas_skosny`, `prost`), typografia (`maska_na_kadrze`, `tekst` z obrotem),
+  kompozycja (`wpisz`, `plama`), znaki (`stopka`, `linie_techniczne`, `pap` — taśma).
+- **Rozdzielczość:** 3840 × 2160, JPEG 95 z ditheringiem, 0,9–2,5 MB. Zdjęcia powiększane
+  maksymalnie ~1,7×; zdjęcie pionowe (volvo) wymaga `sk ≥ 2`, inaczej kadr odbija brzegi.
+- **Kolejność:** 01 łuk Sennebogen, 02 koło harwester, 03 pas JCB, 04 wykrój FORST,
+  05 monogram W, 06 cztery kolory, 07 tryptyk, 08 sylwetka z cieniem, 09 okładka żniwa,
+  10 noc z rastrem, 11 taśma plac, 12 podział forwarder. Przegląd: `arkusz-tapety-4k.jpg`.
 
 ## Renderowanie (jak REKSIO, w tym katalogu)
 
